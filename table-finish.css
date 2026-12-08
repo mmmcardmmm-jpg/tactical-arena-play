@@ -64,16 +64,14 @@
 }
 #round-shield.gathering > :not(.token-gather), #round-shield.gathering::before { visibility:hidden; }
 .token-gather {
-  position:absolute; left:50%; top:50%; width:170%; aspect-ratio:3/4;
+  position:absolute; left:50%; top:50%; width:185%; aspect-ratio:3/4;
   transform:translate(-50%,-50%); pointer-events:none;
-  overflow:visible; fill:none; stroke:#baf3ff; stroke-width:1.25; stroke-linejoin:round;
-  filter:drop-shadow(0 0 2px #36bfff); animation:token-condense 800ms ease-out both;
+  background:url("token-gather.webp") left center / 2000% 100% no-repeat;
+  animation:token-condense 800ms steps(20,jump-none) both;
 }
 @keyframes token-condense {
-  0% {opacity:0; stroke-dasharray:.06 .94; stroke-dashoffset:.10; transform:translate(-50%,-50%) scale(1.13)}
-  30% {opacity:.9; stroke-dasharray:.28 .72}
-  80% {opacity:1; stroke-dasharray:.62 .38}
-  100% {opacity:0; stroke-dashoffset:-1; transform:translate(-50%,-50%) scale(.78)}
+  from { background-position-x:0%; }
+  to { background-position-x:100%; }
 }
 .suit-current {
   position:absolute; inset:0; width:100%; height:100%; z-index:4; overflow:visible; pointer-events:none;
