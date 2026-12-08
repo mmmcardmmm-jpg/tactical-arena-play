@@ -1926,7 +1926,9 @@ main.phone::before { display:none; }
 .phone[data-layout] .card.gold {--back-art:url('9a0b9b43cf5c.png');}
 .phone[data-layout] .card .reveal-back,.phone[data-layout] .card .fresh-cover {background:transparent var(--back-art) center/100% 100% no-repeat; border:0;}
 .phone[data-layout] .card:not(.revealed):not(:has(.reveal-front)) {background:transparent var(--back-art) center/100% 100% no-repeat;}
-.phone[data-layout] .console .bet-options::before,.phone[data-layout].bet-result-dim .bet-options::after {background-image:url('e2e8cd40f5c1.png');background-size:contain;background-repeat:no-repeat;background-position:center;background-blend-mode:normal;}
+.phone[data-layout] .console {--bet-panel-art:url('bet-panel-normal.webp');}
+.phone[data-layout] .console.with-lightning {--bet-panel-art:url('bet-panel-lightning.webp');}
+.phone[data-layout] .console .bet-options::before,.phone[data-layout].bet-result-dim .bet-options::after {background-image:var(--bet-panel-art);background-size:contain;background-repeat:no-repeat;background-position:center;background-blend-mode:normal;}
 .phone[data-layout]:not(.resolving) .bet-options::before {opacity:1;filter:none;}
 .phone[data-layout] .bet-options .panel-metal-frame { visibility:hidden; }
 .phone[data-layout] .ct-bet .faction-word,.phone[data-layout] .t-bet .faction-word {font:400 calc(40*var(--u))/1.2 Bayon,sans-serif;bottom:calc(43*var(--u));}
@@ -2544,7 +2546,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
