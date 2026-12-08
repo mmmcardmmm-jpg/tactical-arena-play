@@ -57,6 +57,35 @@
   box-shadow: inset 0 0 0 1px rgba(107,99,80,.16), inset 0 -2px 5px rgba(97,87,67,.08);
 }
 
+
+/* Gather toward the existing token before its rim takes over. */
+.phone.resolving:not(.returning) #round-shield.gathering {
+  visibility:visible; opacity:1; background-image:none; transition:none;
+}
+#round-shield.gathering > :not(.token-gather), #round-shield.gathering::before { visibility:hidden; }
+.token-gather {
+  position:absolute; left:50%; top:50%; width:170%; aspect-ratio:3/4;
+  transform:translate(-50%,-50%); pointer-events:none;
+  overflow:visible; fill:none; stroke:#baf3ff; stroke-width:1.25; stroke-linejoin:round;
+  filter:drop-shadow(0 0 2px #36bfff); animation:token-condense 800ms ease-out both;
+}
+@keyframes token-condense {
+  0% {opacity:0; stroke-dasharray:.06 .94; stroke-dashoffset:.10; transform:translate(-50%,-50%) scale(1.13)}
+  30% {opacity:.9; stroke-dasharray:.28 .72}
+  80% {opacity:1; stroke-dasharray:.62 .38}
+  100% {opacity:0; stroke-dashoffset:-1; transform:translate(-50%,-50%) scale(.78)}
+}
+.suit-current {
+  position:absolute; inset:0; width:100%; height:100%; z-index:4; overflow:visible; pointer-events:none;
+  fill:none; stroke-linecap:round; stroke-linejoin:round;
+}
+.suit-current path { vector-effect:non-scaling-stroke; animation:token-card-current 1400ms linear var(--current-offset,0ms) infinite; }
+.suit-current .trail { stroke:#4acbff; stroke-width:2.2px; stroke-dasharray:14 4 2 41 7 32; opacity:.85; }
+.suit-current .core { stroke:#e8fbff; stroke-width:1px; stroke-dasharray:7 6 2 46 4 35; }
+@keyframes token-card-current { from {stroke-dashoffset:0} to {stroke-dashoffset:-100} }
+body.reduced .suit-current path { animation:none; stroke-dasharray:none; }
+@media(prefers-reduced-motion:reduce){body:not(.full-motion) .suit-current path { animation:none; stroke-dasharray:none; }}
+
 /* The moving artwork and its contact shadow share the final chip's screen rectangle. */
 .table-chip-drop {
   position: fixed;
