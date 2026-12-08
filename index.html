@@ -2546,7 +2546,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=recent-22"><link rel="stylesheet" href="table-finish.css?v=153-1"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=recent-22"><link rel="stylesheet" href="table-finish.css?v=motion-detail-1"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -3432,6 +3432,14 @@ function showRoundResult(r, animate = true, elapsed = 0) {
   const firstSide = (r.bets?.t || 0) > (r.bets?.ct || 0) ? 't' : 'ct';
   const secondSide = firstSide === 'ct' ? 't' : 'ct';
   const flip = (side, time) => {
+    const card = $('#' + side + '-card');
+    const late = Math.max(0, elapsed + PreviewTools.performanceNow() - presentedAt - time);
+    if (!motionReduced() && late < timing.flip) {
+      card.style.setProperty('--turn-delay', -late + 'ms');
+      card.style.setProperty('--turn-duration', timing.flip + 'ms');
+      card.classList.add('turning');
+      presentationTimers.push(PreviewTools.setTimeout(() => card.classList.remove('turning'), timing.flip - late));
+    }
     phone.classList.add('open-' + side);
     soundAt('reveal', time);
   };
@@ -3462,7 +3470,9 @@ function showRoundResult(r, animate = true, elapsed = 0) {
       LightningOdds.mark(r);
       phone.classList.add('comparison-visible', 'settled-in-place', 'result-visible');
       if (!motionOff && elapsed < timing.blink + timing.blinkDuration) {
-        phone.style.setProperty('--winner-blink-elapsed', -Math.max(0, elapsed - timing.blink) + 'ms');
+        const sinceBlink = Math.max(0, elapsed + PreviewTools.performanceNow() - presentedAt - timing.blink);
+        phone.style.setProperty('--win-duration', timing.blinkDuration + 'ms');
+        phone.style.setProperty('--winner-blink-elapsed', -sinceBlink + 'ms');
         phone.classList.add('winner-blinking');
         if (r.flash) soundAt('lightning-hit-current', timing.blink);
       }
@@ -3536,6 +3546,7 @@ function resetRoundPresentation() {
   presentationTimers.forEach(PreviewTools.clearTimeout); presentationTimers = [];
   for (const side of ['ct', 't']) {
     const card = $('#' + side + '-card');
+    card.classList.remove('turning');
     card.querySelector('.card-sand')?.remove();
     card.querySelector('.fresh-cover')?.remove();
     card.querySelector('.reveal-front')?.style.removeProperty('--card-dust-mask');
@@ -4618,31 +4629,42 @@ function chipPosition(target, event) {
   }
   return { x: x / rect.width, y: y / rect.height };
 }
-function flyBetChip(target, deposit, source) {
+function flyBetChip(target, deposit, event) {
   const landed = () => document.querySelector('#pile-' + target + ' [data-deposit="' + deposit.id + '"]');
   const node = landed();
-  if (!source?.width || !node || motionReduced() || !node.animate) return;
-  node.classList.remove('is-new');
-  const end = node.querySelector('.chip-graphic').getBoundingClientRect();
-  if (!end.width) return;
+  node?.classList.remove('is-new');
+  const art = node?.querySelector('.chip-graphic img');
+  if (!art || motionReduced() || !art.animate) { GameSound.play('chip'); return; }
+  const end = art.getBoundingClientRect();
+  if (!end.width) { GameSound.play('chip'); return; }
+
+  const x = end.left + end.width / 2, y = end.top + end.height / 2;
+  const dx = event?.detail ? event.clientX - x : 0;
+  const dy = event?.detail ? event.clientY - y : -end.height * .45;
+  const apex = Math.min(dy, 0) - end.height * .54;
+  const lean = target === 't' ? -1 : 1;
   const flyer = document.createElement('span');
-  flyer.className = 'bet-chip-flight d' + deposit.value;
+  flyer.className = 'table-chip-drop';
   flyer.setAttribute('aria-hidden', 'true');
-  flyer.innerHTML = chipGraphic(deposit.value);
+  Object.assign(flyer.style, {left:end.left+'px', top:end.top+'px', width:end.width+'px', height:end.height+'px'});
+  const image = art.cloneNode(false);
+  flyer.append(image);
   document.body.append(flyer);
-  const x = source.left + source.width / 2, y = source.top + source.height / 2;
-  const dx = end.left + end.width / 2 - x, dy = end.top + end.height / 2 - y;
-  const diameter = flyer.firstElementChild.offsetWidth;
-  flyer.style.left = x + 'px';
-  flyer.style.top = y + 'px';
-  const animation = flyer.animate([
-    { transform: `scale(${source.width / diameter})` },
-    { offset: .55, transform: `translate(${dx * .55}px,${dy * .55 - 15}px) rotate(-10deg) scale(${(source.width + end.width) / (2 * diameter)})` },
-    { transform: `translate(${dx}px,${dy}px) scale(${end.width / diameter})` }
-  ], { duration: 360, easing: 'cubic-bezier(.22,.65,.36,1)', fill: 'both' });
+  const pose = (left, top, scaleX, scaleY, tilt, twist) =>
+    'translate3d('+left+'px,'+top+'px,0) perspective('+end.width*7+'px) rotateX('+tilt+'deg) rotateZ('+twist+'deg) scale('+scaleX+','+scaleY+')';
+  const impact = .76, duration = 360;
+  const animation = image.animate([
+    {transform:pose(dx,dy,1.62,1.62,20,lean*-9), easing:'cubic-bezier(.2,.75,.38,1)'},
+    {offset:.23, transform:pose(dx*.76,apex,1.42,1.42,16,lean*-6), easing:'cubic-bezier(.48,.03,.8,.57)'},
+    {offset:impact, transform:pose(0,0,1.035,.96,1,0), easing:'ease-out'},
+    {offset:.87, transform:pose(0,-end.height*.045,.994,1.004,0,0), easing:'ease-in-out'},
+    {transform:pose(0,0,1,1,0,0)}
+  ], {duration, fill:'both'});
   node.style.visibility = 'hidden';
-  chipFlights.set(deposit.id, { target, animation });
+  const sound = PreviewTools.setTimeout(() => GameSound.play('chip'), duration * impact);
+  chipFlights.set(deposit.id, {target, animation});
   animation.onfinish = animation.oncancel = () => {
+    PreviewTools.clearTimeout(sound);
     flyer.remove();
     chipFlights.delete(deposit.id);
     landed()?.style.removeProperty('visibility');
@@ -4651,7 +4673,6 @@ function flyBetChip(target, deposit, source) {
 function placeBet(target, event) {
   if (locked) return toast('本局已封盘，请等待下一局');
   if (trialTarget) return toast('本局已放置试玩筹码，取消后可正式投注');
-  const source = $('#chips .selected .chip-graphic')?.getBoundingClientRect();
   if (!chip) {
     const stored = gamePreferences.get('tactical-replica-trials-left');
     if (stored !== null && Number.isInteger(+stored)) trialRemaining = Math.min(trialRemaining, Math.max(0, +stored));
@@ -4660,13 +4681,12 @@ function placeBet(target, event) {
     trialTarget = target; trialRemaining--; lightning = false;
     trialPosition = { ...chipPosition(target, event), value: 0, id: ++depositId };
     gamePreferences.set('tactical-replica-trials-left', trialRemaining);
-    renderChips(); render(); flyBetChip(target, trialPosition, source); GameSound.play('chip');
+    renderChips(); render(); flyBetChip(target, trialPosition, event);
     return;
   }
   const deposit = { ...chipPosition(target, event), target, value: chip, id: ++depositId };
   if (update({ ...bets, [target]: bets[target] + chip }, lightning, true, deposit) === true) {
-    flyBetChip(target, deposit, source);
-    GameSound.play('chip');
+    flyBetChip(target, deposit, event);
   }
 }
 document.querySelectorAll('[data-bet]').forEach(b => b.onclick = event => { syncRoundClock(); placeBet(b.dataset.bet, event); });
