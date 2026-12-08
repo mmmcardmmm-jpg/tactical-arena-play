@@ -2752,6 +2752,11 @@ if (new URLSearchParams(location.search).get('preview') === 'phone') {
 }
 
 </script><script>
+// Settings remain available in memory when mobile browsers restrict persistent storage.
+const gamePreferences = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch {} }
+};
 /* Preview result overrides affect future draws only; random leaves normal rules intact. */
 function previewControlledCards(c, t, flashSuit, result = 'random', flashMode = 'random') {
   const cs = Math.floor(c / 13), ts = Math.floor(t / 13);
@@ -2779,14 +2784,36 @@ const PreviewTools = (() => {
   const jobs = new Map(), frames = new Map(), animations = new Set(), playing = new Set();
   const performanceNow = () => (paused ? frozenAt : nativeNow()) - offset;
   const now = () => origin + performanceNow();
+  let frameHandle = 0, timerHandle = 0, wakeAt = Infinity, ticking = false;
+  function sleep() {
+    cancelAnimationFrame(frameHandle); clearTimeout(timerHandle);
+    frameHandle = timerHandle = 0; wakeAt = Infinity;
+  }
+  // Sleep between cues. Only active visual effects request successive paint frames.
+  function wake() {
+    if (paused || document.hidden || ticking || frameHandle) return;
+    let due = Infinity;
+    for (const job of jobs.values()) due = Math.min(due, job.at);
+    const wait = due - performanceNow();
+    if (frames.size || wait <= 16) {
+      clearTimeout(timerHandle); timerHandle = 0; wakeAt = Infinity;
+      frameHandle = requestAnimationFrame(tick);
+    } else if (due < wakeAt) {
+      clearTimeout(timerHandle); wakeAt = due;
+      timerHandle = setTimeout(() => { timerHandle = 0; wakeAt = Infinity; wake(); }, Math.max(1, wait - 12));
+    }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sleep(); else wake(); });
   function schedule(fn, delay = 0, repeat = false, args = []) {
     const id = nextId++, ms = Math.max(repeat ? 1 : 0, Number(delay) || 0);
     jobs.set(id, { fn, at: performanceNow() + ms, ms, repeat, args });
+    wake();
     return id;
   }
-  function frame(fn) { const id = nextId++; frames.set(id, fn); return id; }
+  function frame(fn) { const id = nextId++; frames.set(id, fn); wake(); return id; }
   function tick() {
-    if (!paused) {
+    frameHandle = 0; ticking = true;
+    if (!paused && !document.hidden) {
       const time = performanceNow();
       for (const [id, job] of [...jobs]) {
         if (paused) break;
@@ -2800,9 +2827,9 @@ const PreviewTools = (() => {
         try { fn(time); } catch (error) { console.error(error); }
       }
     }
-    requestAnimationFrame(tick);
+    ticking = false;
+    wake();
   }
-  requestAnimationFrame(tick);
   const toolbar = document.createElement('aside');
   toolbar.id = 'preview-toolbar';
   toolbar.setAttribute('aria-label', '预览工具栏');
@@ -2836,7 +2863,7 @@ const PreviewTools = (() => {
   function setPaused(value) {
     if (paused === value) return;
     if (value) {
-      frozenAt = nativeNow(); paused = true;
+      frozenAt = nativeNow(); paused = true; sleep();
       for (const animation of document.getAnimations()) {
         if (animation.playState === 'running' && !toolbar.contains(animation.effect?.target)) {
           animations.add(animation); animation.pause();
@@ -2846,7 +2873,7 @@ const PreviewTools = (() => {
         if (!media.paused && !media.ended) { playing.add(media); media.pause(); }
       }
     } else {
-      offset += nativeNow() - frozenAt; paused = false;
+      offset += nativeNow() - frozenAt; paused = false; wake();
       for (const animation of animations) if (animation.playState === 'paused') animation.play();
       animations.clear();
       for (const media of playing) if (!media.ended) media.play().catch(() => {});
@@ -3117,7 +3144,7 @@ const LightningOdds = (() => {
 </script><script>
 /* Original tactical sound design. Audio timing follows the shared round clock. */
 const GameSound = (() => {
-  let context, master, enabled = localStorage.getItem('tactical-replica-sound') !== 'off', loading = false, voiceSource = null;
+  let context, master, enabled = gamePreferences.get('tactical-replica-sound') !== 'off', loading = false, voiceSource = null;
   let clockRound = null;
   const buffers = new Map(), sources = new Set(), clockSources = new Set(), clockSlots = new Set();
   function unlock() {
@@ -3232,7 +3259,7 @@ const GameSound = (() => {
     },
     clock(round, elapsed, audible) {
       if(clockRound !== round) { stopClock(); clockRound=round;clockSlots.clear(); }
-      if(!audible || elapsed >= 12000 || !enabled || !context || context.state !== 'running') { stopClock(); return; }
+      if(!audible || PreviewTools.muted || elapsed >= 12000 || !enabled || !context || context.state !== 'running') { stopClock(); return; }
       const number = Math.max(1, Math.ceil(12 - elapsed / 1000));
       if (!clockSlots.has(number)) {
         clockSlots.add(number);
@@ -3240,7 +3267,7 @@ const GameSound = (() => {
       }
     },
     stop,
-    set(value) { enabled=value;localStorage.setItem('tactical-replica-sound',value?'on':'off');if(value){unlock();play('select');}else stop(); }
+    set(value) { enabled=value;gamePreferences.set('tactical-replica-sound',value?'on':'off');if(value){unlock();play('select');}else stop(); }
   };
 })();
 function unlockSoundOnGesture(event) {
@@ -3281,6 +3308,7 @@ function fitGameViewport() {
   const stageHeight = wide ? safeHeight : safeHeight - consoleHeight - roadHeight;
   const hostHeight = safeHeight;
   const previousMode = phone.dataset.layout;
+  const oldWidth = phone.style.width, oldHeight = phone.style.getPropertyValue('--content-height');
   phone.dataset.layout = mode;
   PreviewTools.updateViewLink();
   phone.classList.toggle('reference-view', requestedView === 'phone');
@@ -3296,13 +3324,18 @@ function fitGameViewport() {
   for (const [key,value] of Object.entries({'--viewport-height':height,'--game-height':hostHeight,'--game-top':viewport?.offsetTop || 0})) {
     document.documentElement.style.setProperty(key,value+'px');
   }
+  if (phone.classList.contains('resolving') && (previousMode !== mode ||
+      Math.abs(parseFloat(oldWidth) - hostWidth) > 1 || Math.abs(parseFloat(oldHeight) - hostHeight) > 1)) {
+    PreviewTools.cancelAnimationFrame(fitGameViewport.pending);
+    fitGameViewport.pending = PreviewTools.requestAnimationFrame(() => { if (locked) resumeTable(); });
+  }
 }
 fitGameViewport();
 window.addEventListener('resize', fitGameViewport, { passive: true });
 window.visualViewport?.addEventListener('resize', fitGameViewport, { passive: true });
 window.visualViewport?.addEventListener('scroll', fitGameViewport, { passive: true });
 
-const motionPreference = localStorage.getItem('tactical-replica-motion') || 'full';
+const motionPreference = gamePreferences.get('tactical-replica-motion') || 'system';
 if (motionPreference === 'full') document.body.classList.add('full-motion');
 if (motionPreference === 'reduced') document.body.classList.add('reduced');
 function motionReduced() { return document.body.classList.contains('reduced') || !document.body.classList.contains('full-motion') && !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches; }
@@ -3320,6 +3353,14 @@ const RoundPresentation = Object.freeze({
   get duration() { return this.shrinkAt + this.returnShrink; }
 });
 let presentationTimers = [];
+let restoringPresentation = false;
+function setRoundPhase(phase, elapsed = null) {
+  const phone = document.querySelector('.phone');
+  phone.dataset.phase = phase;
+  phone.dispatchEvent(new CustomEvent('arena:phase', { bubbles: true, detail: {
+    phase, round, elapsed, clockTime: PreviewTools.now(), restored: restoringPresentation
+  } }));
+}
 function showLastResult(r) {
   if (!r) return;
   const outcome = r.suited ? '同花和局' : r.winner === 'tie' ? '和局' : names[r.winner] + '方胜';
@@ -3327,6 +3368,7 @@ function showLastResult(r) {
 }
 function showRoundResult(r, animate = true, elapsed = 0) {
   resetRoundPresentation();
+  if (elapsed > 0) render();
   const timing = RoundPresentation;
   const presentedAt = PreviewTools.performanceNow() ?? PreviewTools.now();
   const after = (fn, delay) => {
@@ -3356,7 +3398,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
   phone.classList.add('resolving');
   phone.classList.toggle('phase-seek', elapsed > timing.opening);
   phone.style.setProperty('--notice-elapsed', -elapsed + 'ms');
-  if (elapsed < timing.noticeFadeIn) GameSound.play('seal');
+  if (elapsed < timing.noticeFadeIn && !restoringPresentation) GameSound.play('seal');
   globalThis.ChipOrganizer?.start(elapsed);
   phone.setAttribute('data-victor', r.winner);
   phone.setAttribute('data-flash-hit', String(!!r.flash));
@@ -3438,7 +3480,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
       ResultHud.show(r);
       soundAt('side-victory', timing.announcement, r.winner);
     }],
-    [motionOff ? 0 : timing.result, () => {
+    [timing.result, () => {
       const position = elapsed + PreviewTools.performanceNow() - presentedAt;
       PayoutMotion.start(r, motionOff ? Infinity : Math.max(0, position - timing.result));
     }],
@@ -3476,6 +3518,15 @@ function showRoundResult(r, animate = true, elapsed = 0) {
       }];
     })
   ];
+  // Report the visible phase on the same clock as its artwork. Seeking emits only the current phase.
+  const milestones = [[0, 'sealed'], [timing.opening, 'opening'], [timing.badge, 'bonus'],
+    [timing.firstFlip, 'first-card'], [timing.secondFlip, 'second-card'], [timing.blink, 'comparison'],
+    [timing.announcement, 'result'], [timing.returnAt, 'collecting'], [freshCardsAt, 'dealing'], [shrinkAt, 'returning']];
+  for (const [time, phase] of milestones) {
+    if (time <= elapsed) phone.dataset.phase = phase;
+    else phases.push([time, () => setRoundPhase(phase)]);
+  }
+  setRoundPhase(phone.dataset.phase, elapsed);
   phases.sort(([a], [b]) => a - b);
   for (const [time, run] of phases) after(run, time);
 }
@@ -3566,7 +3617,10 @@ const WalletMotion = (() => {
     if(key===walletLayoutKey)return;walletLayoutKey=key;
     document.querySelector('.wallet').style.setProperty('--wallet-number-width',label().offsetWidth+'px');
   }
-  const print = n => { value = n; const text = n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); label().innerHTML = [...text].map(c => '<span class="wallet-static'+(/\d/.test(c)?' wallet-number':'')+'" aria-hidden="true">'+c+'</span>').join(''); label().setAttribute('aria-label',text); label().style.setProperty('--balance-font-scale', Math.min(1, 12 / text.length)); fitWallet(text); };
+  const print = n => { value = n; const text = n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    if (label().dataset.printed === text && label().hasAttribute('aria-label')) return;
+    label().dataset.printed = text;
+    label().innerHTML = [...text].map(c => '<span class="wallet-static'+(/\d/.test(c)?' wallet-number':'')+'" aria-hidden="true">'+c+'</span>').join(''); label().setAttribute('aria-label',text); label().style.setProperty('--balance-font-scale', Math.min(1, 12 / text.length)); fitWallet(text); };
   function clearGain() {
     PreviewTools.clearTimeout(gainTimer); gainTimer=0;gainLabel?.remove();gainLabel=null;
   }
@@ -3606,7 +3660,7 @@ const WalletMotion = (() => {
       if (previous !== null && next !== previous) {
         const wallet = document.querySelector('.wallet');
         wallet.setAttribute('data-flow', next > previous ? 'in' : 'out');
-        wallet.animate?.([{ filter:'brightness(1.5)' }, { filter:'brightness(1)' }], { duration:480 });
+        if (!motionReduced()) wallet.animate?.([{ filter:'brightness(1.5)' }, { filter:'brightness(1)' }], { duration:480 });
       }
       tween(next);
     },
@@ -3629,10 +3683,12 @@ const WalletMotion = (() => {
       const firstChanged = [...endDigits].findIndex((c,i) => c !== startDigits[i]);
       const deltaCents = Math.round(target * 100) - Math.round(value * 100);
       // Whole-point gains finish on the units wheel; unchanged decimals stay still.
-      const lastRolling = endDigits.length - (deltaCents % 100 === 0 ? 3 : deltaCents % 10 === 0 ? 2 : 1);
+      const fixedDecimals = decimals === 0 ? 0 : deltaCents % 100 === 0 ? 2 : deltaCents % 10 === 0 ? 1 : 0;
+      const lastRolling = endDigits.length - 1 - fixedDecimals;
       const rollingCount = lastRolling - firstChanged + 1;
       let digitIndex = -1;
       const finishAt = rollDuration(value,target);
+      delete label().dataset.printed;
       label().innerHTML = [...end].map(c => {
         if (!/\d/.test(c)) return '<span class="wallet-static" aria-hidden="true">'+c+'</span>';
         digitIndex++;
@@ -4066,7 +4122,12 @@ function syncRecordRoute() {
 function openRecordsPage() {GameSound.stop();if(window.location.hash!=='#records')window.history.pushState({recordsView:true},'','#records');syncRecordRoute();}
 function closeRecordsPage() {
   const parts=window.location.hash.slice(1).split('/');
-  if(parts.length>1) {window.location.hash=parts.length>2?`#records/${parts[1]}`:'#records';return;}
+  if(parts.length>1) {
+    const parent=parts.length>2?`#records/${parts[1]}`:'#records';
+    if (history.state?.recordParent === parent) history.back();
+    else { history.replaceState(null,'',parent); syncRecordRoute(); }
+    return;
+  }
   if(window.history.state?.recordsView) window.history.back();
   else {window.history.replaceState(null,'',window.location.pathname+window.location.search);syncRecordRoute();}
 }
@@ -4083,7 +4144,7 @@ function renderModal() {
   $('#modal-content').setAttribute('data-kicker', {rules:'FIELD MANUAL','rule-details':'RULES OF ENGAGEMENT',roadmap:'MATCH OVERVIEW',settings:'GAME SETTINGS'}[modalView]);
   $('#modal-content').innerHTML = modalView === 'rules' ? tutorialHtml() : modalView === 'rule-details' ? completeRulesHtml() : modalView === 'roadmap' ? roadmapHtml() : '<h2>设置</h2><p class="settings-intro">按你的习惯，调整战场体验。</p><div class="settings-group"><span class="settings-category">声音与画面</span><label class="setting"><span><b>游戏声音</b><small>战术播报、倒计时与操作反馈</small></span><input type="checkbox" id="sound" role="switch"></label><label class="setting"><span><b>减少动态效果</b><small>关闭强光与镜头运动，保留结算提示</small></span><input type="checkbox" id="motion" role="switch"></label></div><div class="settings-storage"><span>本机存储</span><p>积分与投注记录保存在当前浏览器。</p></div>';
   const m = $('#motion');
-  if (m) { m.checked = motionReduced(); m.onchange = () => { document.body.classList.toggle('reduced', m.checked); document.body.classList.toggle('full-motion', !m.checked); localStorage.setItem('tactical-replica-motion', m.checked ? 'reduced' : 'full'); }; }
+  if (m) { m.checked = motionReduced(); m.onchange = () => { document.body.classList.toggle('reduced', m.checked); document.body.classList.toggle('full-motion', !m.checked); gamePreferences.set('tactical-replica-motion', m.checked ? 'reduced' : 'full'); }; }
   const sound = $('#sound');
   if (sound) { sound.checked = GameSound.enabled(); sound.onchange = () => GameSound.set(sound.checked); }
   $('#modal').scrollTop = 0;
@@ -4191,21 +4252,22 @@ const PayoutMotion = (() => {
       }
       // Match the original denominations for ordinary 1:1 payouts.
       const principal=record.bets?.[side] || 0, winnings=Math.max(0,amount-principal);
+      // A faction stake on a tie returns only half. Fly the amount actually credited.
+      if (amount < principal) pile.replaceChildren();
       const principalChips=[...pile.querySelectorAll('.pile-chip')];
       const originalValues=principalChips.map(chip=>+(chip.className.match(/(?:^|\s)d([\d.]+)/)?.[1] || 0));
       const ratio=principal ? winnings/principal : 0;
       const matchStake=Number.isInteger(ratio)&&ratio>0&&ratio<=3&&originalValues.reduce((a,b)=>a+b,0)===principal;
-      const tokens=matchStake ? Array.from({length:ratio},()=>originalValues.map(value=>({value,count:1}))).flat() : payoutTokens(winnings);
+      const tokens=matchStake ? Array.from({length:ratio},()=>originalValues.map(value=>({value,count:1}))).flat() : payoutTokens(amount < principal ? amount : winnings);
       pile.closest('[data-bet]')?.classList.add('payout-area');
       principalChips.forEach(chip=>chip.classList.add('payout-principal'));
       const bounds=pile.getBoundingClientRect(), unit=parseFloat(getComputedStyle(phone).getPropertyValue('--ui-scale'));
       const positions=ChipOrganizer.plan(side,tokens.map(t=>t.value),true);
-      const groups=[...new Set(tokens.map(t=>t.value))];
       pile.insertAdjacentHTML('beforeend',tokens.map((t,i)=>{
         const p=positions[i];
         const safe=ChipOrganizer.contain(side,p.x/100*bounds.width+(side==='t'?-1:1)*(p.layer-p.centreLayer)*.7*unit,p.y/100*bounds.height-(p.layer-p.centreLayer)*2.2*unit,bounds.width,bounds.height,19*unit);
         const px=safe.x/bounds.width*100,py=safe.y/bounds.height*100;
-        const delay=Math.min(210,0)-elapsed;
+        const delay=Math.min(210,i*35)-elapsed;
         return `<i class="pile-chip placed-chip payout-chip d${t.value<1?1:t.value}" data-chip-stack="${side}:win:${p.stack}" data-payout-value="${t.value}" style="left:${px}%;top:${py}%;z-index:${20+Math.min(p.order,4)};animation-delay:${delay}ms;--stack-slide:${side==='t'?-22:22}px">${chipGraphic(t.value)}</i>`;
       }).join(''));
       payoutChipCount += tokens.reduce((total, token) => total + token.count, 0);
@@ -4356,16 +4418,19 @@ let clockState;
 try{clockState=JSON.parse(sessionStorage.getItem('tactical-round-extension-v1'));}catch{}
 let roundClockShift=clockState?.shift||0,roundExtension=clockState?.extension||null;
 const saveRoundClock=()=>{try{sessionStorage.setItem('tactical-round-extension-v1',JSON.stringify({shift:roundClockShift,extension:roundExtension}));}catch{ /* Continue the in-memory timeline if browser storage is unavailable. */ }};
+const draftKey = 'tactical-open-round-v1';
+let draft;
+try { draft = JSON.parse(sessionStorage.getItem(draftKey)); } catch {}
 const clockNow = PreviewTools.now();
 const lastSavedRound = Math.max(-1, ...records.map(record => Number(record.round) || 0));
 const projectedRound = Math.floor((clockNow - roundClockShift - ROUND_EPOCH) / ROUND_MS);
 const phonePreview = new URLSearchParams(location.search).get('preview') === 'phone';
 // A longer round must not reuse an ID from the previous schedule.
-if (phonePreview || projectedRound < lastSavedRound) {
+if ((phonePreview && !draft && performance.getEntriesByType('navigation')[0]?.type !== 'reload') || projectedRound < lastSavedRound) {
   const nextId = Math.max(Math.floor((clockNow - ROUND_EPOCH) / ROUND_MS), lastSavedRound + 1);
   roundClockShift = clockNow - ROUND_EPOCH - nextId * ROUND_MS;
   roundExtension = null;
-  if (!phonePreview) saveRoundClock();
+  saveRoundClock();
 }
 function extendRoundClock(id,originalEnd,ms){if(!ms)return;if(roundExtension?.id===id)return;roundExtension={id,originalEnd,extra:ms,resultStart:originalEnd-RESULT_MS,endsAt:originalEnd+ms};saveRoundClock();}
 let activeClockRound = null;
@@ -4385,7 +4450,28 @@ const playSession = PlaySession.start(balance);
 const sum = () => Object.values(bets).reduce((a, b) => a + b, 0);
 const cost = (b, l) => Object.values(b).reduce((a, v) => a + v, 0) * (l ? 1.2 : 1);
 const format = n => n.toLocaleString();
-function persist() { localStorage.setItem('tactical-replica-v1', JSON.stringify({ balance, records, dailyRoundCounts })); }
+function persist() {
+  try { localStorage.setItem('tactical-replica-v1', JSON.stringify({ balance: locked ? balance : Math.round((balance + cost(bets, lightning)) * 100) / 100, records, dailyRoundCounts })); }
+  catch { toast('本机存储空间不足，本次记录暂时仅在当前页面保留'); }
+}
+// Keep a tab's unfinished hand across refresh or mobile eviction. Settled records take precedence.
+function saveDraft() {
+  try {
+    if (locked || !(sum() || trialTarget || undo.length || lightning)) { sessionStorage.removeItem(draftKey); return; }
+    const snapshot = {round, bets, deposits, balance, chip, lightning, trialTarget, trialPosition, depositId,
+      openingBalance: Math.round((balance + cost(bets, lightning)) * 100) / 100};
+    sessionStorage.setItem(draftKey, JSON.stringify(snapshot));
+    sessionStorage.setItem(draftKey, JSON.stringify({...snapshot, undo}));
+  } catch { /* The smaller snapshot remains usable if history exceeds the tab's quota. */ }
+}
+function restoreDraft() {
+  if (!draft || !Number.isSafeInteger(draft.round) || draft.openingBalance !== balance ||
+      records.some(r => r.round === draft.round) || draft.round > roundClock().id) return;
+  round = activeClockRound = draft.round;
+  ({bets, deposits, balance, chip, lightning, trialTarget, trialPosition, depositId} = draft);
+  undo = draft.undo || [];
+  renderChips();
+}
 function toast(s) {
   $('#toast').textContent = s;
   $('#toast').classList.add('show');
@@ -4410,14 +4496,29 @@ function render() {
     if (exclusiveBlocked) button.setAttribute('aria-label', names[k] + '，已投注另一阵营，警匪仅能选择一方');
     const pile = $('#pile-' + k), placed = trialTarget === k ? [trialPosition] : deposits[k];
     if (pile.dataset.payoutActive === 'true') continue;
-    const pileKey = bets[k] + ':' + JSON.stringify(placed);
+    const pileKey = [bets[k], placed.length, placed.at(-1)?.id || 0].join(':');
     if (pile.dataset.amount !== pileKey) {
       pile.dataset.amount = pileKey;
       const previousId = +(pile.dataset.lastId || 0);
       for (const [id, flight] of chipFlights) {
         if (flight.target === k && !placed.some(p => p.id === id)) flight.animation.cancel();
       }
-      pile.innerHTML = placed.length ? placed.map(p => `<i data-deposit="${p.id}" class="pile-chip placed-chip d${p.value}${p.id > previousId ? ' is-new' : ''}" style="${chipFlights.has(p.id) ? 'visibility:hidden;' : ''}left:${p.x * 100}%;top:${p.y * 100}%">${chipGraphic(p.value)}</i>`).join('') : '<span class="aggregate-deposit">' + chipPile(bets[k]) + '</span>';
+      if (placed.length) {
+        const wanted = new Set(placed.map(p => String(p.id))), existing = new Set();
+        for (const child of [...pile.children]) {
+          if (wanted.has(child.dataset.deposit)) existing.add(child.dataset.deposit);
+          else child.remove();
+        }
+        for (const p of placed) if (!existing.has(String(p.id))) {
+          const node = document.createElement('i');
+          node.dataset.deposit = p.id;
+          node.className = 'pile-chip placed-chip d' + p.value + (p.id > previousId ? ' is-new' : '');
+          node.style.left = p.x * 100 + '%'; node.style.top = p.y * 100 + '%';
+          if (chipFlights.has(p.id)) node.style.visibility = 'hidden';
+          node.innerHTML = chipGraphic(p.value);
+          pile.append(node);
+        }
+      } else pile.innerHTML = '<span class="aggregate-deposit">' + chipPile(bets[k]) + '</span>';
       pile.dataset.lastId = Math.max(previousId, ...placed.map(p => p.id));
     }
   }
@@ -4446,6 +4547,7 @@ function render() {
   $('.timer').setAttribute('data-beat', !locked && remaining <= 5 ? String(remaining % 2) : '');
   $('.scene').setAttribute('data-tension', remaining <= 3 ? 'high' : remaining <= 6 ? 'mid' : 'low');
   ArenaFilm.tension();
+  $('#chips').inert = locked;
   $('#undo').disabled = locked || !undo.length && !trialTarget;
   $('#clear').disabled = locked || !sum() && !trialTarget;
   if (!locked && lightning) $('#status').textContent = '闪电已开启 · 匹配花色赢加成';
@@ -4492,10 +4594,9 @@ $('#chips').onclick = e => {
     c.classList.toggle('selected', c === b);
     c.setAttribute('aria-pressed', c === b);
   });
-  const rail = $('#chips'), scale = parseFloat(getComputedStyle($('.phone')).getPropertyValue('--ui-scale')), padding = 4 * scale;
-  const right = b.offsetLeft + 48 * scale + padding;
-  const left = b.offsetLeft < rail.scrollLeft + padding ? b.offsetLeft - padding : right > rail.scrollLeft + rail.clientWidth ? right - rail.clientWidth : rail.scrollLeft;
-  rail.scrollTo?.({ left, behavior: motionReduced() ? 'instant' : 'smooth' });
+  const rail = $('#chips'), bounds = rail.getBoundingClientRect(), item = b.getBoundingClientRect();
+  const delta = item.left < bounds.left ? item.left - bounds.left : Math.max(0, item.right - bounds.right);
+  if (delta) rail.scrollBy({left: delta, behavior: motionReduced() ? 'instant' : 'smooth'});
   render();
 };
 function chipPosition(target, event) {
@@ -4552,13 +4653,13 @@ function placeBet(target, event) {
   if (trialTarget) return toast('本局已放置试玩筹码，取消后可正式投注');
   const source = $('#chips .selected .chip-graphic')?.getBoundingClientRect();
   if (!chip) {
-    const stored = localStorage.getItem('tactical-replica-trials-left');
+    const stored = gamePreferences.get('tactical-replica-trials-left');
     if (stored !== null && Number.isInteger(+stored)) trialRemaining = Math.min(trialRemaining, Math.max(0, +stored));
     if (!trialRemaining) { renderChips(); render(); return toast('三次试玩已用完'); }
     if (sum()) return toast('请先取消本局正式投注，再使用试玩');
     trialTarget = target; trialRemaining--; lightning = false;
     trialPosition = { ...chipPosition(target, event), value: 0, id: ++depositId };
-    localStorage.setItem('tactical-replica-trials-left', trialRemaining);
+    gamePreferences.set('tactical-replica-trials-left', trialRemaining);
     renderChips(); render(); flyBetChip(target, trialPosition, source); GameSound.play('chip');
     return;
   }
@@ -4591,7 +4692,7 @@ $('#lightning').onclick = () => {
   if (update(bets, enabling)) showLightningNotice(enabling);
   GameSound.play('select');
 };
-$('#clear').onclick = () => { syncRoundClock(); if (locked) return; trialTarget = null; update({ ct: 0, t: 0, tie: 0, suited: 0 }); GameSound.play('cancel'); };
+$('#clear').onclick = () => { syncRoundClock(); if (locked) return; if (trialTarget) { $('#undo').click(); return; } update({ ct: 0, t: 0, tie: 0, suited: 0 }); GameSound.play('cancel'); };
 $('#undo').onclick = () => {
   syncRoundClock();
   if (locked) return toast('本局已封盘');
@@ -4645,7 +4746,15 @@ function roundPayout(stake, winner, suited, multiplier = 1, lightningEnabled = f
   if (suited) payout += (stake.suited || 0) * (1 + (lightningEnabled ? 20 : 50) * multiplier);
   return Math.round(payout * 100) / 100;
 }
+function holdPendingPayout(record, elapsed) {
+  const returned = Math.round((record.invested + record.net) * 100) / 100;
+  const bonusPaid = returned > roundPayout(record.bets, record.winner, record.suited, 1, record.lightning);
+  const release = motionReduced() ? RoundPresentation.result :
+    (bonusPaid ? RoundPresentation.bonusRelease : RoundPresentation.release) + (record.presentationExtraMs || 0);
+  if (returned > 0 && elapsed < release) WalletMotion.hold(balance, returned);
+}
 function settle(deadline = PreviewTools.now() + RESULT_MS, animate = true) {
+  for (const flight of chipFlights.values()) flight.animation.cancel();
   locked = true;
   const hand=drawHand();
   const {c, t, flashSuit} = PreviewTools.controlCards(hand[0], hand[1], Math.floor(draw() / 13));
@@ -4665,14 +4774,13 @@ function settle(deadline = PreviewTools.now() + RESULT_MS, animate = true) {
   resultEndsAt = deadline;
   const elapsed = Math.max(0, PreviewTools.now() - (originalDeadline - RESULT_MS));
   showRoundResult(record, animate, elapsed);
-  const bonusPaid = payout > roundPayout(bets, winner, suited, 1, lightning);
-  if (animate && elapsed < (bonusPaid ? RoundPresentation.bonusRelease : RoundPresentation.release) + presentationExtraMs && payout > 0 && !motionReduced()) WalletMotion.hold(balance, payout);
+  if (animate) holdPendingPayout(record, elapsed);
   showLastResult(record);
   $('#status').textContent = (suited ? '同花和局' : tie ? '双方和局' : names[winner] + '方获胜') + (invested ? ' · ' + (net >= 0 ? '+' : '') + format(net) + ' 积分' : '');
   render();
-  if (animate && elapsed < RoundPresentation.opening) PreviewTools.setTimeout(road, RoundPresentation.opening - elapsed);
+  if (animate && elapsed < RoundPresentation.opening) presentationTimers.push(PreviewTools.setTimeout(road, RoundPresentation.opening - elapsed));
   else road();
-  if (document.body.classList.contains('view-records')) renderRecordsPage();
+  if (location.hash === '#records' && (record.invested || record.trialTarget)) renderRecordsPage();
 }
 function resetCards() {
   for (const side of ['ct', 't']) {
@@ -4692,6 +4800,7 @@ function nextRound(id = round + 1) {
   document.querySelectorAll('.winner').forEach(b => b.classList.remove('winner'));
   $('#status').textContent = '';
   render(); road();
+  setRoundPhase('betting');
   if (wasReturning) GameSound.play('ready');
 }
 function syncRoundClock(now = PreviewTools.now()) {
@@ -4705,8 +4814,13 @@ function syncRoundClock(now = PreviewTools.now()) {
     const cached = records.find(r => r.round === round && r.cards);
     if (cached && !sum() && !trialTarget) {
       locked = true; resultEndsAt = state.endsAt;
+      bets = {...bets, ...cached.bets}; trialTarget = cached.trialTarget || null;
+      if (trialTarget) trialPosition = {x: .5, y: .5, value: 0, id: ++depositId};
       reveal($('#ct-card'), cached.cards[0]); reveal($('#t-card'), cached.cards[1]);
-      showRoundResult(cached, true, Math.max(0, now - (state.resultStart ?? state.endsAt - RESULT_MS - (cached.presentationExtraMs||0)))); showLastResult(cached);
+      const elapsed = Math.max(0, now - (state.resultStart ?? state.endsAt - RESULT_MS - (cached.presentationExtraMs || 0)));
+      showRoundResult(cached, true, elapsed);
+      holdPendingPayout(cached, elapsed);
+      showLastResult(cached);
     } else settle(state.endsAt, true);
   }
   globalThis.LightningHint?.update(state.betting, state.endsAt - RESULT_MS - now, lightning);
@@ -4750,6 +4864,13 @@ $('#modal-content').onclick = modalAction;
 $('#records-back').onclick = closeRecordsPage;
 $('#records-content').onchange = e => { if (e.target.id === 'record-day') { recordDay = e.target.value; recordPage = 0; renderRecordsPage(); } };
 $('#records-content').onclick = async e => {
+  const link = e.target.closest('a[href^="#records/"]');
+  if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    history.pushState({recordParent:location.hash}, '', link.hash);
+    syncRecordRoute();
+    return;
+  }
   const day=e.target.closest('[data-record-day]');
   if(day) {recordDay=day.dataset.recordDay;recordPage=0;renderRecordsPage();return;}
   const copy=e.target.closest('[data-action="copy-order"]');
@@ -4762,19 +4883,46 @@ $('#records-content').onclick = async e => {
 };
 window.addEventListener('popstate', syncRecordRoute);
 window.addEventListener('hashchange', syncRecordRoute);
-window.addEventListener('pagehide', () => { PlaySession.end(balance + (locked ? 0 : cost(bets, lightning))); });
+window.addEventListener('pagehide', () => { saveDraft(); PlaySession.end(balance + (locked ? 0 : cost(bets, lightning))); });
 window.addEventListener('pageshow', e => { if (e.persisted) PlaySession.resume(balance + (locked ? 0 : cost(bets, lightning))); });
 PreviewTools.setInterval(() => PlaySession.touch(balance + (locked ? 0 : cost(bets, lightning))), 10000);
 $('#close').onclick = () => $('#modal').close();
 $('#modal').onclick = e => { if (e.target === $('#modal')) $('#modal').close(); };
-resetCards(); render(); road(); syncRecordRoute(); syncRoundClock();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRoundClock(); });
-// Drive the ring from the shared animation clock; update text/layout only on changes.
-function animateRoundClock() {
-  syncRoundClock();
-  PreviewTools.requestAnimationFrame(animateRoundClock);
+resetCards(); restoreDraft(); render(); road(); syncRecordRoute();
+let clockJob;
+function runRoundClock() {
+  PreviewTools.clearTimeout(clockJob);
+  if (document.hidden) return;
+  const now = PreviewTools.now();
+  syncRoundClock(now);
+  const state = roundClock(now), boundary = state.endsAt - (state.betting ? RESULT_MS : 0);
+  const nextSecond = boundary - (state.remaining - 1) * 1000;
+  clockJob = PreviewTools.setTimeout(runRoundClock, Math.max(1, nextSecond - now));
 }
-PreviewTools.requestAnimationFrame(animateRoundClock);
+runRoundClock();
+function resumeTable() {
+  const sameReveal = locked && roundClock().id === round;
+  runRoundClock();
+  if (!sameReveal || !locked) return;
+  const record = records.find(r => r.round === round);
+  if (!record) return;
+  const elapsed = Math.max(0, PreviewTools.now() - (resultEndsAt - RESULT_MS - (record.presentationExtraMs || 0)));
+  restoringPresentation = true;
+  try {
+    showRoundResult(record, true, elapsed);
+    if (elapsed < RoundPresentation.opening) presentationTimers.push(PreviewTools.setTimeout(road, RoundPresentation.opening - elapsed));
+    else road();
+    holdPendingPayout(record, elapsed);
+  } finally { restoringPresentation = false; }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    saveDraft();
+    PreviewTools.clearTimeout(clockJob);
+    for (const flight of chipFlights.values()) flight.animation.cancel();
+  } else resumeTable();
+});
+window.addEventListener('pageshow', event => { if (event.persisted && !document.hidden) resumeTable(); });
 
 
 
