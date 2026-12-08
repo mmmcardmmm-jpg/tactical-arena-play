@@ -2546,7 +2546,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=recent-22"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=recent-22"><link rel="stylesheet" href="table-finish.css?v=153-1"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -3053,12 +3053,13 @@ const DeckFace = (() => {
 })();
 
 </script><script>
-const BET_SHAPES={
-   ct:'M98 49H648L713 113C495 267 495 573 713 725L648 794H98L42 743V102Z',
-   t:'M1741 49H1191L1126 113C1344 267 1344 573 1126 725L1191 794H1741L1797 743V102Z',
-   tie:'M576 406C586 222 735 77 918 77C1101 77 1250 222 1260 406Z',
-   suited:'M576 426H1260C1250 615 1101 768 918 768C735 768 586 615 576 426Z'
-  };
+// Paths follow the painted rims in the 1844 × 853 betting artwork.
+const BET_SHAPES = {
+  ct: 'M94 41H644L708 107C494 263 491 573 708 729L644 799H95L43 747V94Z',
+  t: 'M1194 41H1745L1799 94V748L1748 799H1192L1122 729C1335 570 1336 264 1127 107Z',
+  tie: 'M570 405C574 219 725 67 914 67C1104 67 1251 220 1255 405Z',
+  suited: 'M570 424H1256C1252 618 1102 772 914 772C725 772 574 618 570 424Z'
+};
 const LightningOdds = (() => {
   const panel = () => document.querySelector('.bet-options');
   const frame = document.querySelector('.panel-metal-frame');
@@ -3068,7 +3069,7 @@ const LightningOdds = (() => {
       const rail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       rail.setAttribute('d', outline);
       const region = rail.cloneNode();
-      region.setAttribute('transform', 'scale(' + (1 / 1839) + ' ' + (1 / 855) + ')');
+      region.setAttribute('transform', 'scale(' + (1 / 1844) + ' ' + (1 / 853) + ')');
       clip.append(region);
       const base = rail.cloneNode();
       base.classList.add('rail-base');
@@ -3090,7 +3091,7 @@ const LightningOdds = (() => {
     const sides = record.suited ? ['tie', 'suited'] : [record.winner];
     const element = panel();
     const paths = sides.map(side => '<path d="' + BET_SHAPES[side] + '" fill="white"/>').join('');
-    const mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1839 855">' + paths + '</svg>';
+    const mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1844 853">' + paths + '</svg>';
     element.style.setProperty('--bet-winner-mask', 'url("data:image/svg+xml,' + encodeURIComponent(mask) + '")');
     for (const side of sides) {
       const bet = element.querySelector('[data-bet="' + side + '"]');
@@ -3100,8 +3101,9 @@ const LightningOdds = (() => {
         bet.querySelector('strong').dataset.hitFactor = factor;
       }
       const edge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      edge.setAttribute('viewBox', '0 0 1839 855');
-      edge.setAttribute('preserveAspectRatio', 'none');
+      edge.setAttribute('viewBox', '0 0 1844 853');
+      edge.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      edge.dataset.side = side;
       edge.setAttribute('aria-hidden', 'true');
       edge.classList.add('bet-win-edge');
       edge.innerHTML = '<path d="' + BET_SHAPES[side] + '"/><path class="edge-core" d="' + BET_SHAPES[side] + '"/>';
