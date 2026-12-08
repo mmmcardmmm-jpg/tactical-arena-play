@@ -2260,7 +2260,13 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
   --card-scale:.737;
   --card-line:calc(var(--board-stage) - 156*var(--u));
 }
-.phone[data-layout=mobile] {--reveal-shift:calc(46*var(--u));}
+/* On shorter phones, use the hidden history space for the reveal.
+   Keep the Figma card line at 338/852 of the viewport when the chip rail fits. */
+.phone[data-layout=mobile] {
+  --reveal-shift:clamp(46 * var(--u),
+    calc(var(--content-height) * 338 / 852 + 156 * var(--u) - var(--stage-height)),
+    calc(var(--road-height) - 2 * var(--u)));
+}
 .phone[data-layout].reveal-start {
   --board-slide:var(--reveal-shift);
   --card-scale:1;
@@ -2447,6 +2453,15 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .phone[data-layout] .scene > #round-shield {
   top:max(calc(var(--card-line) - 60 * var(--u)),calc(var(--settlement-center) + 65.5 * var(--u)));
   translate:-50% 0; z-index:8; pointer-events:none;
+}
+/* Figma 157:18200 places the 66 × 88 badge directly above the card line. */
+.phone[data-layout=mobile] .scene > #round-shield {
+  left:calc(50% + .5 * var(--u));
+  top:calc(var(--card-line) - 88 * var(--u));
+}
+.phone[data-layout=mobile] .settlement-banner {
+  top:min(calc(var(--settlement-center) - var(--banner-height) / 2),
+    calc(var(--card-line) - 100 * var(--u) - var(--banner-height)));
 }
 .phone.settled-in-place:not(.returning) .card-holder::after {
   position:absolute; z-index:4; width:calc(66 * var(--u)); height:calc(26 * var(--u));
