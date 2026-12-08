@@ -58,6 +58,15 @@
 }
 
 
+/* Keep the moving actors visible throughout the round on portrait and wide tables. */
+.phone[data-layout].film-ready.pose-film .scene .scene-film {
+  display:block; visibility:visible; opacity:1;
+  background-image:url("low-guard.jpg");
+}
+.phone[data-layout].film-ready.pose-film .scene :is(.scene-backdrop,.battlefield) {
+  visibility:hidden; opacity:0;
+}
+
 /* Gather toward the existing token before its rim takes over. */
 .phone.resolving:not(.returning) #round-shield.gathering {
   visibility:visible; opacity:1; background-image:none; transition:none;
