@@ -2496,8 +2496,8 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   inset: 50% auto auto 50%;
   translate: -50% -50%;
   transform: none;
-  width: calc(72 * var(--u));
-  height: calc(72 * var(--u));
+  width: calc(68 * var(--u));
+  height: calc(68 * var(--u));
   margin: 0;
   padding: 0;
   border: 0;
@@ -2515,7 +2515,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 }
 .timer:is(.urgent, .sealed) .timer-ring[data-seconds] {
   --clock-inner: url("assets/countdown/compact-inner-red.svg");
-  --clock-track: url("assets/countdown/compact-track-red.svg");
+  --clock-track: url("assets/countdown/compact-track-red-v2.svg");
   --clock-lit: url("assets/countdown/compact-five-red.svg");
   --digit-color: #ff493e;
 }
@@ -2523,25 +2523,22 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background-color: rgb(0 0 0 / 50%);
-  background-image: var(--clock-inner), var(--clock-track), url("assets/countdown/compact-rim.svg");
-  background-size: 72.22222% 72.22222%, 94.44444% 94.44444%, 100% 100%;
+  background-color: transparent;
+  background-image: var(--clock-inner), var(--clock-track), url("assets/countdown/center-161.svg");
+  background-size: 76.470588% 76.470588%, 100% 100%, 76.470588% 76.470588%;
   background-position: center;
   background-repeat: no-repeat;
-  box-shadow: 0 0 calc(16 * var(--u)) rgb(0 0 0 / 60%);
-  -webkit-backdrop-filter: blur(calc(2 * var(--u)));
-  backdrop-filter: blur(calc(2 * var(--u)));
 }
 .countdown-dial::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--clock-lit) center / 94.44444% 94.44444% no-repeat;
+  background: var(--clock-lit) center / 100% 100% no-repeat;
   -webkit-mask-image: conic-gradient(#000 0 var(--sweep), transparent var(--sweep) 360deg);
   mask-image: conic-gradient(#000 0 var(--sweep), transparent var(--sweep) 360deg);
 }
 .timer:is(.urgent, .sealed) .countdown-dial::after {
-  background-position: calc(36.5 * var(--u)) calc(2 * var(--u));
+  background-position: calc(34.5 * var(--u)) 0;
   background-size: calc(34 * var(--u)) calc(64 * var(--u));
 }
 .timer-ring[data-seconds="0"] { --sweep: 0deg; }
@@ -2554,13 +2551,13 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .timer-ring[data-seconds="7"] { --sweep: 210deg; }
 .timer-ring[data-seconds="8"] { --sweep: 240deg; }
 .timer-ring[data-seconds="9"] { --sweep: 270deg; }
-.timer-ring[data-seconds="10"] { --sweep: 300deg; --digit-left: 14; }
-.timer-ring[data-seconds="11"] { --sweep: 330deg; --digit-left: 14; }
-.timer-ring[data-seconds="12"] { --sweep: 360deg; --digit-left: 14; }
+.timer-ring[data-seconds="10"] { --sweep: 300deg; --digit-left: 12; }
+.timer-ring[data-seconds="11"] { --sweep: 330deg; --digit-left: 12; }
+.timer-ring[data-seconds="12"] { --sweep: 360deg; --digit-left: 12; }
 
 .phone[data-layout] .round-focus .timer-ring[data-seconds] #seconds {
   position: absolute;
-  inset: calc(14 * var(--u)) auto auto calc(var(--digit-left, 16) * var(--u));
+  inset: calc(12 * var(--u)) auto auto calc(var(--digit-left, 14) * var(--u));
   display: block;
   width: calc(40 * var(--u));
   height: calc(48 * var(--u));
