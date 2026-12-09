@@ -67,26 +67,29 @@
   visibility:hidden; opacity:0;
 }
 
-/* Gather on the die-cut badge silhouette before showing its artwork or suit. */
+/* Transparent footage registered to the badge and revealed card faces. */
 .phone.resolving:not(.returning) #round-shield.gathering {
   visibility:visible; opacity:1; scale:1; background:none; transition:none;
 }
 #round-shield.gathering > :is(#flash-multiplier, #flash-suit), #round-shield.gathering::before { visibility:hidden; }
 .suit-current {
-  position:absolute; inset:0; width:100%; height:100%; z-index:4; overflow:visible;
-  pointer-events:none; fill:none; stroke-linecap:round; stroke-linejoin:round;
+  display:block; position:absolute; z-index:4; pointer-events:none;
+  background-repeat:no-repeat; background-size:800% 800%;
 }
-.suit-current .current-rail { stroke:#73bcff; stroke-width:.85; }
-.suit-current .current-bloom { stroke:#168dff; stroke-width:3.8; opacity:.75; filter:blur(1.7px); }
-.suit-current .current-wire { stroke:#79ddff; stroke-width:1.55; }
-.suit-current .current-hot { stroke:#f1fcff; stroke-width:1.1; }
-.suit-current .current-forks { stroke:#b0e8ff; stroke-width:.72; opacity:.88; }
-#round-shield.gathering .current-rail { stroke:#bcf0ff; }
+.suit-current.shield-film {
+  inset:-10.227273% -13.636364%;
+  background-image:url('shield-current.webp?v=jm2');
+}
+.suit-current.card-film {
+  inset:-9.375% -13.636364%;
+  background-image:url('card-current.webp?v=jm2');
+}
+.suit-current.charge-film {
+  inset:-25% -33.333333%;
+  background-image:url('badge-charge.webp?v=jm2'); background-size:800% 400%;
+}
 .phone .card .reveal-front:has(> .suit-current) { overflow:visible; }
 .phone .card .reveal-front:has(> .suit-current) > .deck-face { border-radius:inherit; overflow:hidden; }
-.reveal-front .current-bloom { stroke:#1474ff; stroke-width:5; opacity:.92; }
-.reveal-front .current-wire { stroke:#65cdff; stroke-width:1.9; }
-.reveal-front .current-hot { stroke:white; stroke-width:1.25; }
 
 /* The moving artwork and its contact shadow share the final chip's screen rectangle. */
 .table-chip-drop {
