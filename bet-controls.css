@@ -123,11 +123,6 @@
   top: calc(-2 * var(--u));
   color: #e6e6e6;
 }
-.phone[data-layout] .scene .round-focus .timer-ring[data-seconds] {
-  transform: scale(.88372); /* 86 to 76 at reference width, including the digits. */
-  transform-origin: center;
-}
-
 /* The Figma artwork already contains the rim and its glow. */
 .phone[data-layout] .console .bet-options::before,
 .phone[data-layout].bet-result-dim .console .bet-options::after {

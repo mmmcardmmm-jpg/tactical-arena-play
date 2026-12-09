@@ -2490,14 +2490,14 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 
 
 </style><link rel="preload" href="e83722f54c58.woff" as="font" type="font/woff" crossorigin><link rel="preload" as="image" href="92cdec26477f.webp"><style>
-/* CSGO2 161:23405. Keep the dial at the centre of the shared round-status slot. */
+/* CSGO2 161:23405. The artwork is inset 2px inside the 72px glass disc. */
 .phone[data-layout] .scene .round-focus .timer-ring[data-seconds] {
   position: absolute;
   inset: 50% auto auto 50%;
   translate: -50% -50%;
   transform: none;
-  width: calc(68 * var(--u));
-  height: calc(68 * var(--u));
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
   margin: 0;
   padding: 0;
   border: 0;
@@ -2506,40 +2506,42 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   box-shadow: none;
   backdrop-filter: none;
 }
-
 .timer-ring[data-seconds] {
   --clock-inner: url("assets/countdown/compact-inner-gold.svg");
   --clock-track: url("assets/countdown/compact-track-gold.svg");
-  --clock-lit: url("assets/countdown/compact-twelve-gold.svg");
+  --clock-lit: url("assets/countdown/gold-211-24072.svg");
   --digit-color: #ffc33b;
 }
 .timer:is(.urgent, .sealed) .timer-ring[data-seconds] {
   --clock-inner: url("assets/countdown/compact-inner-red.svg");
   --clock-track: url("assets/countdown/compact-track-red-v2.svg");
-  --clock-lit: url("assets/countdown/compact-five-red.svg");
+  --clock-lit: url("assets/countdown/red-161-21664.svg");
   --digit-color: #ff493e;
 }
 .countdown-dial {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background-color: transparent;
-  background-image: var(--clock-inner), var(--clock-track), url("assets/countdown/center-161.svg");
-  background-size: 76.470588% 76.470588%, 100% 100%, 76.470588% 76.470588%;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: var(--clock-inner) center / 72.2222% 72.2222% no-repeat,
+    var(--clock-track) center / 94.4264% 94.4264% no-repeat,
+    url("assets/countdown/center-161.svg") center / 72.2222% 72.2222% no-repeat,
+    rgb(0 0 0 / 50%);
+  box-shadow: 0 0 calc(16 * var(--u)) rgb(0 0 0 / 60%);
+  -webkit-backdrop-filter: blur(calc(2 * var(--u)));
+  backdrop-filter: blur(calc(2 * var(--u)));
 }
 .countdown-dial::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--clock-lit) center / 100% 100% no-repeat;
+  border-radius: 50%;
+  background: var(--clock-lit) center / 94.4264% 94.4264% no-repeat;
   -webkit-mask-image: conic-gradient(#000 0 var(--sweep), transparent var(--sweep) 360deg);
   mask-image: conic-gradient(#000 0 var(--sweep), transparent var(--sweep) 360deg);
 }
 .timer:is(.urgent, .sealed) .countdown-dial::after {
-  background-position: calc(34.5 * var(--u)) 0;
-  background-size: calc(34 * var(--u)) calc(64 * var(--u));
+  background-position: calc(36.5 * var(--u)) calc(2 * var(--u));
+  background-size: calc(33.495 * var(--u)) calc(63.186 * var(--u));
 }
 .timer-ring[data-seconds="0"] { --sweep: 0deg; }
 .timer-ring[data-seconds="1"] { --sweep: 30deg; }
@@ -2551,13 +2553,12 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .timer-ring[data-seconds="7"] { --sweep: 210deg; }
 .timer-ring[data-seconds="8"] { --sweep: 240deg; }
 .timer-ring[data-seconds="9"] { --sweep: 270deg; }
-.timer-ring[data-seconds="10"] { --sweep: 300deg; --digit-left: 12; }
-.timer-ring[data-seconds="11"] { --sweep: 330deg; --digit-left: 12; }
-.timer-ring[data-seconds="12"] { --sweep: 360deg; --digit-left: 12; }
-
+.timer-ring[data-seconds="10"] { --sweep: 300deg; --digit-left: 14; }
+.timer-ring[data-seconds="11"] { --sweep: 330deg; --digit-left: 14; }
+.timer-ring[data-seconds="12"] { --sweep: 360deg; --digit-left: 14; }
 .phone[data-layout] .round-focus .timer-ring[data-seconds] #seconds {
   position: absolute;
-  inset: calc(12 * var(--u)) auto auto calc(var(--digit-left, 14) * var(--u));
+  inset: calc(14 * var(--u)) auto auto calc(var(--digit-left, 16) * var(--u));
   display: block;
   width: calc(40 * var(--u));
   height: calc(48 * var(--u));
@@ -2571,7 +2572,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=road-touch-23"><link rel="preload" as="image" href="token-gather.webp"><link rel="stylesheet" href="table-finish.css?v=close-1"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="token-gather.webp"><link rel="stylesheet" href="table-finish.css?v=round-hud-161-2"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->

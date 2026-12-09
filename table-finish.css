@@ -164,3 +164,20 @@ body.reduced .phone .card.turning > .reveal-front::after { animation: none; }
   body:not(.full-motion) .phone .card.turning > :is(.reveal-back,.reveal-front),
   body:not(.full-motion) .phone .card.turning > .reveal-front::after { animation: none; }
 }
+
+/* Reserve room for the toolbar and the lightning badge when a payout is shown. */
+.phone[data-layout] {
+  --countdown-center-y: calc(var(--stage-height) * .57 - 59.5 * var(--u));
+}
+.phone[data-layout=mobile] {
+  --countdown-center-y: calc(var(--stage-height) - 187 * var(--u));
+}
+.phone[data-layout] .settlement-banner {
+  --notice-top: min(calc(var(--countdown-center-y) - var(--banner-height) / 2),
+    calc(var(--settlement-center) - var(--banner-height) / 2 - 16 * var(--u)));
+  top: max(calc(44 * var(--u)), var(--notice-top));
+}
+.phone[data-layout=mobile] .settlement-banner {
+  top: max(calc(44 * var(--u)), min(var(--notice-top),
+    calc(var(--card-line) - 112 * var(--u) - var(--banner-height))));
+}
