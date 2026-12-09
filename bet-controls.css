@@ -6,8 +6,16 @@
   display: block;
   left: auto;
   right: 0;
-  width: calc(78 * var(--u));
-  height: calc(20 * var(--u));
+  width: calc(88 * var(--u));
+  --hit-height: max(44px, calc(32 * var(--u)));
+  --art-top: calc(var(--hit-height) - 26 * var(--u));
+  top: calc(0px - var(--art-top));
+  height: var(--hit-height);
+  border-radius: 0;
+  touch-action: manipulation;
+}
+.phone:is([data-layout=wide],[data-layout=tablet]) .console .wager-bar #lightning {
+  --art-top: calc(8 * var(--u));
 }
 .phone[data-layout] .console .wager-bar #lightning[aria-pressed="true"] {
   --switch-text: #e4c47c;
@@ -15,7 +23,7 @@
 }
 .phone[data-layout] #lightning > img {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: var(--art-top) auto auto 0;
   width: calc(20 * var(--u));
   height: calc(20 * var(--u));
   translate: none;
@@ -25,7 +33,7 @@
 .phone[data-layout] #lightning > span {
   position: absolute;
   left: calc(20 * var(--u));
-  top: calc(2 * var(--u));
+  top: calc(var(--art-top) + 2 * var(--u));
   translate: none;
   color: var(--switch-text);
   font: 400 calc(12 * var(--u)) / calc(16 * var(--u)) var(--font);
@@ -34,8 +42,8 @@
 .phone[data-layout] #lightning .toggle {
   position: absolute;
   left: calc(48 * var(--u));
-  top: var(--u);
-  width: calc(30 * var(--u));
+  top: calc(var(--art-top) + var(--u));
+  width: calc(40 * var(--u));
   height: calc(18 * var(--u));
   border-radius: calc(20 * var(--u));
   background: #0e2635;
@@ -43,15 +51,15 @@
 .phone[data-layout] #lightning .toggle::before {
   left: calc(3 * var(--u));
   top: calc(3 * var(--u));
-  width: calc(12 * var(--u));
+  width: calc(20 * var(--u));
   height: calc(12 * var(--u));
-  border-radius: 50%;
+  border-radius: calc(6 * var(--u));
   translate: none;
   transform: none;
   background: var(--switch-thumb);
 }
 .phone[data-layout] #lightning[aria-pressed="true"] .toggle::before {
-  transform: translateX(calc(12 * var(--u)));
+  transform: translateX(calc(14 * var(--u)));
 }
 
 .phone[data-layout] .console .chip-toolbar {
@@ -89,8 +97,8 @@
 .phone[data-layout] .chip-toolbar .rail-control > svg {
   display: block; width: 100%; height: 100%; stroke: none; filter: none;
 }
-.phone[data-layout] .chip-toolbar .rail-control:disabled { color: #647e90; opacity: 1; }
-.phone[data-layout] .chip-toolbar :is(#clear,#undo):enabled { color: #c3d2dd; filter: none; }
+.phone[data-layout] .chip-toolbar :is(#clear,#undo):disabled { color: #c3d2dd; opacity: .3; }
+.phone[data-layout] .chip-toolbar :is(#clear,#undo):enabled { color: #c3d2dd; opacity: .5; filter: none; }
 
 .phone[data-layout] .chip-toolbar #chips.chips {
   padding-inline: 0;
@@ -152,8 +160,9 @@ main.phone[data-layout]::before { background: #03131d; }
 }
 .phone[data-layout] > .road .legends {
   position: absolute;
-  inset: 0 calc(64 * var(--u)) 0 calc(88 * var(--u));
-  display: flex;
+  inset: 0 auto 0 calc(93 * var(--u));
+  display: grid;
+  grid-template-columns: minmax(calc(55 * var(--u)), max-content) minmax(calc(46 * var(--u)), max-content) minmax(calc(47 * var(--u)), max-content) max-content;
   align-items: center;
   justify-content: space-between;
   gap: 0;
@@ -162,24 +171,27 @@ main.phone[data-layout]::before { background: #03131d; }
   display: inline-flex;
   align-items: center;
   gap: 0;
-  font-size: calc(10 * var(--u));
+  font: 500 calc(12 * var(--u))/calc(16 * var(--u)) "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .phone[data-layout] > .road .legend b {
-  font: 400 calc(12 * var(--u))/calc(16 * var(--u)) 'Barlow Semi Condensed', sans-serif;
+  font: inherit;
+  font-weight: 400;
   color: #adc0ca;
 }
 .phone[data-layout] > .road .legend::before {
   width: calc(12 * var(--u)); height: calc(12 * var(--u));
   margin-right: calc(4 * var(--u)); border: calc(2 * var(--u)) solid currentColor;
 }
-.phone[data-layout] > .road .blue-dot { color: #2668cf; }
+.phone[data-layout] > .road .blue-dot { color: #2668cf; font-weight: 600; }
 .phone[data-layout] > .road .gold-dot { color: #b47d23; }
 .phone[data-layout] > .road .green-dot { color: #14838b; }
-.phone[data-layout] > .road .flash-dot { color: #e4c47c; }
+.phone[data-layout] > .road .flash-dot { color: #c3a052; }
 .phone[data-layout] > .road .flash-dot::before { display: none; }
 .phone[data-layout] > .road .flash-dot .road-bolt {
   width: calc(14 * var(--u)); height: calc(14 * var(--u));
-  margin-right: calc(3 * var(--u)); fill: currentColor;
+  margin-right: calc(3 * var(--u)); fill: #e4c47c;
 }
 .phone[data-layout] > .road #road-grid {
   left: calc(6 * var(--u)); bottom: calc(1 * var(--u)); top: auto;
