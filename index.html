@@ -2465,14 +2465,9 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   top:min(calc(var(--settlement-center) - var(--banner-height) / 2),
     calc(var(--card-line) - 100 * var(--u) - var(--banner-height)));
 }
-.phone.settled-in-place:not(.returning) .card-holder::after {
-  position:absolute; z-index:4; width:calc(66 * var(--u)); height:calc(26 * var(--u));
-  left:50%; bottom:calc(-4 * var(--u)); transform:translateX(-50%); pointer-events:none;
-  background:var(--card-outcome-art) center/contain no-repeat; filter:drop-shadow(0 2px 3px #0007);
+.phone[data-layout=mobile] .scene-film video {
+  top: clamp(8px, calc(12 * var(--u)), 16px);
 }
-.phone[data-victor=ct] .card-holder.ct,.phone[data-victor=t] .card-holder.terrorist {--card-outcome-art:url('2f36dd8abd74.png');}
-.phone[data-victor=ct] .card-holder.terrorist,.phone[data-victor=t] .card-holder.ct {--card-outcome-art:url('85fe77ee5fe9.png');}
-.phone.settled-in-place:not(.returning):is([data-victor=ct],[data-victor=t]) .card-holder::after {content:'';}
 
 
 </style><link rel="preload" href="e83722f54c58.woff" as="font" type="font/woff" crossorigin><link rel="preload" as="image" href="92cdec26477f.webp"><style>
