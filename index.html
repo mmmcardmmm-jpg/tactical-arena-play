@@ -2572,7 +2572,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="token-gather.webp"><link rel="stylesheet" href="table-finish.css?v=round-hud-161-2"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="stylesheet" href="table-finish.css?v=rim-152"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -3370,7 +3370,7 @@ function motionReduced() { return document.body.classList.contains('reduced') ||
 const RoundPresentation = Object.freeze({
   noticeFadeIn: 250, noticeHold: 700, noticeFadeOut: 250,
   noticeQuiet: 200, opening: 1400, transition: 600, quiet: 300,
-  thunder: 2200, badge: 2700, badgeSettled: 3500, badgeFade: 800,
+  thunder: 2200, gatherDuration: 1150, badge: 2950, badgeSettled: 3500, badgeFade: 800,
   flip: 620, flipPause: 700, badgePause: 1200, firstFlip: 4700, secondFlip: 6020,
   blink: 7640, blinkDuration: 3000, shot: 11240, announcement: 11840, result: 12240,
   income: 13090, release: 13990,
@@ -3446,7 +3446,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
   const finalPayout = Math.round(((r.invested || 0) + r.net) * 100) / 100;
   $('#result-net').textContent = r.trialTarget ? '0' : r.invested ? signed(r.net) : '—';
   $('#result-detail').textContent = detail(finalPayout);
-  $('#result-detail').title = '本局净盈利已扣除投注与20%闪电费用；返还已包含闪电加成';
+  $('#result-detail').title = r.lightning && r.invested ? (r.flash ? '本局已开启闪电，命中的投注按本局闪电赔率结算' : '本局已开启闪电，未命中闪电加成') : '本局按普通赔率结算';
   $('#flash-multiplier').textContent = multiplier === 1 ? '' : multiplier + 'x';
   $('#round-shield').dataset.multiplier = String(multiplier);
   $('#flash-suit').dataset.suit = ['spade','heart','club','diamond'][r.flashSuit ?? 0];
@@ -3466,7 +3466,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
       card.classList.add('turning');
       presentationTimers.push(PreviewTools.setTimeout(() => card.classList.remove('turning'), timing.flip - late));
     }
-    if (r.lightning && Math.floor(r.cards[side === 'ct' ? 0 : 1] / 13) === r.flashSuit && elapsed < timing.returnAt) {
+    if (Math.floor(r.cards[side === 'ct' ? 0 : 1] / 13) === r.flashSuit && elapsed < timing.returnAt) {
       SuitCurrent.trace(card.querySelector('.reveal-front'), false, time + late - timing.badge);
     }
     phone.classList.add('open-' + side);
@@ -3479,14 +3479,14 @@ function showRoundResult(r, animate = true, elapsed = 0) {
     [timing.opening, () => {
       phone.classList.add('reveal-start');
     }],
-    [timing.badge - 800, () => {
-      if (r.lightning && !motionOff && elapsed < timing.badge)
-        SuitCurrent.gather(elapsed + PreviewTools.performanceNow() - presentedAt - (timing.badge - 800), 800);
+    [timing.badge - timing.gatherDuration, () => {
+      if (!motionOff && elapsed < timing.badge)
+        SuitCurrent.gather(elapsed + PreviewTools.performanceNow() - presentedAt - (timing.badge - timing.gatherDuration), timing.gatherDuration);
     }],
     [timing.badge, () => {
       SuitCurrent.form();
       phone.classList.add('badge-revealed');
-      if (r.lightning && elapsed < timing.returnAt) SuitCurrent.trace($('#round-shield'), true, elapsed + PreviewTools.performanceNow() - presentedAt - timing.badge);
+      if (elapsed < timing.returnAt) SuitCurrent.trace($('#round-shield'), true, elapsed + PreviewTools.performanceNow() - presentedAt - timing.badge);
       if (!motionOff && elapsed < timing.badge + 1500) {
         phone.style.setProperty('--badge-electric-elapsed', -Math.max(0, elapsed - timing.badge) + 'ms');
         phone.classList.add('badge-electric');
@@ -3653,52 +3653,7 @@ const HudElectric = (() => {
   return {start,stop};
 })();
 
-/* Shared phase makes the token and every revealed card of its suit pulse together. */
-const SuitCurrent = (() => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const shieldEdge = 'M20 3H77L94 19V59L97 66L93 70V106L50 129L6 106V72L3 69L6 63V19Z';
-  const cardEdge = 'M9 3H91Q97 3 97 10V123Q97 130 90 130H10Q3 130 3 123V10Q3 3 9 3Z';
-  function trace(host, shield, elapsed) {
-    if (!host || host.querySelector('.suit-current')) return;
-    const svg = document.createElementNS(ns,'svg');
-    svg.setAttribute('viewBox','0 0 100 133');
-    svg.setAttribute('preserveAspectRatio','none');
-    svg.setAttribute('aria-hidden','true');
-    svg.classList.add('suit-current');
-    svg.style.setProperty('--current-offset', -(Math.max(0,elapsed) % 1400)+'ms');
-    for (const type of ['trail','core']) {
-      const path = document.createElementNS(ns,'path');
-      path.setAttribute('d',shield ? shieldEdge : cardEdge);
-      path.setAttribute('pathLength','100');
-      path.setAttribute('class',type);
-      svg.append(path);
-    }
-    host.append(svg);
-  }
-  function gather(delay, duration) {
-    const host = document.getElementById('round-shield');
-    const sprite = document.createElement('i');
-    sprite.classList.add('token-gather');
-    sprite.setAttribute('aria-hidden','true');
-    sprite.style.animationDuration = duration+'ms';
-    sprite.style.animationDelay = -Math.max(0,delay)+'ms';
-    host.append(sprite);
-    host.classList.add('gathering');
-  }
-  function form() {
-    const host = document.getElementById('round-shield');
-    host.classList.remove('gathering');
-    host.querySelector('.token-gather')?.remove();
-  }
-  function clear() {
-    form();
-    document.querySelectorAll('.suit-current').forEach(n=>n.remove());
-  }
-  return {trace,gather,form,clear};
-})();
-
-
-</script><script>
+</script><script src="rim-current.js?v=rim-152"></script><script>
 /* Presentation values never write to the settled points ledger. */
 const WalletMotion = (() => {
   let value = null, target = null, held = false, frame = 0, rollTimer = 0, gainTimer = 0, gainLabel = null;

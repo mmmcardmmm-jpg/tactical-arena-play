@@ -67,31 +67,26 @@
   visibility:hidden; opacity:0;
 }
 
-/* Gather toward the existing token before its rim takes over. */
+/* Gather on the die-cut badge silhouette before showing its artwork or suit. */
 .phone.resolving:not(.returning) #round-shield.gathering {
-  visibility:visible; opacity:1; background-image:none; transition:none;
+  visibility:visible; opacity:1; scale:1; background:none; transition:none;
 }
-#round-shield.gathering > :not(.token-gather), #round-shield.gathering::before { visibility:hidden; }
-.token-gather {
-  position:absolute; left:50%; top:50%; width:185%; aspect-ratio:3/4;
-  transform:translate(-50%,-50%); pointer-events:none;
-  background:url("token-gather.webp") left center / 2000% 100% no-repeat;
-  animation:token-condense 800ms steps(20,jump-none) both;
-}
-@keyframes token-condense {
-  from { background-position-x:0%; }
-  to { background-position-x:100%; }
-}
+#round-shield.gathering > :is(#flash-multiplier, #flash-suit), #round-shield.gathering::before { visibility:hidden; }
 .suit-current {
-  position:absolute; inset:0; width:100%; height:100%; z-index:4; overflow:visible; pointer-events:none;
-  fill:none; stroke-linecap:round; stroke-linejoin:round;
+  position:absolute; inset:0; width:100%; height:100%; z-index:4; overflow:visible;
+  pointer-events:none; fill:none; stroke-linecap:round; stroke-linejoin:round;
 }
-.suit-current path { vector-effect:non-scaling-stroke; animation:token-card-current 1400ms linear var(--current-offset,0ms) infinite; }
-.suit-current .trail { stroke:#4acbff; stroke-width:2.2px; stroke-dasharray:14 4 2 41 7 32; opacity:.85; }
-.suit-current .core { stroke:#e8fbff; stroke-width:1px; stroke-dasharray:7 6 2 46 4 35; }
-@keyframes token-card-current { from {stroke-dashoffset:0} to {stroke-dashoffset:-100} }
-body.reduced .suit-current path { animation:none; stroke-dasharray:none; }
-@media(prefers-reduced-motion:reduce){body:not(.full-motion) .suit-current path { animation:none; stroke-dasharray:none; }}
+.suit-current .current-rail { stroke:#73bcff; stroke-width:.85; }
+.suit-current .current-bloom { stroke:#168dff; stroke-width:3.8; opacity:.75; filter:blur(1.7px); }
+.suit-current .current-wire { stroke:#79ddff; stroke-width:1.55; }
+.suit-current .current-hot { stroke:#f1fcff; stroke-width:1.1; }
+.suit-current .current-forks { stroke:#b0e8ff; stroke-width:.72; opacity:.88; }
+#round-shield.gathering .current-rail { stroke:#bcf0ff; }
+.phone .card .reveal-front:has(> .suit-current) { overflow:visible; }
+.phone .card .reveal-front:has(> .suit-current) > .deck-face { border-radius:inherit; overflow:hidden; }
+.reveal-front .current-bloom { stroke:#1474ff; stroke-width:5; opacity:.92; }
+.reveal-front .current-wire { stroke:#65cdff; stroke-width:1.9; }
+.reveal-front .current-hot { stroke:white; stroke-width:1.25; }
 
 /* The moving artwork and its contact shadow share the final chip's screen rectangle. */
 .table-chip-drop {
