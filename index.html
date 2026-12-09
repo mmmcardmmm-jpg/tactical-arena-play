@@ -2465,8 +2465,27 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   top:min(calc(var(--settlement-center) - var(--banner-height) / 2),
     calc(var(--card-line) - 100 * var(--u) - var(--banner-height)));
 }
+.phone[data-layout=mobile] .scene-film {
+  /* The dial center is 187 design units above the betting stage bottom.
+     In the approved 393-wide frame the resting eyes are 171 units from the top. */
+  --film-top: calc(var(--stage-height) - (187 + 171 * var(--film-zoom)) * var(--u));
+}
 .phone[data-layout=mobile] .scene-film video {
-  top: 0;
+  top: var(--film-top);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 99%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 99%, transparent);
+}
+.phone[data-layout=mobile] .scene-film::before {
+  content: '';
+  position: absolute;
+  top: var(--film-top);
+  left: 0;
+  width: 100%;
+  aspect-ratio: 720 / 2016;
+  background: url('scene-overscan.webp') center / 100% 100% no-repeat;
+  transform-origin: 50% 0;
+  transform: scale(var(--film-zoom)) translateY(-26.785714%);
+  pointer-events: none;
 }
 
 
