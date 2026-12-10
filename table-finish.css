@@ -78,15 +78,15 @@
 }
 .suit-current.shield-film {
   inset:-17.045455% -22.727273%;
-  background-image:url('shield-current.webp?v=inward5');
+  background-image:url('shield-current.webp?v=outline216');
 }
 .suit-current.card-film {
   inset:-15.625% -22.727273%;
-  background-image:url('card-current.webp?v=inward5');
+  background-image:url('card-current.webp?v=outline216');
 }
 .suit-current.charge-film {
   inset:-64.772727% -163.636364%;
-  background-image:url('badge-charge.webp?v=inward5'); background-size:800% 400%;
+  background-image:url('badge-charge.webp?v=outline216'); background-size:800% 400%;
 }
 .phone .card .reveal-front:has(> .suit-current) { overflow:visible; }
 .phone .card .reveal-front:has(> .suit-current) > .deck-face { border-radius:inherit; overflow:hidden; }
@@ -179,3 +179,13 @@ body.reduced .phone .card.turning > .reveal-front::after { animation: none; }
   top: max(calc(44 * var(--u)), min(var(--notice-top),
     calc(var(--card-line) - 112 * var(--u) - var(--banner-height))));
 }
+
+/* Figma comparison components occupy a 40-unit square between the cards. */
+.phone .duel #card-comparison {
+  width:calc(40 * var(--u)); height:calc(40 * var(--u));
+  background:var(--relation-art, none) center / contain no-repeat;
+  font-size:0; text-shadow:none;
+}
+#card-comparison[data-relation="less"] { --relation-art:url('compare-less.svg'); }
+#card-comparison[data-relation="equal"] { --relation-art:url('compare-equal.svg'); }
+#card-comparison[data-relation="greater"] { --relation-art:url('compare-greater.svg'); }
