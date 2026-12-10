@@ -81,7 +81,8 @@
   background-image:url('shield-current.webp?v=outline216');
 }
 .suit-current.card-film {
-  inset:-15.625% -22.727273%;
+  /* The sprite has uneven transparent margins. Align its bright arc to the card. */
+  inset:-12.085% -16.798% -13.350% -18.538%;
   background-image:url('card-current.webp?v=outline216');
 }
 .suit-current.charge-film {
