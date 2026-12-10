@@ -74,19 +74,19 @@
 #round-shield.gathering > :is(#flash-multiplier, #flash-suit), #round-shield.gathering::before { visibility:hidden; }
 .suit-current {
   display:block; position:absolute; z-index:4; pointer-events:none;
-  background-repeat:no-repeat; background-size:800% 800%;
+  background-repeat:no-repeat; background-size:1600% 800%;
 }
 .suit-current.shield-film {
-  inset:-10.227273% -13.636364%;
-  background-image:url('shield-current.webp?v=jm2');
+  inset:-17.045455% -22.727273%;
+  background-image:url('shield-current.webp?v=slow3');
 }
 .suit-current.card-film {
-  inset:-9.375% -13.636364%;
-  background-image:url('card-current.webp?v=jm2');
+  inset:-15.625% -22.727273%;
+  background-image:url('card-current.webp?v=slow3');
 }
 .suit-current.charge-film {
-  inset:-25% -33.333333%;
-  background-image:url('badge-charge.webp?v=jm2'); background-size:800% 400%;
+  inset:-64.772727% -163.636364%;
+  background-image:url('badge-charge.webp?v=slow3'); background-size:800% 400%;
 }
 .phone .card .reveal-front:has(> .suit-current) { overflow:visible; }
 .phone .card .reveal-front:has(> .suit-current) > .deck-face { border-radius:inherit; overflow:hidden; }

@@ -2218,7 +2218,7 @@ body:has(main.phone) #modal[data-view=settings] #preview-toolbar {
   opacity:0;transition:opacity .28s ease;
 }
 .phone.badge-revealed:not(.returning) #round-shield {visibility:visible;opacity:1;scale:1;transition-delay:0s;}
-.phone:is(.open-ct,.open-t) #round-shield::before {opacity:1;}
+.phone #round-shield.suit-matched::before {opacity:1;}
 /* The Figma component is 66 × 88, with a 32-unit label above a 46-unit suit. */
 #round-shield #flash-multiplier {
   all:unset;position:absolute;left:50%;translate:-50% 0;top:calc(6*var(--u));
@@ -2239,8 +2239,8 @@ body:has(main.phone) #modal[data-view=settings] #preview-toolbar {
 #flash-suit[data-suit=heart]{--suit-art:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0NiA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjIxNzcgMTMuNjk5QzguNjg3NzUgMTYuMjI4OSA4LjU3NDkxIDIwLjI5NDUgMTAuOTYwNiAyMi45NjA4TDIzIDM2LjQxNjZMMzAuNjY2NyAyNC45MTY2TDIxLjAzOTMgMTQuMDA1NkMxOC40NjY2IDExLjA4OTkgMTMuOTY3MiAxMC45NDk0IDExLjIxNzcgMTMuNjk5WiIgZmlsbD0iI0U1MDMyOSIvPgo8cGF0aCBkPSJNMzQuNzgyMyAxMy42OTlDMzcuMzEyMiAxNi4yMjg5IDM3LjQyNTEgMjAuMjk0NSAzNS4wMzk0IDIyLjk2MDhMMjMgMzYuNDE2NkwxNS4zMzMzIDI0LjkxNjZMMjQuOTYwNyAxNC4wMDU2QzI3LjUzMzQgMTEuMDg5OSAzMi4wMzI4IDEwLjk0OTQgMzQuNzgyMyAxMy42OTlaIiBmaWxsPSIjRTUwMzI5Ii8+Cjwvc3ZnPgo=')}
 #flash-suit[data-suit=club]{--suit-art:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0NiA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjIuOTk5OCIgY3k9IjE2LjI5MTciIHI9IjYuNzA4MzMiIGZpbGw9IiMyMDE2MTkiLz4KPGNpcmNsZSBjeD0iMTYuMjkxOCIgY3k9IjI3Ljc5MTciIHI9IjYuNzA4MzMiIGZpbGw9IiMyMDE2MTkiLz4KPGNpcmNsZSBjeD0iMjkuNzA4MyIgY3k9IjI3Ljc5MTciIHI9IjYuNzA4MzMiIGZpbGw9IiMyMDE2MTkiLz4KPHBhdGggZD0iTTIzLjAwMDIgMzMuNTQxNkwyNy43OTE4IDM4LjMzMzNIMTguMjA4NUwyMy4wMDAyIDMzLjU0MTZaIiBmaWxsPSIjMjAxNjE5Ii8+CjxwYXRoIGQ9Ik0xOS4xNjY1IDE5LjE2NjZIMjYuODMzMlYyNy43OTE2SDE5LjE2NjVWMTkuMTY2NloiIGZpbGw9IiMyMDE2MTkiLz4KPC9zdmc+Cg==')}
 #flash-suit[data-suit=diamond]{--suit-art:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0NiA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwLjU0MTUgMjMuOTU4M0wxMS45MTA4IDIyLjU4OUMxNS40NTY4IDE5LjA0MyAxOC41NTQ1IDE1LjA3NTYgMjEuMTM0NSAxMC43NzU1TDIyLjk5OTggNy42NjY2M0wyNC44NjUxIDEwLjc3NTVDMjcuNDQ1MiAxNS4wNzU2IDMwLjU0MjkgMTkuMDQzIDM0LjA4ODggMjIuNTg5TDM1LjQ1ODIgMjMuOTU4M0wzNC4wODg4IDI1LjMyNzZDMzAuNTQyOSAyOC44NzM2IDI3LjQ0NTIgMzIuODQxIDI0Ljg2NTEgMzcuMTQxMUwyMi45OTk4IDQwLjI1TDIxLjEzNDUgMzcuMTQxMUMxOC41NTQ1IDMyLjg0MSAxNS40NTY4IDI4Ljg3MzYgMTEuOTEwOCAyNS4zMjc2TDEwLjU0MTUgMjMuOTU4M1oiIGZpbGw9IiNFNTAzMjkiLz4KPC9zdmc+Cg==')}
-.phone:is(.open-ct,.open-t) #round-shield #flash-suit i {background:#201619;}
-.phone:is(.open-ct,.open-t) #round-shield #flash-suit.red i {background:#e50329;}
+.phone #round-shield.suit-matched #flash-suit i {background:#201619;}
+.phone #round-shield.suit-matched #flash-suit.red i {background:#e50329;}
 .phone[data-layout] .ct-bet .faction-emblem {--team-art:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjQgMjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTE2IDEzNEwxMTggMTM1TDEyMCAxNDBMMTIwIDE0NUwxMTkgMTQ2TDExNyAxNDRMMTE1IDEzNlogTTEwNyAxMzRMMTA4IDEzNkwxMDYgMTQ0TDEwMyAxNDVMMTAyIDE0NEwxMDQgMTM3WiBNMTIwIDEzM0wxMjIgMTM0TDEyMyAxMzlMMTI1IDE0MkwxMjQgMTQ0TDEyMSAxNDJMMTE5IDEzN1ogTTEwMyAxMzNMMTA0IDEzN0wxMDIgMTQyTDk5IDE0NEw5OCAxNDJMMTAwIDEzOUwxMDEgMTM0WiBNMTA2IDExNEwxMTIgMTIwTDExOCAxMTRMMTU4IDE2NUwxNjMgMTgwTDE2NiAxOTRMMTY3IDIwNkwxNjUgMjA4TDE2MiAyMDhMMTU5IDIwNUwxNTUgMTgyTDE1MiAxNzNMMTQ3IDE2NEwxMTMgMTIzTDExMiAxMjVMMTEwIDEyM0w3OSAxNjBMNjkgMTc5TDY0IDIwNUw2MSAyMDhMNTcgMjA3TDU2IDIwM0w1NyAyMDJMNTggMTkwTDYyIDE3NEw2NiAxNjRaIE03MCAzNEw3MCA0Mkw2OSA0M0w2NiAzOUw2NCA0NEw2NSA1M0w2NCA1NEw1OSA0OEw1NyA1Nkw1NyA2NUw1OCA2N0w1NyA2OEw1MSA2MUw1MCA2Mkw0OSA3Mkw1MSA4MUw1MCA4Mkw0NSA3N0w0NCA3OEw0NyA5M0w0NiA5NEwzNyA4M0wzNiA4NEw0MSAxMDNMMzkgMTA0TDMwIDk5TDMyIDEwNkw0MCAxMTZMMzcgMTE3TDI5IDExNEwyOSAxMTZMNDAgMTI4TDM5IDEyOUwyOSAxMjlMMzIgMTMzTDQzIDEzOUw0MSAxNDFMMzUgMTQzTDQ3IDE0NEw1NCAxNDZMMzcgMTUxTDM3IDE1Mkw0NCAxNTRMNjAgMTU0TDYxIDE1NUw2MSAxNTdMNTYgMTY0TDUxIDE4M0w1MSAxODhMNTAgMTg5TDUwIDIwNkw1NSAyMTJMNjMgMjEyTDY2IDIwOUw2OCAyMDRMNzAgMTg4TDczIDE3OUw3NiAxNzdMNzkgMTc3TDgxIDE4M0w4MyAxODNMOTUgMTcyTDEwMCAxNjRMMTA2IDE0NkwxMDggMTM2TDEwOSAxMzVMMTExIDEzNkwxMTAgMTQ3TDExMiAxNDhMMTEzIDE0N0wxMTMgMTM2TDExNCAxMzVMMTIxIDE1OEwxMjcgMTcwTDE0MCAxODNMMTQyIDE4M0wxNDQgMTc3TDE0OSAxNzhMMTUxIDE4MEwxNTEgMTgzTDE1MyAxODdMMTU3IDIwOUwxNjAgMjEyTDE2NCAyMTNMMTcwIDIxMUwxNzMgMjA3TDE3NCAyMDJMMTczIDE4NkwxNjkgMTY5TDE2MiAxNTVMMTYzIDE1NEwxNzkgMTU0TDE4NiAxNTJMMTg2IDE1MUwxNjkgMTQ2TDE3MCAxNDVMMTg4IDE0M0wxODIgMTQxTDE4MCAxMzlMMTkwIDEzNEwxOTUgMTI5TDE4NCAxMjlMMTgzIDEyOEwxOTAgMTIyTDE5NSAxMTVMMTkxIDExNUwxODYgMTE3TDE4NCAxMTZMMTkwIDEwOEwxOTQgOTlMMTgzIDEwNUwxODIgMTA0TDE4NyA4OEwxODcgODNMMTc3IDk1TDE3NiA5MkwxNzkgODRMMTc5IDc4TDE3OCA3N0wxNzMgODFMMTcyIDgwTDE3NCA3MkwxNzMgNjJMMTcyIDYxTDE2NiA2OEwxNjUgNjdMMTY0IDQ5TDE2MyA0OEwxNTkgNTRMMTU4IDUzTDE1NyA0MUwxNTYgMzlMMTUzIDQzTDE1MiA0MkwxNTIgMzVMMTUxIDM0TDE0OSAzOEwxNTQgNDhMMTY1IDc4TDE3MSAxMDVMMTcxIDEyOEwxNjggMTM1TDE2MiAxNDBMMTU2IDE0MEwxNTIgMTM1TDE1MiAxMTdMMTUwIDExNkwxNDUgMTE3TDEzOCAxMjJMMTI1IDEwNkwxMjUgMTAzTDEzMSA5M0wxMzEgNTJMMTI5IDQ4TDEyNSA0NkwxMTQgODBMMTE4IDg0TDExOCA4OEwxMTUgOTJMMTA5IDkyTDEwNSA4N0wxMDcgODJMMTA5IDgxTDEwOSA3OUw5OCA0Nkw5MyA1MUw5MiA5MUw5OSAxMDVMODYgMTIyTDc4IDExN0w3MSAxMTdMNzEgMTM2TDY4IDE0MEw2MiAxNDBMNTUgMTM0TDUyIDEyNkw1MiAxMDhMNTMgMTA3TDU1IDkwTDU4IDgyTDU5IDc1TDY3IDUxTDczIDM4WiBNMTUwIDE1TDE1MCAyNkwxNDkgMjdMMTQyIDE5TDEzOSAxOEwxNDYgMzJMMTQ4IDMzTDE1MSAyOEwxNTMgMzBMMTU1IDM2TDE1NyAzNEwxNjEgNDJMMTYxIDQ2TDE2NCA0M0wxNjggNTBMMTY5IDYwTDE3MyA1NUwxNzUgNTdMMTc4IDY1TDE3NyA3NEwxODEgNzFMMTgyIDcyTDE4MyA4MkwxODkgNzZMMTkxIDgwTDE5MSA5M0wxODkgOTdMMTk1IDk0TDE5OCA5NUwxOTggMTAyTDE5MyAxMTFMMTk4IDExMUwxOTkgMTEwTDIwMCAxMTNMMTk4IDExOEwxOTMgMTI0TDIwMSAxMjZMMTk5IDEzMEwxODkgMTM5TDE5NCAxNDFMMTk1IDE0M0wxODYgMTQ4TDE5MiAxNTBMMTkzIDE1MkwxODMgMTU4TDE2OSAxNjBMMTcyIDE2NUwxNzQgMTc0TDE3NiAxNzRMMTk2IDE2MUwyMDAgMTU3TDE5NSAxNTdMMTk0IDE1NkwyMDMgMTUxTDIwNyAxNDVMMjAwIDE0NEwxOTkgMTQyTDIwNSAxMzlMMjEyIDEzMUwyMTIgMTI4TDIwNSAxMjhMMjA0IDEyN0wyMTIgMTE5TDIxMyAxMTJMMjA0IDExNUwyMDIgMTE0TDIwOSAxMDVMMjEyIDk0TDIxMSA5MkwyMDIgOTdMMjAxIDk2TDIwNSA4OEwyMDYgNzhMMjA0IDc2TDE5NyA4MkwxOTUgODFMMTk3IDc1TDE5NyA2NEwxOTUgNThMMTkzIDU3TDE4NiA2NkwxODUgNjVMMTg2IDYzTDE4NiA1MUwxODMgNDNMMTgxIDQzTDE3NiA1MkwxNzUgNTFMMTc1IDQyTDE3MiAzNEwxNzAgMzVMMTY4IDM5TDE2NyAzOEwxNjcgMzFMMTY1IDI2TDE2MiAyNEwxNjIgMzBMMTYxIDMxTDE1OSAyOUwxNTkgMjZMMTU2IDE5TDE1MiAxNVogTTcxIDE1TDY2IDE4TDYzIDI0TDYxIDMyTDU5IDI0TDU2IDI4TDU2IDM4TDU1IDM5TDUyIDM0TDUwIDM2TDQ3IDUwTDQyIDQzTDQwIDQ0TDM3IDU0TDM5IDY1TDM4IDY2TDMwIDU2TDI2IDY2TDI2IDczTDI5IDgyTDI4IDgzTDIwIDc2TDE4IDc3TDE4IDg2TDIyIDk1TDIwIDk2TDE1IDkzTDEyIDkzTDEzIDEwMUwxOCAxMTBMMjIgMTE0TDIwIDExNUwxMSAxMTJMMTEgMTE3TDEzIDEyMUwyMSAxMjhMMjAgMTI5TDExIDEyOEwxMyAxMzNMMTkgMTM5TDI0IDE0MkwyMyAxNDRMMTcgMTQ1TDE3IDE0N0wyMiAxNTJMMjkgMTU2TDI0IDE1N0wyNSAxNTlMNDcgMTc0TDQ5IDE3NEw1MCAxNjhMNTQgMTYwTDQwIDE1OEwzMCAxNTJMMzEgMTUwTDM3IDE0OEwyOCAxNDNMMzUgMTM5TDMwIDEzNkwyNSAxMzFMMjMgMTI3TDI0IDEyNUwzMCAxMjVMMzEgMTI0TDI3IDEyMEwyNCAxMTRMMjUgMTEwTDMwIDExMUwyNiAxMDNMMjYgOTRMMjcgOTNMMzQgOTdMMzIgOTFMMzMgNzhMMzQgNzdMMzcgNzhMNDAgODJMNDEgNzNMNDMgNzJMNDYgNzRMNDUgNjVMNDggNTdMNTAgNTVMNTQgNTlMNTUgNDlMNTkgNDNMNjEgNDZMNjEgNDFMNjMgMzZMNjUgMzRMNjcgMzZMNjggMzBMNzAgMjhMNzQgMzNMNzcgMjlMODIgMThMNzggMjBMNzIgMjdMNzEgMjZaIi8+PC9zdmc+');}
 .phone[data-layout] .t-bet .faction-emblem {--team-art:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjQgMjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTQgMTc0TDcyIDE5Mkw2NyAxOTFMNjYgMTkyTDY2IDE5N0w3NyAyMDhMODAgMjA4TDgwIDIwM0w4NSAxOThMMTA1IDE4M1ogTTIwMSA4MkwxOTUgOTFMMTg0IDEwM0wxMzggMTM5TDEzMyAxNDFMMTI4IDEzN0wxMjkgMTMyTDEyNiAxMzNMMTI1IDE0MEwxMjggMTQzTDEyOSAxNDZMMTE3IDE1NUwxMTQgMTU5TDEyMyAxNjdMMTI1IDE2N0wxMzggMTU3TDE0MyAxNjRMMTQ5IDE2NUwxNTEgMTYyTDE0NyAxNjJMMTQzIDE1N0wxNDMgMTU0TDE0NSAxNTBMMTQ4IDE0N0wxNTEgMTQ2TDE1NiAxNDlMMTcyIDEzN0wxODcgMTIyTDE5NSAxMTBMMTk4IDEwM0wyMDEgOTJaIE0xOCA4MkwxOSA5N0wyMiAxMDZMMzEgMTIxTDQwIDEzMUw2MCAxNDdMNjQgMTQ5TDY1IDE0N0w2OCAxNDZMNzEgMTQ3TDc0IDE1MEw3NiAxNTVMNzQgMTYwTDcxIDE2Mkw2NyAxNjJMNzAgMTY1TDc2IDE2NEw4MSAxNTdMMTIwIDE4OUwxMzQgMTk5TDEzOCAyMDNMMTM5IDIwOEwxNDIgMjA4TDE1MiAxOThMMTUzIDE5MkwxNDQgMTkxTDEyNSAxNzRMOTAgMTQ2TDkxIDE0M0w5NCAxNDBMOTQgMTM1TDkxIDEzMkw4OSAxMzNMOTEgMTM3TDg2IDE0MUw4MiAxNDBMMzYgMTA0TDI3IDk1WiBNMTEwIDE2TDk4IDUzTDk2IDU1TDU2IDU1TDg5IDc4TDc2IDExN0wxMDkgOTNMMTEyIDk0TDE0MyAxMTdMMTMwIDc4TDE2MiA1NUwxMjMgNTVaIi8+PC9zdmc+');}
 .phone[data-layout] .bet-options .bet .faction-emblem {
@@ -2572,7 +2572,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=jm2"><link rel="stylesheet" href="table-finish.css?v=jm-rim-2"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=slow3"><link rel="stylesheet" href="table-finish.css?v=slow-rim-3"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -3370,7 +3370,7 @@ function motionReduced() { return document.body.classList.contains('reduced') ||
 const RoundPresentation = Object.freeze({
   noticeFadeIn: 250, noticeHold: 700, noticeFadeOut: 250,
   noticeQuiet: 200, opening: 1400, transition: 600, quiet: 300,
-  thunder: 2200, gatherDuration: 1150, badge: 2950, badgeSettled: 3500, badgeFade: 800,
+  thunder: 2200, gatherDuration: 1450, badge: 2950, badgeSettled: 3500, badgeFade: 800,
   flip: 620, flipPause: 700, badgePause: 1200, firstFlip: 4700, secondFlip: 6020,
   blink: 7640, blinkDuration: 3000, shot: 11240, announcement: 11840, result: 12240,
   income: 13090, release: 13990,
@@ -3466,12 +3466,18 @@ function showRoundResult(r, animate = true, elapsed = 0) {
       card.classList.add('turning');
       presentationTimers.push(PreviewTools.setTimeout(() => card.classList.remove('turning'), timing.flip - late));
     }
-    if (Math.floor(r.cards[side === 'ct' ? 0 : 1] / 13) === r.flashSuit && elapsed < timing.returnAt) {
-      SuitCurrent.trace(card.querySelector('.reveal-front'), false, time + late - timing.badge);
-    }
     phone.classList.add('open-' + side);
     soundAt('reveal', time);
   };
+  const lightMatchingSuit = (side, time) => {
+    const cardIndex = side === 'ct' ? 0 : 1;
+    if (elapsed >= timing.returnAt || Math.floor(r.cards[cardIndex] / 13) !== r.flashSuit) return;
+    $('#round-shield').classList.add('suit-matched');
+    const age = Math.max(0, elapsed + PreviewTools.performanceNow() - presentedAt - time);
+    SuitCurrent.trace($('#' + side + '-card .reveal-front'), false, age);
+  };
+  const firstFace = timing.firstFlip + (motionOff ? 0 : timing.flip);
+  const secondFace = timing.secondFlip + (motionOff ? 0 : timing.flip);
   const freshCardsAt = timing.returnAt + timing.collectCards;
   const shrinkAt = timing.shrinkAt;
   const phases = [
@@ -3499,7 +3505,9 @@ function showRoundResult(r, animate = true, elapsed = 0) {
     }],
     [timing.badge + 1500, () => phone.classList.remove('badge-electric')],
     [timing.firstFlip, () => flip(firstSide, timing.firstFlip)],
+    [firstFace, () => lightMatchingSuit(firstSide, firstFace)],
     [timing.secondFlip, () => flip(secondSide, timing.secondFlip)],
+    [secondFace, () => lightMatchingSuit(secondSide, secondFace)],
     [timing.blink, () => {
       LightningOdds.mark(r);
       phone.classList.add('comparison-visible', 'settled-in-place', 'result-visible');
@@ -3530,6 +3538,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
     }],
     [timing.returnAt, () => {
       SuitCurrent.clear();
+      $('#round-shield').classList.remove('suit-matched');
       LightningOdds.clearFactors();
       ResultHud.hide();
       HudElectric.stop();
@@ -3577,6 +3586,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
 }
 function resetRoundPresentation() {
   SuitCurrent.clear();
+  $('#round-shield').classList.remove('suit-matched');
   LightningOdds.reset();
   globalThis.ChipOrganizer?.reset();
   presentationTimers.forEach(PreviewTools.clearTimeout); presentationTimers = [];
@@ -3653,7 +3663,7 @@ const HudElectric = (() => {
   return {start,stop};
 })();
 
-</script><script src="rim-current.js?v=jm-rim-2"></script><script>
+</script><script src="rim-current.js?v=slow-rim-3"></script><script>
 /* Presentation values never write to the settled points ledger. */
 const WalletMotion = (() => {
   let value = null, target = null, held = false, frame = 0, rollTimer = 0, gainTimer = 0, gainLabel = null;

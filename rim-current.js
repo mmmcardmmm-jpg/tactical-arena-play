@@ -4,12 +4,13 @@ const SuitCurrent = (() => {
   let frame = 0;
   function paint(item,now) {
     const time=Math.max(0,now-item.start);
-    const index=item.duration ? Math.min(31,Math.floor(time*32/item.duration))
-      : motionReduced() ? 3 : Math.floor(time*24/1000)%64;
+    const columns = item.duration ? 8 : 16;
+    const index = item.duration ? Math.min(31, Math.floor(time * 32 / item.duration))
+      : motionReduced() ? 0 : Math.floor(time * 16 / 1000) % 128;
     if(index===item.index)return;
     item.index=index;
     const rows=item.duration?4:8;
-    item.node.style.backgroundPosition=(index%8)*100/7+'% '+Math.floor(index/8)*100/(rows-1)+'%';
+    item.node.style.backgroundPosition=(index % columns) * 100 / (columns - 1) + '% ' + Math.floor(index / columns) * 100 / (rows - 1) + '%';
   }
   function tick(now){
     frame=0;
