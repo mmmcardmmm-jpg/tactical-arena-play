@@ -2572,7 +2572,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=outline216"><link rel="stylesheet" href="table-finish.css?v=outline-216"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=outline216"><link rel="stylesheet" href="table-finish.css?v=outline-216"><link rel="stylesheet" href="interiors.css?v=folio1"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -2767,7 +2767,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 </div>
 </section>
 <section class="road" aria-label="最近牌局"><div class="section-head"><div class="road-heading"><h2>最近牌局</h2><span class="road-total" aria-label="今日已结束总局数">#<b id="round-total">0</b></span></div><div class="legends"><span class="legend blue-dot">CT <b id="ct-count">0</b></span><span class="legend gold-dot">T <b id="t-count">0</b></span><span class="legend green-dot">和 <b id="tie-count">0</b></span><span class="legend flash-dot"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电 <b id="flash-count">0</b></span></div><button data-modal="roadmap" class="detail" aria-label="查看完整牌局走势"><span>详情</span><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1L6 6L1 11"/></svg></button></div><div id="road-grid" class="road-grid baccarat-road" aria-label="最近牌局，蓝圈为警，金圈为匪，青圈为和，闪电标记为加成局"></div></section>
-</main><section class="records-page" id="records-page" hidden aria-labelledby="records-title"><header class="records-header"><button id="records-back" aria-label="返回牌桌" title="返回牌桌"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><div><small>MATCH HISTORY</small><h1 id="records-title" tabindex="-1">投注记录</h1></div></header><div id="records-content"></div></section><dialog id="modal"><button id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button><div id="modal-content"></div></dialog><div id="toast" role="status"></div><script>
+</main><section class="records-page" id="records-page" hidden aria-labelledby="records-title"><header class="records-header"><button id="records-back" aria-label="返回牌桌" title="返回牌桌"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><div><h1 id="records-title" tabindex="-1">投注记录</h1></div></header><div id="records-content"></div></section><dialog id="modal"><button id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button><div id="modal-content"></div></dialog><div id="toast" role="status"></div><script>
 // A direct page, so element annotations can reach the game without an iframe.
 if (new URLSearchParams(location.search).get('preview') === 'phone') {
   document.body.classList.add('phone-preview');
@@ -4125,7 +4125,7 @@ function roadmapHtml() {
   const data = [...records].reverse(), counts = { ct: 0, t: 0, tie: 0 };
   data.forEach(r => counts[r.winner]++);
   const columns = Math.max(14, buildRoad(data).columns);
-  return `<h2>全部牌局</h2><div class="road-summary"><span class="ct">警 <b>${counts.ct}</b></span><span class="t">匪 <b>${counts.t}</b></span><span class="tie">和 <b>${counts.tie}</b></span><small>共 <b>${data.length}</b> 局</small></div>${data.length ? `<div class="road-scroll" tabindex="0" aria-label="左右滑动查看全部大路"><div class="road-grid full-road" style="grid-template-columns:repeat(${columns},24px);width:${columns * 24}px">${roadCells(data, columns)}</div></div><div class="road-key"><span><i class="circle ct"></i><i class="circle ct"></i>同方连赢向下</span><span><i class="circle ct"></i><i class="circle t"></i>换方另起一列</span><span><i class="circle ct tie-example"></i>青色斜线为和局</span><span class="road-flash-key"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电</span></div><p class="modal-note">左右滑动查看更早牌局 · 右侧为最新</p>` : '<div class="empty-state"><p>第一局结束后，路纸会自动出现。</p></div>'}`;
+  return `<h2 class="road-title">全部牌局 <small>共 ${data.length} 局</small></h2><div class="road-summary"><span class="ct">警 <b>${counts.ct}</b></span><span class="t">匪 <b>${counts.t}</b></span><span class="tie">和 <b>${counts.tie}</b></span></div>${data.length ? `<div class="road-scroll" tabindex="0" aria-label="左右滑动查看全部大路"><div class="road-grid full-road" style="grid-template-columns:repeat(${columns},24px);width:${columns * 24}px">${roadCells(data, columns)}</div></div><div class="road-key"><span><i class="circle ct"></i><i class="circle ct"></i>同方连赢向下</span><span><i class="circle ct"></i><i class="circle t"></i>换方另起一列</span><span><i class="circle ct tie-example"></i>青色斜线为和局</span><span class="road-flash-key"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电</span></div><p class="modal-note">左右滑动查看更早牌局 · 右侧为最新</p>` : '<div class="empty-state"><p>第一局结束后，路纸会自动出现。</p></div>'}`;
 }
 let recordDay = 'today', recordPage = 0;
 function dayKey(at) {
@@ -4158,13 +4158,22 @@ function recordRow(r) {
   const f=recordFlash(r), key=recordEscape(encodeURIComponent(recordKey(r)));
   return `<a class="round-ticket" href="#records/${key}" aria-label="查看第${recordEscape(r.round)}局详情"><div class="ticket-meta"><span>局号 <b>${recordEscape(r.round)}</b></span><time>${recordTime(r.at)}</time></div><div class="ticket-result"><div class="ticket-hand ${r.winner==='ct'?'victor':''}"><small>CT</small>${recordHand(r.cards?.[0])}</div><div class="ticket-outcome"><b>${recordOutcome(r)}</b><span>已结算${r.trialTarget?' · 试玩':''}</span></div><div class="ticket-hand ${r.winner==='t'?'victor':''}"><small>T</small>${recordHand(r.cards?.[1])}</div></div><div class="ticket-flash ${f.state}"><b>${f.title}</b><span>${f.note}</span></div><div class="ticket-money"><span>总投入 <b>${format(r.invested||0)}</b></span><span class="${r.net>0?'positive':r.net<0?'negative':''}">净盈亏 <b>${r.trialTarget?'0':signed(r.net||0)}</b></span></div><div class="ticket-link">查看本局详情 <span>详情</span></div></a>`;
 }
+function recordListEntry(r) {
+  const key = recordEscape(encodeURIComponent(recordKey(r)));
+  const net = r.trialTarget ? 0 : Number(r.net || 0);
+  const side = r.winner === 'ct' ? 'ct' : r.winner === 't' ? 't' : 'tie';
+  return `<a class="ledger-entry" href="#records/${key}" aria-label="查看第${recordEscape(r.round)}局详情">
+    <div class="ledger-line"><b class="ledger-outcome ${side}">${recordOutcome(r)}</b><strong class="${net > 0 ? 'gain' : net < 0 ? 'loss' : ''}">${signed(net)}</strong></div>
+    <div class="ledger-line ledger-meta"><span>第 ${recordEscape(r.round)} 局 · ${recordTime(r.at)}</span><span>${r.trialTarget ? '试玩' : '投入 ' + format(r.invested || 0)}</span></div>
+  </a>`;
+}
 function renderRecordsPage() {
   const days=recordDays();
   if (recordDay==='today' || !days.some(d=>d.key===recordDay)) recordDay=days[0].key;
   const games=records.filter(r=>(r.invested>0 || r.trialTarget) && dayKey(r.at)===recordDay).sort((a,b)=>(b.at||0)-(a.at||0));
   recordPage=Math.min(recordPage,Math.max(0,Math.ceil(games.length/20)-1));
   const invested=games.reduce((a,r)=>a+(r.invested||0),0), net=games.reduce((a,r)=>a+(r.net||0),0);
-  $('#records-content').innerHTML=`<div class="record-days" aria-label="记录日期">${days.map(d=>`<button data-record-day="${d.key}" aria-pressed="${recordDay===d.key}"><b>${d.label}</b><small>${d.key.slice(5).replace('-','/')}</small></button>`).join('')}</div><div class="record-summary"><div><small>总投入</small><strong>${format(invested)}</strong></div><div class="${net>0?'positive':net<0?'negative':''}"><small>净盈亏</small><strong>${signed(net)}</strong></div></div><div class="record-list-head"><span>${recordDayLabel(recordDay)} · ${games.length} 局</span><span>最新在前</span></div><div class="record-list">${games.slice(recordPage*20,(recordPage+1)*20).map(recordRow).join('') || '<div class="empty-state"><p>当天暂无投注记录</p></div>'}</div>${pager(recordPage,Math.ceil(games.length/20),'record-page')}<p class="records-note">仅展示今天、昨天和前天。本演示记录保存在当前浏览器；净盈亏已扣除闪电费用。</p>`;
+  $('#records-content').innerHTML=`<div class="record-days" aria-label="记录日期">${days.map(d=>`<button data-record-day="${d.key}" aria-pressed="${recordDay===d.key}"><b>${d.label}</b><small>${d.key.slice(5).replace('-','/')}</small></button>`).join('')}</div><div class="record-summary"><div class="net-total ${net>0?'positive':net<0?'negative':''}"><small>当日净盈亏</small><strong>${signed(net)}</strong></div><div class="stake-total"><small>总投入</small><strong>${format(invested)}</strong></div></div><div class="record-list-head"><span>${recordDayLabel(recordDay)} · ${games.length} 局</span><span>净盈亏</span></div><div class="record-list">${games.slice(recordPage*20,(recordPage+1)*20).map(recordListEntry).join('') || '<div class="empty-state"><p>当天暂无投注记录</p></div>'}</div>${pager(recordPage,Math.ceil(games.length/20),'record-page')}<p class="records-note">仅展示今天、昨天和前天。本演示记录保存在当前浏览器；净盈亏已扣除闪电费用。</p>`;
 }
 function recordFields(fields) { return `<dl class="order-fields">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${recordEscape(v)}</dd></div>`).join('')}</dl>`; }
 function renderRecordDetail(r, support=false) {
@@ -4204,7 +4213,7 @@ function closeRecordsPage() {
   else {window.history.replaceState(null,'',window.location.pathname+window.location.search);syncRecordRoute();}
 }
 function tutorialHtml() {
-  return `<h2 class="quick-title">游戏教程 <small>3 步上手</small></h2><div class="quick-guide"><section><div class="quick-art quick-bet"><i class="pile-chip d100">${chipGraphic(100)}</i><span>→</span><b>CT</b></div><div><span class="quick-number">01</span><h3>选筹码，点阵营</h3><p>倒计时到 0 前，可以加注或撤销。</p></div></section><section><div class="quick-art quick-compare">${recordHand(11)}<b>＞</b>${recordHand(20)}</div><div><span class="quick-number">02</span><h3>比点数，大者赢</h3><p>A 最小，K 最大；同点数为和局。</p></div></section><section><div class="quick-art quick-win"><small>你赢了</small><strong>+100</strong></div><div><span class="quick-number">03</span><h3>直接看本局净赢亏</h3><p>自动结算，投注记录按天查看。</p></div></section></div><div class="quick-flash">${icon('bolt')}<div><b>闪电 ×2／×3／×5／×8 <small>可选</small></b><p>每局加收 20%；先抽花色与倍数，再开牌。匹配且押中时，普通净赢乘该倍数。</p></div></div><div class="quick-trial">0 筹码可免费试玩 3 次。</div><button class="quick-primary" data-action="tutorial-done">知道了，开始游戏</button><button class="lesson-more" data-action="tutorial-details">查看赔率与闪电规则</button>`;
+  return `<h2 class="quick-title">游戏教程 <small>3 步上手</small></h2><div class="quick-guide"><section><div class="quick-art quick-bet"><i class="pile-chip d100">${chipGraphic(100)}</i><span>→</span><b>CT</b></div><div><span class="quick-number">01</span><h3>选筹码，点阵营</h3><p>倒计时到 0 前，可以加注或撤销。</p></div></section><section><div class="quick-art quick-compare">${recordHand(11)}<b>＞</b>${recordHand(20)}</div><div><span class="quick-number">02</span><h3>比点数，大者赢</h3><p>A 最小，K 最大；同点数为和局。</p></div></section><section><div class="quick-art quick-win"><small>你赢了</small><strong>+100</strong></div><div><span class="quick-number">03</span><h3>查看本局净盈亏</h3><p>自动结算，投注记录按天查看。</p></div></section></div><div class="quick-flash">${icon('bolt')}<div><b>闪电 ×2／×3／×5／×8 <small>可选</small></b><p>每局加收 20%；先抽花色与倍数，再开牌。匹配且押中时，普通净赢乘该倍数。</p></div></div><div class="quick-trial">0 筹码可免费试玩 3 次。</div><button class="quick-primary" data-action="tutorial-done">知道了，开始游戏</button><button class="lesson-more" data-action="tutorial-details">查看赔率与闪电规则</button>`;
 }
 function completeRulesHtml() {
   return `<button class="lesson-back" data-action="tutorial-back">← 返回游戏教程</button><h2>赔率与闪电</h2><p class="modal-note">表内为净赢赔率，中奖另退本金。闪电关闭时：和局11:1、同花和局50:1；开启后：和局6.5:1、同花和局20:1，无论闪电花色是否命中。</p><div class="lesson-rule-table"><span>投注项</span><span>闪电关闭</span><span>闪电命中</span><b>警／匪</b><strong>1:1</strong><strong>1～8:1</strong><b>和局</b><strong>11:1</strong><strong>6.5～416:1</strong><b>同花和局</b><strong>50:1</strong><strong>20～1280:1</strong></div><div class="quick-rule"><b>和局怎么判？</b><p>同点数为和局；同点数、同花色为同花和局。两项可同时中奖，警／匪投注仅退回一半本金，不算获胜。</p></div><div class="quick-rule"><b>闪电怎么中？</b><p>每局额外支付基础投注的 20%，费用不退。倒数结束后，四种花色与2、3、5、8倍随机揭晓，再开双方牌。花色匹配胜方且押中时，中奖项目普通净赢乘随机倍数；和局匹配任一方；同花和局命中共同花色时，净赢乘倍率的平方。未命中按闪电开启后的基础赔率，费用均不退。</p></div><div class="quick-rule-example">例：投警 100 ＋ 费用 20，抽中5倍、警胜且花色匹配<br><strong>返还 600 · 净赢 +480</strong></div>`;
@@ -4214,7 +4223,7 @@ function renderModal() {
   $('#modal').classList.add('tactical-page');
   $('#modal').setAttribute('data-view', modalView);
   $('#modal-content').setAttribute('data-kicker', {rules:'FIELD MANUAL','rule-details':'RULES OF ENGAGEMENT',roadmap:'MATCH OVERVIEW',settings:'GAME SETTINGS'}[modalView]);
-  $('#modal-content').innerHTML = modalView === 'rules' ? tutorialHtml() : modalView === 'rule-details' ? completeRulesHtml() : modalView === 'roadmap' ? roadmapHtml() : '<h2>设置</h2><p class="settings-intro">按你的习惯，调整战场体验。</p><div class="settings-group"><span class="settings-category">声音与画面</span><label class="setting"><span><b>游戏声音</b><small>战术播报、倒计时与操作反馈</small></span><input type="checkbox" id="sound" role="switch"></label><label class="setting"><span><b>减少动态效果</b><small>关闭强光与镜头运动，保留结算提示</small></span><input type="checkbox" id="motion" role="switch"></label></div><div class="settings-storage"><span>本机存储</span><p>积分与投注记录保存在当前浏览器。</p></div>';
+  $('#modal-content').innerHTML = modalView === 'rules' ? tutorialHtml() : modalView === 'rule-details' ? completeRulesHtml() : modalView === 'roadmap' ? roadmapHtml() : '<h2>设置</h2><div class="settings-group"><span class="settings-category">声音与画面</span><label class="setting"><span><b>游戏声音</b><small>战术播报、倒计时与操作反馈</small></span><span class="switch-control"><input type="checkbox" id="sound" role="switch" aria-label="游戏声音"><span aria-hidden="true"></span></span></label><label class="setting"><span><b>减少动态效果</b><small>关闭强光与镜头运动，保留结算提示</small></span><span class="switch-control"><input type="checkbox" id="motion" role="switch" aria-label="减少动态效果"><span aria-hidden="true"></span></span></label></div><div class="settings-storage"><span>本机存储</span><p>积分与投注记录保存在当前浏览器。</p></div>';
   const m = $('#motion');
   if (m) { m.checked = motionReduced(); m.onchange = () => { document.body.classList.toggle('reduced', m.checked); document.body.classList.toggle('full-motion', !m.checked); gamePreferences.set('tactical-replica-motion', m.checked ? 'reduced' : 'full'); }; }
   const sound = $('#sound');
@@ -4226,7 +4235,7 @@ function openGameModal(type, filter) {
   GameSound.stop();
   modalView = type;
   PlaySession.touch(balance + (locked ? 0 : cost(bets, lightning)));
-  renderModal(); $('#modal').setAttribute('aria-label', type === 'rules' ? '游戏教程' : '游戏面板'); $('#modal').showModal();
+  renderModal(); $('#modal').setAttribute('aria-label', ({rules:'游戏教程',roadmap:'全部牌局',settings:'设置'})[type] || '游戏面板'); $('#modal').showModal();
   if (type === 'roadmap') { const rail = $('#modal .road-scroll'); if (rail) rail.scrollLeft = rail.scrollWidth; }
 }
 function modalAction(e) {
