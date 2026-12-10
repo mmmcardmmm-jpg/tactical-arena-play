@@ -1,21 +1,20 @@
 /* Interior surfaces share the table's blue, amber and teal result vocabulary. */
 #modal.tactical-page, #records-page.records-page {
-  --surface:#182024;
-  --inset:#20292d;
-  --rule:#394246;
-  --ink:#f4f2e9;
-  --muted:#b5bdbb;
-  --paper:#e8e3d5;
-  --blue:#86b5f6;
-  --amber:#e6bc76;
-  --teal:#79cbb9;
+  --surface:var(--arena-bg);
+  --inset:#0c222e;
+  --rule:var(--arena-line);
+  --ink:var(--arena-text);
+  --muted:var(--arena-muted);
+  --blue:var(--arena-blue);
+  --amber:var(--arena-gold);
+  --teal:var(--arena-teal);
   --menu-line:var(--rule);
   color:var(--ink);
   background:var(--surface);
   font-family:system-ui,"Microsoft YaHei",sans-serif;
   font-variant-numeric:tabular-nums;
   text-shadow:none;
-  scrollbar-color:#667170 var(--surface);
+  scrollbar-color:#45606b var(--surface);
 }
 #modal.tactical-page {
   box-sizing:border-box;
@@ -23,11 +22,11 @@
   height:fit-content;
   max-height:calc(100dvh - 32px);
   padding:clamp(20px,4vw,30px);
-  border:1px solid #50585a;
+  border:1px solid var(--arena-line);
   border-radius:9px;
   box-shadow:0 12px 40px #0005;
 }
-#modal.tactical-page::backdrop {background:#091014aa;backdrop-filter:blur(5px)}
+#modal.tactical-page::backdrop {background:#02121dbd;backdrop-filter:blur(5px)}
 #modal.tactical-page::before, #modal.tactical-page::after,
 #modal.tactical-page #modal-content::before, #modal.tactical-page h2::after {content:none}
 #modal.tactical-page #close, #records-page #records-back {
@@ -54,24 +53,24 @@
 }
 #modal.tactical-page .quick-guide>section>:last-child {grid-column:1;grid-row:1}
 #modal.tactical-page .quick-art {
-  grid-column:2;grid-row:1;width:100%;height:62px;background:var(--paper);
-  color:#263538;border:0;border-radius:3px;box-shadow:none;gap:2px;
+  grid-column:2;grid-row:1;width:100%;height:62px;background:var(--inset);
+  color:var(--ink);border:0;border-radius:3px;box-shadow:none;gap:2px;
 }
 #modal.tactical-page .quick-bet b, #modal.tactical-page .quick-bet span,
-#modal.tactical-page .quick-compare>b {color:#3e535d}
+#modal.tactical-page .quick-compare>b {color:var(--blue)}
 #modal.tactical-page .quick-bet .pile-chip {width:31px;height:31px}
 #modal.tactical-page .quick-compare .record-card {width:27px;height:38px}
-#modal.tactical-page .quick-number {font:500 11px/1.2 system-ui;color:#d7bf91;letter-spacing:.08em}
+#modal.tactical-page .quick-number {font:500 11px/1.2 system-ui;color:var(--amber);letter-spacing:.08em}
 #modal.tactical-page .quick-guide h3 {font:600 16px/1.45 system-ui!important;color:var(--ink);margin:3px 0}
 #modal.tactical-page .quick-guide p {font:400 12px/1.65 system-ui!important;color:var(--muted);margin:0!important}
-#modal.tactical-page .quick-win small {color:#46594e}
-#modal.tactical-page .quick-win strong {font:580 25px/1 system-ui;color:#2d574a;letter-spacing:-.05em}
-#modal.tactical-page .quick-flash {margin:12px 0 0;padding:12px 14px;background:var(--inset);border:0;border-radius:4px;align-items:flex-start;color:#e5c998}
+#modal.tactical-page .quick-win small {color:var(--muted)}
+#modal.tactical-page .quick-win strong {font:580 25px/1 system-ui;color:var(--amber);letter-spacing:-.05em}
+#modal.tactical-page .quick-flash {margin:12px 0 0;padding:12px 14px;background:var(--inset);border:0;border-radius:4px;align-items:flex-start;color:var(--amber)}
 #modal.tactical-page .quick-flash>svg {flex:0 0 18px;width:18px;height:22px}
 #modal.tactical-page .quick-flash b {font-size:13px}
 #modal.tactical-page .quick-flash p {color:var(--muted);line-height:1.65}
 #modal.tactical-page .quick-trial {color:var(--muted);margin:15px 0 9px}
-#modal.tactical-page .quick-primary {width:100%;min-height:44px;border:0;border-radius:4px;background:var(--paper);color:#212b2c;font:650 15px system-ui;letter-spacing:0;box-shadow:none}
+#modal.tactical-page .quick-primary {width:100%;min-height:44px;border:0;border-radius:4px;background:var(--amber);color:var(--surface);font:650 15px system-ui;letter-spacing:0;box-shadow:none}
 #modal.tactical-page .lesson-more,#modal.tactical-page .lesson-back {background:none;border:0;color:var(--muted);font:500 13px/1.5 system-ui;min-height:44px}
 #modal.tactical-page .lesson-more {padding:9px 0 0}
 #modal.tactical-page .lesson-back {padding:0;margin:0 0 8px}
@@ -88,12 +87,12 @@
 #modal.tactical-page .setting b {font:600 16px/1.5 system-ui;color:var(--ink)}
 #modal.tactical-page .setting small {font:400 12px/1.6 system-ui;color:var(--muted);margin-top:3px}
 #modal.tactical-page .switch-control {display:grid;gap:4px;justify-items:center;flex:0 0 46px}
-#modal.tactical-page .setting input {border:1px solid #677274;background:#252e31;width:42px;height:24px;box-shadow:none}
-#modal.tactical-page .setting input::before {background:#adb7b6}
-#modal.tactical-page .setting input:checked {border-color:#a2c8ba;background:#a2c8ba}
-#modal.tactical-page .setting input:checked::before {background:#173b32}
+#modal.tactical-page .setting input {border:1px solid var(--rule);background:var(--inset);width:42px;height:24px;box-shadow:none}
+#modal.tactical-page .setting input::before {background:var(--muted)}
+#modal.tactical-page .setting input:checked {border-color:var(--teal);background:var(--teal)}
+#modal.tactical-page .setting input:checked::before {background:var(--surface)}
 #modal.tactical-page .switch-control span::after {content:"已关闭";display:block;font:400 11px/1.3 system-ui;color:var(--muted)}
-#modal.tactical-page .switch-control input:checked+span::after {content:"已开启";color:#c0dfd4}
+#modal.tactical-page .switch-control input:checked+span::after {content:"已开启";color:var(--teal)}
 #modal.tactical-page .settings-storage {margin:14px 0 0;padding:14px 16px;background:var(--inset);border:0;border-radius:3px}
 #modal.tactical-page .settings-storage p {margin:4px 0 0!important;color:var(--ink)}
 body:has(main.phone) #modal[data-view=settings] #preview-toolbar {
@@ -107,7 +106,7 @@ body #modal[data-view=settings] #preview-toolbar :is(button,select) {
   width:100%;min-height:40px;margin:0;padding:6px 9px;border:1px solid var(--rule);
   border-radius:4px;background:var(--inset);color:var(--ink);font:500 12px system-ui;box-shadow:none;
 }
-body #modal[data-view=settings] #preview-toolbar button[aria-pressed=true] {color:#e3ca9b;border-color:#695e4b}
+body #modal[data-view=settings] #preview-toolbar button[aria-pressed=true] {color:var(--amber);border-color:#806b48}
 
 #modal.tactical-page[data-view=roadmap] .road-summary {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
@@ -124,9 +123,9 @@ body #modal[data-view=settings] #preview-toolbar button[aria-pressed=true] {colo
 #modal .road-summary .ct, #records-page .ledger-outcome.ct {color:var(--blue)}
 #modal .road-summary .t, #records-page .ledger-outcome.t {color:var(--amber)}
 #modal .road-summary .tie, #records-page .ledger-outcome.tie {color:var(--teal)}
-#modal.tactical-page[data-view=roadmap] .road-scroll {background:#e1e3dc;border:0;border-radius:3px;padding:8px}
+#modal.tactical-page[data-view=roadmap] .road-scroll {background:#03131d;border:0;border-radius:3px;padding:8px}
 #modal.tactical-page[data-view=roadmap] .full-road {background:transparent}
-#modal.tactical-page[data-view=roadmap] .full-road .cell {border:0;border-right:1px solid #c0c7c2;border-bottom:1px solid #c0c7c2;background:transparent}
+#modal.tactical-page[data-view=roadmap] .full-road .cell {border:0;border-right:1px solid #1d3541;border-bottom:1px solid #1d3541;background:transparent}
 #modal.tactical-page[data-view=roadmap] .road-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:15px 0;color:var(--muted);font:400 12px/1.5 system-ui}
 #modal.tactical-page[data-view=roadmap] .road-key>span {gap:4px}
 #modal.tactical-page[data-view=roadmap] .road-key .circle.ct {border-color:var(--blue)}
@@ -139,17 +138,17 @@ body #modal[data-view=settings] #preview-toolbar button[aria-pressed=true] {colo
 #records-page #records-content {box-sizing:border-box;width:100%;max-width:700px;margin:auto;padding:18px clamp(16px,4vw,26px) 32px}
 #records-page .record-days {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;overflow:visible;border-bottom:1px solid var(--rule);margin:0 0 20px}
 #records-page .record-days button {display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:11px 2px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted)}
-#records-page .record-days button[aria-pressed=true] {background:none;color:var(--ink);border-color:var(--paper)}
+#records-page .record-days button[aria-pressed=true] {background:none;color:var(--ink);border-color:var(--amber)}
 #records-page .record-days b {font:600 14px/1.5 system-ui}
 #records-page .record-days small {font:400 11px/1.5 system-ui;color:inherit}
-#records-page .record-summary {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:end;background:var(--paper);color:#24302e;border:0;border-radius:4px;padding:18px;margin:0 0 26px}
+#records-page .record-summary {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:end;background:var(--inset);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:18px;margin:0 0 26px}
 #records-page .record-summary>div {display:grid;gap:6px;min-width:0;padding:0;border:0;text-align:left}
 #records-page .record-summary .stake-total {text-align:right}
-#records-page .record-summary small {color:#4c5854;font:500 12px/1.5 system-ui}
-#records-page .record-summary strong {font:560 clamp(24px,7vw,40px)/1.1 system-ui;letter-spacing:-.05em;color:#25322f;overflow-wrap:anywhere}
+#records-page .record-summary small {color:var(--muted);font:500 12px/1.5 system-ui}
+#records-page .record-summary strong {font:560 clamp(24px,7vw,40px)/1.1 system-ui;letter-spacing:-.05em;color:var(--ink);overflow-wrap:anywhere}
 #records-page .record-summary .stake-total strong {font-size:20px;letter-spacing:-.03em}
-#records-page .record-summary .positive strong {color:#215c4d}
-#records-page .record-summary .negative strong {color:#873e3a}
+#records-page .record-summary .positive strong {color:var(--teal)}
+#records-page .record-summary .negative strong {color:#ee9a8a}
 #records-page .record-list-head {margin:0;padding:0 0 10px;border-bottom:1px solid var(--rule);font:500 12px/1.5 system-ui;color:var(--muted)}
 #records-page #records-content .record-list {display:block}
 #records-page .ledger-entry {display:grid;gap:5px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
@@ -159,12 +158,17 @@ body #modal[data-view=settings] #preview-toolbar button[aria-pressed=true] {colo
 #records-page .ledger-outcome {font:600 15px/1.5 system-ui}
 #records-page .ledger-meta, #records-page .records-note {font:400 12px/1.65 system-ui;color:var(--muted)}
 #records-page .gain {color:var(--teal)}
-#records-page .loss {color:#e6a59b}
+#records-page .loss {color:#ee9a8a}
 #records-page .order-panel, #records-page .round-ticket, #records-page .order-support {background:var(--inset);border:1px solid var(--rule);border-radius:4px;box-shadow:none}
 #records-page .ticket-flash {background:var(--surface);border-color:var(--rule)}
 #records-page .records-note {margin:20px 0 0}
-#records-page .ledger-entry:focus-visible, #modal :focus-visible, #records-page button:focus-visible {outline:2px solid #d5c4a1;outline-offset:2px}
+#records-page .ledger-entry:focus-visible, #modal :focus-visible, #records-page button:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
 @media(max-width:350px) {
   #modal.tactical-page {padding:16px}
   #modal.tactical-page .quick-guide>section {grid-template-columns:minmax(0,1fr) 76px}
 }
+
+/* Use the same faction rings and tie mark in the full road and the table road. */
+#modal.tactical-page[data-view=roadmap] :is(.full-road,.road-key) .circle.ct {border-color:#2668cf}
+#modal.tactical-page[data-view=roadmap] :is(.full-road,.road-key) .circle.t {border-color:#b47d23}
+#modal.tactical-page[data-view=roadmap] .full-road .circle.tie {border-color:#14838b}
