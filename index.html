@@ -2050,7 +2050,8 @@ main.phone[data-layout=mobile] {background:#01061a;}
   content:'';position:absolute;z-index:7;pointer-events:none;inset:0 0 auto;
   height:calc(54*var(--u));background:url('65cc3a694dd7.png') center top/100% 100% no-repeat;
 }
-.phone[data-layout=mobile] .wallet {left:calc(12*var(--u));width:max(calc(138*var(--u)),calc(76*var(--u) + var(--wallet-number-width,54px)));}
+.phone[data-layout] .wallet {width:calc(138*var(--u));}
+.phone[data-layout=mobile] .wallet {left:calc(12*var(--u));}
 .phone[data-layout=mobile] .wallet-add {right:calc(2*var(--u));left:auto;}
 .phone[data-layout=mobile] .wallet #balance {font-weight:500;}
 
@@ -2263,10 +2264,8 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
   --card-line:calc(var(--board-stage) - 156*var(--u));
 }
 .phone[data-layout=mobile] {
-  /* Keep all six history rows in view while the table slides down. */
-  --reveal-shift:clamp(46 * var(--u),
-    calc(var(--content-height) * 338 / 852 + 156 * var(--u) - var(--stage-height)),
-    calc(var(--road-height) - 84 * var(--u)));
+  /* Leave room below the chip rail for the dimmed history heading and first row. */
+  --reveal-shift:calc(var(--road-height) - 38 * var(--u));
 }
 .phone[data-layout].reveal-start {
   --board-slide:var(--reveal-shift);
@@ -2323,18 +2322,13 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
 }
 .phone[data-layout].lower-table-dark>.road {opacity:.4;}
 .phone[data-layout=mobile]>.road {
-  height:calc(var(--road-height) - var(--board-slide));
+  bottom:calc(0px - var(--board-slide));
+  transition:opacity .5s var(--board-ease),bottom .6s var(--board-ease);
 }
-.phone[data-layout=mobile]>.road .section-head {
-  transition:top .6s var(--board-ease);
-}
-.phone[data-layout=mobile].reveal-start>.road .section-head {top:calc(3 * var(--u));}
-main.phone[data-layout=mobile]>.road #road-grid {
-  height:min(97 * var(--u),calc(100% - 24 * var(--u)));
-  grid-template-rows:repeat(6,minmax(0,1fr));
-}
-main.phone[data-layout=mobile]>.road #road-grid .cell {height:calc(100% + var(--u));}
-main.phone[data-layout=mobile]>.road #road-grid .road-bolt {max-height:100%;}
+.phone[data-layout=mobile]>.road .section-head {transition:top .6s var(--board-ease);}
+.phone[data-layout=mobile].reveal-start>.road .section-head {top:calc(2 * var(--u));}
+main.phone[data-layout=mobile]>.road #road-grid {transition:bottom .6s var(--board-ease);}
+main.phone[data-layout=mobile].reveal-start>.road #road-grid {bottom:calc(17 * var(--u));}
 /* Move the Figma scene layers with the cards until the filmed result takes over. */
 .phone[data-layout=mobile] .scene .scene-backdrop {
   z-index:0;visibility:visible;top:min(0px,calc(var(--stage-height) - 424*var(--u)));
@@ -3676,16 +3670,10 @@ const HudElectric = (() => {
 const WalletMotion = (() => {
   let value = null, target = null, held = false, frame = 0, rollTimer = 0, gainTimer = 0, gainLabel = null;
   const label = () => document.querySelector('#balance');
-  let walletLayoutKey='';
-  function fitWallet(text){
-    const key=text.length+':'+label().style.getPropertyValue('--balance-font-scale')+':'+document.querySelector('.phone')?.clientWidth;
-    if(key===walletLayoutKey)return;walletLayoutKey=key;
-    document.querySelector('.wallet').style.setProperty('--wallet-number-width',label().offsetWidth+'px');
-  }
   const print = n => { value = n; const text = n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     if (label().dataset.printed === text && label().hasAttribute('aria-label')) return;
     label().dataset.printed = text;
-    label().innerHTML = [...text].map(c => '<span class="wallet-static'+(/\d/.test(c)?' wallet-number':'')+'" aria-hidden="true">'+c+'</span>').join(''); label().setAttribute('aria-label',text); label().style.setProperty('--balance-font-scale', Math.min(1, 12 / text.length)); fitWallet(text); };
+    label().innerHTML = [...text].map(c => '<span class="wallet-static'+(/\d/.test(c)?' wallet-number':'')+'" aria-hidden="true">'+c+'</span>').join(''); label().setAttribute('aria-label',text); label().style.setProperty('--balance-font-scale', Math.min(1, 6.8 / text.length)); };
   function clearGain() {
     PreviewTools.clearTimeout(gainTimer); gainTimer=0;gainLabel?.remove();gainLabel=null;
   }
@@ -3722,10 +3710,14 @@ const WalletMotion = (() => {
       if (next === target) return;
       const previous = target; target = next;
       if (held) return;
-      if (previous !== null && next !== previous) {
-        const wallet = document.querySelector('.wallet');
-        wallet.setAttribute('data-flow', next > previous ? 'in' : 'out');
-        if (!motionReduced()) wallet.animate?.([{ filter:'brightness(1.5)' }, { filter:'brightness(1)' }], { duration:480 });
+      if (previous !== null && next < previous) {
+        delete label().parentElement.dataset.flow;
+        tween(next, 0);
+        return;
+      }
+      if (previous !== null && next > previous) {
+        label().parentElement.dataset.flow = 'in';
+        if (!motionReduced()) label().animate?.([{ filter:'brightness(1.5)' }, { filter:'brightness(1)' }], { duration:480 });
       }
       tween(next);
     },
@@ -3744,7 +3736,7 @@ const WalletMotion = (() => {
       const end = fmt(target), startDigits = fmt(value).replace(/\D/g,'').padStart(end.replace(/\D/g,'').length,' ');
       const endDigits = end.replace(/\D/g,'');
       label().setAttribute('aria-label', end);
-      label().style.setProperty('--balance-font-scale', Math.min(1, 12 / end.length));
+      label().style.setProperty('--balance-font-scale', Math.min(1, 6.8 / end.length));
       const firstChanged = [...endDigits].findIndex((c,i) => c !== startDigits[i]);
       const deltaCents = Math.round(target * 100) - Math.round(value * 100);
       // Whole-point gains finish on the units wheel; unchanged decimals stay still.
@@ -3770,7 +3762,6 @@ const WalletMotion = (() => {
         const endAt = rollingCount > 1 ? Math.round(560+240*fraction) : 800;
         return '<span class="wallet-digit" aria-hidden="true"><span class="wallet-reel" style="--roll-steps:'+steps+';--roll-duration:'+(endAt-delay)+'ms;--roll-delay:'+delay+'ms">'+rows+'</span></span>';
       }).join('');
-      fitWallet(end);
       showGain(Math.round((target-value)*100)/100);
       rollTimer = PreviewTools.setTimeout(()=>{rollTimer=0; print(target);},finishAt);
     },
@@ -3836,7 +3827,7 @@ const CardFX = (() => {
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) CardFX.reset(); });
 
-window.addEventListener?.('resize',()=>{if(document.querySelector('#balance')){ const width=document.querySelector('#balance').offsetWidth;document.querySelector('.wallet').style.setProperty('--wallet-number-width',width+'px'); }},{passive:true});
+
 
 </script><script>
 /* The same filmed scene stays behind the live table through every phase. */
