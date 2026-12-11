@@ -190,3 +190,52 @@ body.reduced .phone .card.turning > .reveal-front::after { animation: none; }
 #card-comparison[data-relation="less"] { --relation-art:url('compare-less.svg'); }
 #card-comparison[data-relation="equal"] { --relation-art:url('compare-equal.svg'); }
 #card-comparison[data-relation="greater"] { --relation-art:url('compare-greater.svg'); }
+
+
+/* Betting readouts on the 383-unit panel from CSGO2. */
+.phone[data-layout] .bet-options .ct-bet {
+  --stake-fill:#00142480; --stake-line:#0156a0; --idle-odds:#617f9a;
+}
+.phone[data-layout] .bet-options .t-bet {
+  --stake-fill:#3a250280; --stake-line:#c98c27; --idle-odds:#938054;
+}
+.phone[data-layout] .bet-options .side-bets {
+  --stake-fill:#00191b80; --stake-line:#276165; --idle-odds:#558186;
+}
+.phone[data-layout] .bet-options .bet.has-bet :is(footer,.side-amount) {
+  box-sizing:border-box; min-width:calc(48 * var(--u)); width:max-content;
+  height:calc(20 * var(--u)); padding:0 calc(3 * var(--u));
+  border:calc(1 * var(--u)) solid var(--stake-line); border-radius:calc(4 * var(--u));
+  background:var(--stake-fill); box-shadow:none; color:white; text-shadow:none;
+  font:500 calc(16 * var(--u))/calc(16 * var(--u)) 'Barlow Semi Condensed',sans-serif;
+  letter-spacing:0; font-variant-numeric:tabular-nums;
+}
+.phone[data-layout] .bet-options .bet.has-bet footer .my-bet b {font:inherit;font-size:calc(16 * var(--u));line-height:1;color:inherit}
+.phone[data-layout] .bet-options .ct-bet.has-bet footer {
+  left:calc(100 * var(--u)); right:auto; top:calc(16 * var(--u)); transform:translateX(-50%);
+}
+.phone[data-layout] .bet-options .t-bet.has-bet footer {
+  right:calc(101 * var(--u)); left:auto; top:calc(16 * var(--u)); transform:translateX(50%);
+}
+.phone[data-layout] .bet-options .side-bets .bet.has-bet .side-amount {
+  left:calc(74 * var(--u)); right:auto; transform:translateX(-50%);
+}
+.phone[data-layout] .bet-options .tie-bet.has-bet .side-amount {top:calc(7 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .suited-bet.has-bet .side-amount {top:calc(49.5 * var(--u))}
+.phone[data-layout] .bet-options .faction-factor {display:none}
+.phone[data-layout] .bet-options .faction-factor[data-hit-factor] {
+  display:block;position:absolute;top:calc(11 * var(--u));z-index:5;pointer-events:none;
+  color:#ffe434;text-shadow:0 0 calc(4 * var(--u)) #000e;
+  font:400 calc(28 * var(--u))/calc(32 * var(--u)) Bayon,sans-serif;
+}
+.phone[data-layout] .bet-options .faction-factor[data-hit-factor]::before {content:attr(data-hit-factor)}
+.phone[data-layout] .bet-options .ct-bet .faction-factor {left:calc(24 * var(--u))}
+.phone[data-layout] .bet-options .t-bet .faction-factor {right:calc(24 * var(--u))}
+.phone[data-layout] .side-bets .tie-bet > strong[data-hit-factor]::before,
+.phone[data-layout] .side-bets .suited-bet > strong[data-hit-factor]::after {color:#ffe434}
+.phone[data-layout]:not(.resolving) .bet-options .bet:not(.has-bet) > strong {
+  color:var(--idle-odds); opacity:1; text-shadow:none;
+}
+.phone[data-layout].bet-result-dim:not(.return-shrinking) .bet-options .bet:not(.odds-winning) > :is(.faction-word,b,strong) {
+  opacity:.30; text-shadow:none;
+}
