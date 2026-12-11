@@ -2264,8 +2264,7 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
   --card-line:calc(var(--board-stage) - 156*var(--u));
 }
 .phone[data-layout=mobile] {
-  /* Leave room below the chip rail for the dimmed history heading and first row. */
-  --reveal-shift:calc(var(--road-height) - 38 * var(--u));
+  --reveal-shift:var(--road-height);
 }
 .phone[data-layout].reveal-start {
   --board-slide:var(--reveal-shift);
@@ -2318,17 +2317,11 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
 .phone[data-layout].reveal-start .console .chip-toolbar {opacity:.3;filter:none;visibility:visible;}
 .phone[data-layout]>.road {
   opacity:1;visibility:visible;
-  transition:opacity .5s var(--board-ease),height .6s var(--board-ease);
+  transition:opacity .5s var(--board-ease),visibility .5s linear,bottom .6s var(--board-ease);
 }
 .phone[data-layout].lower-table-dark>.road {opacity:.4;}
-.phone[data-layout=mobile]>.road {
-  bottom:calc(0px - var(--board-slide));
-  transition:opacity .5s var(--board-ease),bottom .6s var(--board-ease);
-}
-.phone[data-layout=mobile]>.road .section-head {transition:top .6s var(--board-ease);}
-.phone[data-layout=mobile].reveal-start>.road .section-head {top:calc(2 * var(--u));}
-main.phone[data-layout=mobile]>.road #road-grid {transition:bottom .6s var(--board-ease);}
-main.phone[data-layout=mobile].reveal-start>.road #road-grid {bottom:calc(17 * var(--u));}
+.phone[data-layout].reveal-start>.road {opacity:0;visibility:hidden;pointer-events:none;}
+.phone[data-layout=mobile]>.road {bottom:calc(0px - var(--board-slide));}
 /* Move the Figma scene layers with the cards until the filmed result takes over. */
 .phone[data-layout=mobile] .scene .scene-backdrop {
   z-index:0;visibility:visible;top:min(0px,calc(var(--stage-height) - 424*var(--u)));
