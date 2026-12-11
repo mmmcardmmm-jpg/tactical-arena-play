@@ -2262,13 +2262,6 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
   --card-scale:.737;
   --card-line:calc(var(--board-stage) - 156*var(--u));
 }
-/* On shorter phones, use the hidden history space for the reveal.
-   Keep the Figma card line at 338/852 of the viewport when the chip rail fits. */
-.phone[data-layout=mobile] {
-  --reveal-shift:clamp(46 * var(--u),
-    calc(var(--content-height) * 338 / 852 + 156 * var(--u) - var(--stage-height)),
-    calc(var(--road-height) - 2 * var(--u)));
-}
 .phone[data-layout].reveal-start {
   --board-slide:var(--reveal-shift);
   --card-scale:1;
@@ -2322,19 +2315,6 @@ body.reduced #round-shield {scale:1;transition:opacity .12s;}
   opacity:1;visibility:visible;
   transition:opacity .22s ease,visibility 0s,height .6s var(--board-ease);
 }
-.phone[data-layout].resolving:not(.return-shrinking)>.road {
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition-delay:0s,.22s,0s;
-}
-.phone[data-layout=mobile]>.road {
-  height:calc(var(--road-height) - var(--board-slide));
-}
-.phone[data-layout=mobile]>.road #road-grid {
-  height:calc(85*var(--u) - var(--board-slide)*.66);
-  bottom:calc(9*var(--u) - var(--board-slide)*.12);transition:height .6s var(--board-ease),bottom .6s var(--board-ease);
-}
-.phone[data-layout=mobile].reveal-start>.road .section-head {top:calc(2*var(--u));}
-.phone[data-layout=mobile]>.road .section-head {transition:top .6s var(--board-ease);}
 /* Move the Figma scene layers with the cards until the filmed result takes over. */
 .phone[data-layout=mobile] .scene .scene-backdrop {
   z-index:0;visibility:visible;top:min(0px,calc(var(--stage-height) - 424*var(--u)));
@@ -2805,7 +2785,7 @@ function previewControlledCards(c, t, flashSuit, result = 'random', flashMode = 
 /* Preview-only controls, kept outside the game layout and stored game settings. */
 const PreviewTools = (() => {
   const nativeNow = () => performance.now();
-  let paused = false, muted = true, frozenAt = 0, offset = 0, nextId = 1;
+  let paused = false, muted = false, frozenAt = 0, offset = 0, nextId = 1;
   const origin = Date.now() - nativeNow();
   const jobs = new Map(), frames = new Map(), animations = new Set(), playing = new Set();
   const performanceNow = () => (paused ? frozenAt : nativeNow()) - offset;
@@ -2859,7 +2839,7 @@ const PreviewTools = (() => {
   const toolbar = document.createElement('aside');
   toolbar.id = 'preview-toolbar';
   toolbar.setAttribute('aria-label', '预览工具栏');
-  toolbar.innerHTML = '<button type="button" id="preview-pause" aria-pressed="false">暂停</button><button type="button" id="preview-mute" aria-pressed="true">取消静音</button><select id="preview-result" aria-label="开奖结果控制" title="选择后持续控制后续开奖结果；随机恢复正常开奖"><option value="random">结果：随机</option><option value="ct">CT 胜</option><option value="t">T 胜</option><option value="tie">和局</option><option value="suited">同花和局</option></select><select id="preview-flash" aria-label="闪电命中控制" title="控制后续闪电花色是否命中；派奖仍需开启游戏内闪电投注"><option value="random">闪电：随机</option><option value="hit">闪电：命中</option><option value="miss">闪电：未中</option></select>';
+  toolbar.innerHTML = '<button type="button" id="preview-pause" aria-pressed="false">暂停</button><button type="button" id="preview-mute" aria-pressed="false">开启声音</button><select id="preview-result" aria-label="开奖结果控制" title="选择后持续控制后续开奖结果；随机恢复正常开奖"><option value="random">结果：随机</option><option value="ct">CT 胜</option><option value="t">T 胜</option><option value="tie">和局</option><option value="suited">同花和局</option></select><select id="preview-flash" aria-label="闪电命中控制" title="控制后续闪电花色是否命中；派奖仍需开启游戏内闪电投注"><option value="random">闪电：随机</option><option value="hit">闪电：命中</option><option value="miss">闪电：未中</option></select>';
   const settingsDialog = document.querySelector('#modal');
   settingsDialog.append(toolbar);
   const viewLink = document.createElement('a');
@@ -3516,6 +3496,8 @@ function showRoundResult(r, animate = true, elapsed = 0) {
     [timing.blink, () => {
       LightningOdds.mark(r);
       phone.classList.add('comparison-visible', 'settled-in-place', 'result-visible');
+      road();
+      if ($('#modal').open && modalView === 'roadmap') renderModal();
       if (!motionOff && elapsed < timing.blink + timing.blinkDuration) {
         const sinceBlink = Math.max(0, elapsed + PreviewTools.performanceNow() - presentedAt - timing.blink);
         phone.style.setProperty('--win-duration', timing.blinkDuration + 'ms');
@@ -4125,8 +4107,12 @@ function pager(page, count, action) {
   return `<div class="pager">${page ? `<button data-action="${action}" data-page="${page - 1}">上一页</button>` : ''}<span>${page + 1} / ${count}</span>${page + 1 < count ? `<button data-action="${action}" data-page="${page + 1}">下一页</button>` : ''}</div>`;
 }
 let modalView = 'rules';
+function revealedRoadRecords() {
+  const pending = records[0]?.round === round && (locked || !roundClock().betting);
+  return pending && !$('.phone').classList.contains('settled-in-place') ? records.slice(1) : records;
+}
 function roadmapHtml() {
-  const data = [...records].reverse(), counts = { ct: 0, t: 0, tie: 0 };
+  const data = [...revealedRoadRecords()].reverse(), counts = { ct: 0, t: 0, tie: 0 };
   data.forEach(r => counts[r.winner]++);
   const columns = Math.max(14, buildRoad(data).columns);
   return `<h2 class="road-title">全部牌局 <small>共 ${data.length} 局</small></h2><div class="road-summary"><span class="ct">警 <b>${counts.ct}</b></span><span class="t">匪 <b>${counts.t}</b></span><span class="tie">和 <b>${counts.tie}</b></span></div>${data.length ? `<div class="road-scroll" tabindex="0" aria-label="左右滑动查看全部大路"><div class="road-grid full-road" style="grid-template-columns:repeat(${columns},24px);width:${columns * 24}px">${roadCells(data, columns)}</div></div><div class="road-key"><span><i class="circle ct"></i><i class="circle ct"></i>同方连赢向下</span><span><i class="circle ct"></i><i class="circle t"></i>换方另起一列</span><span><i class="circle ct tie-example"></i>青色斜线为和局</span><span class="road-flash-key"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电</span></div><p class="modal-note">左右滑动查看更早牌局 · 右侧为最新</p>` : '<div class="empty-state"><p>第一局结束后，路纸会自动出现。</p></div>'}`;
@@ -4872,8 +4858,7 @@ function settle(deadline = PreviewTools.now() + RESULT_MS, animate = true) {
   showLastResult(record);
   $('#status').textContent = (suited ? '同花和局' : tie ? '双方和局' : names[winner] + '方获胜') + (invested ? ' · ' + (net >= 0 ? '+' : '') + format(net) + ' 积分' : '');
   render();
-  if (animate && elapsed < RoundPresentation.opening) presentationTimers.push(PreviewTools.setTimeout(road, RoundPresentation.opening - elapsed));
-  else road();
+  if (!animate || elapsed < RoundPresentation.blink) road();
   if (location.hash === '#records' && (record.invested || record.trialTarget)) renderRecordsPage();
 }
 function resetCards() {
@@ -4944,7 +4929,7 @@ function updateDailyRoundCounts(now = PreviewTools.now()) {
 }
 
 function road() {
-  const data = records.slice(0, 60).reverse();
+  const data = revealedRoadRecords().slice(0, 60).reverse();
   $('#road-grid').innerHTML = roadCells(data, 22, true);
   $('#road-grid').classList.toggle('empty', !data.length);
   const counts=updateDailyRoundCounts();
@@ -5004,8 +4989,7 @@ function resumeTable() {
   restoringPresentation = true;
   try {
     showRoundResult(record, true, elapsed);
-    if (elapsed < RoundPresentation.opening) presentationTimers.push(PreviewTools.setTimeout(road, RoundPresentation.opening - elapsed));
-    else road();
+    if (elapsed < RoundPresentation.blink) road();
     holdPendingPayout(record, elapsed);
   } finally { restoringPresentation = false; }
 }
