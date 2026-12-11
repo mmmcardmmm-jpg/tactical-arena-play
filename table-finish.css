@@ -232,7 +232,8 @@ body.reduced .phone .card.turning > .reveal-front::after { animation: none; }
 .phone[data-layout] .bet-options .t-bet .faction-factor {right:calc(24 * var(--u))}
 .phone[data-layout] .side-bets .tie-bet > strong[data-hit-factor]::before,
 .phone[data-layout] .side-bets .suited-bet > strong[data-hit-factor]::after {color:#ffe434}
-.phone[data-layout]:not(.resolving) .bet-options .bet:not(.has-bet) > strong {
+.phone[data-layout]:not(.resolving) .bet-options .bet > .faction-odds,
+.phone[data-layout]:not(.resolving) .side-bets .bet:not(.has-bet) > strong {
   color:var(--idle-odds); opacity:1; text-shadow:none;
 }
 .phone[data-layout].bet-result-dim:not(.return-shrinking) .bet-options .bet:not(.odds-winning) > :is(.faction-word,b,strong) {
