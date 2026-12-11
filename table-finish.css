@@ -223,12 +223,11 @@ body.reduced .phone .card.turning > .reveal-front::after { animation: none; }
 .phone[data-layout] .bet-options .tie-bet.has-bet .side-amount {top:calc(7 * var(--u))}
 .phone[data-layout] .bet-options .side-bets .suited-bet.has-bet .side-amount {top:calc(49.5 * var(--u))}
 .phone[data-layout] .bet-options .faction-factor {display:none}
-.phone[data-layout] .bet-options .faction-factor[data-hit-factor] {
+.phone[data-layout] .bet-options .faction-factor:not(:empty) {
   display:block;position:absolute;top:calc(11 * var(--u));z-index:5;pointer-events:none;
   color:#ffe434;text-shadow:0 0 calc(4 * var(--u)) #000e;
   font:400 calc(28 * var(--u))/calc(32 * var(--u)) Bayon,sans-serif;
 }
-.phone[data-layout] .bet-options .faction-factor[data-hit-factor]::before {content:attr(data-hit-factor)}
 .phone[data-layout] .bet-options .ct-bet .faction-factor {left:calc(24 * var(--u))}
 .phone[data-layout] .bet-options .t-bet .faction-factor {right:calc(24 * var(--u))}
 .phone[data-layout] .side-bets .tie-bet > strong[data-hit-factor]::before,

@@ -2572,7 +2572,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=outline216"><link rel="stylesheet" href="table-finish.css?v=stake-labels-196"><link rel="stylesheet" href="interiors.css?v=home161"></head>
+</style><link rel="preload" as="image" href="bet-panel-lightning.webp?v=dec8b"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="preload" as="image" href="badge-charge.webp?v=outline216"><link rel="stylesheet" href="table-finish.css?v=face-factor"><link rel="stylesheet" href="interiors.css?v=home161"></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <!-- Key the exposure to the light already painted into the surface. -->
@@ -3130,7 +3130,8 @@ const LightningOdds = (() => {
     }
   }
   function clearFactors() {
-    panel().querySelectorAll('[data-hit-factor]').forEach(odds => odds.removeAttribute('data-hit-factor'));
+    panel().querySelectorAll('[data-hit-factor]').forEach(label => label.removeAttribute('data-hit-factor'));
+    panel().querySelectorAll('.faction-factor').forEach(label => { label.textContent = ''; });
   }
   function reset() {
     const element = panel();
@@ -3149,10 +3150,8 @@ const LightningOdds = (() => {
     for (const side of sides) {
       const bet = element.querySelector('[data-bet="' + side + '"]');
       bet.classList.add('odds-winning');
-      if (record.lightning && record.flash && record.flashMultiplier && record.bets?.[side] > 0) {
-        const factor = record.flashMultiplier + 'x';
-        const label = bet.querySelector('.faction-factor') || bet.querySelector('strong');
-        label.dataset.hitFactor = factor;
+      if (record.winner === 'tie' && record.lightning && record.flash && record.flashMultiplier && record.bets?.[side] > 0) {
+        bet.querySelector('strong').dataset.hitFactor = record.flashMultiplier + 'x';
       }
       const edge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       edge.setAttribute('viewBox', '0 0 1844 853');
@@ -3475,6 +3474,10 @@ function showRoundResult(r, animate = true, elapsed = 0) {
     const cardIndex = side === 'ct' ? 0 : 1;
     if (elapsed >= timing.returnAt || Math.floor(r.cards[cardIndex] / 13) !== r.flashSuit) return;
     $('#round-shield').classList.add('suit-matched');
+    if (r.flashMultiplier > 1) {
+      const label = document.querySelector('[data-bet="' + side + '"] .faction-factor');
+      label.textContent = r.flashMultiplier + 'X';
+    }
     const age = Math.max(0, elapsed + PreviewTools.performanceNow() - presentedAt - time);
     SuitCurrent.trace($('#' + side + '-card .reveal-front'), false, age);
   };
