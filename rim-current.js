@@ -156,23 +156,109 @@ function rim(light,o,time,pos,opt,seed,level,flash){
   }light.line(branch)
  }
 }
-function converge(light,x,y,r,t,opt){
- const pull=ease(t/.9),fade=1-ease((t-.78)/.22);
- for(let j=0;j<11;j++){
-  const a=TAU*(j/11+.043*hash(j+99)),dx=Math.cos(a),dy=Math.sin(a);
-  const end=r*(1-pull)*(.91+.13*hash(j+23))+7;
-  const start=r*Math.max(0,.56-ease(t*1.95)*.61+.045*hash(j+37));
-  const pts=[],strength=(j%3===0?1.32:.94)*fade*ease(t*8);
-  for(let i=0;i<=90;i++){
-   const f=i/90,d=start+(end-start)*f,b=Math.sin(f*Math.PI),v=spark(f*5+19*j,t*6)*Math.min(r*.14,(end-start)*.29)*b*(1-.72*pull)*(opt.jump/14);
-   pts.push([x+dx*d-dy*v,y+dy*d+dx*v,-dy,dx,opt.width*(j%3===0?1.65:.8)*(.45+b),strength*(.55+b)*(1-f*f),j%3===1?0:1]);
-  }
-  for(let i=1;i<90;i++){
-   const l=pts[i-1],p=pts[i],n=pts[i+1],slope=Math.hypot(n[0]-l[0],n[1]-l[1])/Math.max(1,(end-start)/45);
-   p[4]*=Math.min(3,Math.max(1,slope))
-  }
-  light.line(pts)
+// Each channel has a stable backbone and faster, fine scale discharges.
+function strike(light,x,y,w,t,ax,ay,start,arrival,release,gauge,hot,id){
+ const travel=clamp((t-start)/(arrival-start)),tail=ease((t-release)/.17);
+ if(!travel||tail>=1)return;
+ const dx=-ax*w,dy=-ay*w,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+ const z=w/66,tm=t*14+id,impact=Math.exp(-Math.abs(t-arrival)*23);
+ const power=(.87+.18*noise(id,tm)+.46*impact+.4*Math.exp(-Math.abs(t-.47)*38))*(1-tail*tail);
+ function channel(u){
+  const bend=noise(6*u+id,1)*.115+noise(13*u+id,4)*.054+noise(29*u+id,tm)*.031+noise(61*u+id,tm*1.6)*.014;
+  const d=len*(bend+.042*noise(9*u+id,3))*Math.min(1,5*(1-u),u*8);
+  return [x-dx*(1-u)+nx*d,y-dy*(1-u)+ny*d];
  }
+ const pts=[],steps=Math.ceil(94*(travel-tail));
+ for(let i=0;i<=steps;i++){
+  const u=tail+(travel-tail)*i/steps,tip=Math.exp((u-travel)*24),[a,b]=channel(u);
+  const q=ease((u-tail)*7),kink=noise(id+u*12,tm*.5);
+  const width=z*gauge*(.56+.29*kink+.25*noise(id+u*32,tm)+.34*u+.36*tip);
+  pts.push([a,b,nx,ny,Math.max(.12,width)*q,power*q*(1+.25*kink+.48*tip),hot]);
+ }
+ for(let i=1;i<steps;i++){
+  const a=pts[i-1],b=pts[i+1];
+  pts[i][4]*=Math.min(2.25,Math.hypot(b[0]-a[0],b[1]-a[1])*steps/(2*len*(travel-tail)));
+ }
+ // A narrow leader just ahead of the bright plasma.
+ const tip=pts[steps];
+ for(let j=1;j<=4;j++){
+  const q=1-j/4,d=j*z*1.6*(1-tail);
+  pts.push([tip[0]-ny*d,tip[1]+nx*d,nx,ny,tip[4]*q*q,tip[5]*q*q,hot]);
+ }
+ light.line(pts);
+ for(let j=0;j<6;j++){
+  const seed=id+71*j,u=.15+j*.115+.052*hash(seed);
+  if(u<=tail||u>=travel)continue;
+  const [a,b]=channel(u),dir=(j%2?1:-1),reach=.23+.105*hash(seed+2);
+  const growth=clamp((travel-u)/reach),pan=(.115+.078*hash(seed+3))*dir;
+  const fade=ease((u-tail)*8)*power*(.78+.24*hash(seed+1)),fork=[];
+  for(let i=0;i<=22;i++){
+   const f=i*growth/22;
+   const d=len*(pan*f+spark(seed+f*4,tm)*.043*Math.min(f*6,1));
+   fork.push([a+dx*f*reach+d*nx,b+dy*f*reach+d*ny,nx,ny,
+    z*(.29+gauge*.34)*(1-f)*(.95+.5*hash(seed+i)),fade*(1-f*f),hot]);
+  }
+  light.line(fork);
+ }
+}
+function contact(light,p,z,k,hot){
+ if(!p||k<.01)return;
+ const halo=[];
+ for(let j=-8;j<=8;j++){
+  const f=Math.abs(j/8),q=(1-f)*(1-f);
+  halo.push([p[0]+j*z,p[1],0,1,z*(.25+3*q),k*q,hot]);
+ }
+ light.line(halo);
+}
+function converge(light,o,w,h,t,opt){
+ const {x,s,count}=o,y=o.y-h*(.5-107/264),z=w/66;
+ // Unequal, overlapping strokes. The last pair meets at the metal crossbar.
+ strike(light,x,y,w,t,-2.21,-1.34,0,.32,.315,2.35,0,41);
+ strike(light,x,y,w,t,2.24,-.47,.071,.375,.347,1.52,1,89);
+ strike(light,x,y,w,t,-1.83,1.47,.144,.455,.403,1.7,0,117);
+ strike(light,x,y,w,t,1.22,-1.78,.245,.477,.428,2.67,1,263);
+ if(t<.315)return;
+ const handoff=ease((t-.89)/.11),level=1-handoff;
+ const cross=ease((t-.445)/.141),surge=Math.exp(-Math.abs(t-.48)*22);
+ const seal=Math.exp(-Math.abs(t-.838)*32);
+ if(!o.contacts){
+  const nearest=(a,b)=>s.reduce((k,p,i)=>Math.hypot(p[0]-a,p[1]-b)<Math.hypot(s[k][0]-a,s[k][1]-b)?i:k,0);
+  o.contacts=[nearest(x-w/2,y),nearest(x+w/2,y),nearest(x,o.y-h/2),nearest(x,o.y+h/2)];
+ }
+ const [left,right,top,bottom]=o.contacts;
+ for(const hot of [0,1]){
+  const side=hot?right:left,to=s[side],line=[];
+  const reach=cross+(1-cross)*(.05+.09*surge);
+  for(let i=0;i<=42;i++){
+   const u=reach*i/42,front=Math.exp(-.26*(42-i));
+   const zig=spark(17+hot*57+u*4,t*17)*z*(4-3.75*ease((t-.56)/.22))*Math.sin(Math.PI*u);
+   line.push([x+(to[0]-x)*u,y+(to[1]-y)*u+zig,0,1,
+    z*(.77+1.6*surge+.82*front+.25*noise(u*14,t*13)),level*(.97+surge+.56*front-.47*ease((t-.68)/.2)),hot]);
+  }
+  light.line(line);
+  contact(light,line[42],z,level*(1-ease((t-.57)/.07))*(.65+surge),hot);
+  if(t<=.568)continue;
+  // Follow the bevels of the persistent rim, meeting at the crown and point.
+  for(const dest of [top,bottom]){
+   const direction=(hot===1)===(dest===top)?-1:1;
+   const distance=((dest-side)*direction+count)%count;
+   const progress=clamp((t-.568)/(dest===top?.23:.27));
+   const end=Math.round(distance*progress),rail=[],filament=[];
+   for(let i=0;i<=end;i++){
+    const [a,b,nx,ny,corner]=s[(side+direction*i+count)%count];
+    const u=i/distance,front=Math.exp((i-end)/Math.max(3,z*6))*(1-ease((t-.84)/.065));
+    const v=i/(9*z)+side,tm=t*14;
+    const d=z*(.65*noise(v,tm)+.55)*(1-.75*corner);
+    const k=level*(1.01+.85*front+.22*noise(v*2,tm)+.44*seal);
+    rail.push([a+nx*d,b+ny*d,nx,ny,z*(1.12+.42*noise(v*1.6,tm)+1.06*front+.47*seal),k,hot,5*z]);
+    const f=d+z*(1+spark(v+35,tm)*6)*Math.sin(u*Math.PI)*(1-ease((t-.8)/.13));
+    filament.push([a+nx*f,b+ny*f,nx,ny,.48*z,k*(.39+.39*front),hot,4*z]);
+   }
+   light.line(rail);light.line(filament);
+   contact(light,rail[end],z,level*(1-ease((t-.82)/.063)),hot);
+  }
+ }
+ if(handoff)rim(light,o,0,0,opt,2,handoff,1);
 }
 function burst(light,x,y,R,t){
  if(t<0||t>=.85)return;
@@ -191,7 +277,7 @@ function draw(item,now){
  const {light,host,shield,duration,node}=item,w=host.offsetWidth,h=host.offsetHeight;
  if(!w||!h)return;
  if(w!==item.w||h!==item.h){
-  const pad=duration?Math.ceil(w*1.54):26;
+  const pad=duration?Math.ceil(w*1.99):26;
   item.w=w;item.h=h;
   node.style.cssText='position:absolute;inset:-'+pad+'px auto auto -'+pad+'px;width:'+(w+2*pad)+'px;height:'+(h+2*pad)+'px;pointer-events:none;z-index:5;animation:none;transform:none;mix-blend-mode:screen;background:none;visibility:visible';
   light.resize(w+pad*2,h+pad*2);
@@ -199,7 +285,11 @@ function draw(item,now){
  }
  const age=Math.max(0,now-item.start),o=item.o,t=motionReduced()?0:age/1000;
  light.begin(colors,opt.glow);
- if(duration)converge(light,o.x,o.y,1.73*w,.96*clamp(age/duration),opt);
+ if(duration){
+  const progress=clamp(age/duration);
+  converge(light,o,w,h,progress,opt);
+  if(item.plate)item.plate.style.opacity=ease((progress-.815)/.16);
+ }
  else{
   const hit=(now-pulse)/1000;
   const flash=motionReduced()?0:Math.max(shield?Math.exp(-t*6):0,hit>=0?Math.exp(-hit*5):0);
@@ -244,12 +334,18 @@ function trace(host,shield,elapsed,hitAge=elapsed){
 }
 function gather(elapsed,duration){
  const host=document.getElementById('round-shield');
- host.classList.add('gathering');mount(host,true,elapsed,duration);
+ if(active.has('shield'))return;
+ const plate=document.createElement('i');
+ plate.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;background:center/100% 100% no-repeat';
+ plate.style.backgroundImage=getComputedStyle(host).backgroundImage;
+ host.classList.add('gathering');host.append(plate);mount(host,true,elapsed,duration);
+ const item=active.get('shield');item.plate=plate;
+ plate.style.opacity=ease((elapsed/duration-.815)/.16);
 }
 function form(){
  document.getElementById('round-shield').classList.remove('gathering');
  const item=active.get('shield');
- if(item?.duration){item.node.remove();active.delete('shield')}
+ if(item?.duration){item.plate?.remove();item.plate=null;item.node.remove();active.delete('shield')}
 }
 function clear(){
  form();pulse=-Infinity;
