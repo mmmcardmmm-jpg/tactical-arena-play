@@ -2577,17 +2577,17 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   top:calc(max(-76 * var(--u),var(--adjust) * .56,var(--adjust) - 24 * var(--u)) - 100 * var(--u));
   background:#102130;
   transform-origin:50% 42%; transform:translate3d(0,0,0) scale(1);
-  transition:transform .76s cubic-bezier(.37,0,.32,1);
+  transition:transform .6s var(--board-ease);will-change:transform;
 }
 .phone[data-layout=mobile].reveal-start .scene-film .cine-lens {
-  transform:translate3d(0,calc(var(--reveal-shift) * .064),0) scale(1.03);transition-duration:.88s;
+  transform:translate3d(0,calc(var(--reveal-shift) * .225),0) scale(1.082);
 }
 .phone[data-layout=wide] .scene-film .cine-lens {
   width:max(100%,calc(var(--stage-height) * .84));left:50%;top:50%;
   transform:translate3d(-50%,-45%,0) scale(1);
 }
 .phone[data-layout=wide].reveal-start .scene-film .cine-lens {
-  transform:translate3d(-50%,-44.55%,0) scale(1.025);
+  transform:translate3d(-50%,-44%,0) scale(1.045);
 }
 .phone[data-layout].pose-film .scene .scene-film .cine-lens video {
   display:block;inset:0;width:100%;height:auto;aspect-ratio:auto;
@@ -2607,16 +2607,42 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
  background:linear-gradient(180deg,#04183245,transparent 13%);
 }
-/* The next hand begins behind a short dip, with no video-to-video blend. */
-.phone[data-layout].pose-film .scene .scene-film .cine-lens::before {
- content:""; position:absolute;inset:0;pointer-events:none;z-index:5;
- background:linear-gradient(168deg,#192e3b,#051620 80%);
- opacity:0; transition:opacity .36s cubic-bezier(.38,0,.52,1);
+/* A single opaque surface stays on screen while either decoder seeks. */
+.cine-lens .film-surface {
+  position:absolute;inset:0;width:100%;height:auto;z-index:1;
+  pointer-events:none;visibility:hidden;
 }
-.phone[data-layout].pose-film.returning:not(.return-shrinking):not([data-victor="tie"]) .scene .scene-film .cine-lens::before {
- opacity:1;transition:opacity .32s ease-in-out .90s;
+.cine-lens.has-frame .film-surface {visibility:visible}
+.phone[data-layout].pose-film .scene .scene-film .cine-lens.has-frame video {
+  z-index:0; opacity:.001;visibility:visible;
 }
-.phone[data-layout].phase-seek .cine-lens::before,
+/* Preserve each printed face. The recessed rim catches the key light,
+   with the same inlay pattern continued down the cylindrical edge. */
+.chip-shell {
+  display:block;position:relative;width:100%;height:100%;
+  border-radius:50%;pointer-events:none;isolation:isolate;filter:saturate(1.16) contrast(1.065);
+  box-shadow:0 1px 1px #010a12cc,0 3px 4px #0007;
+}
+.chip-shell::before,.chip-shell::after,.art-chip .chip-shell img,.table-chip-drop .chip-shell img {
+  display:block;position:absolute;inset:0;width:100%;height:94%;
+  border-radius:50%;object-fit:fill;
+}
+.chip-shell::before {
+  content:"";top:6%;background:
+  linear-gradient(90deg,#000b,#0c0e2670 23%,#06102230 50%,#080e1d70 77%,#000c),
+  var(--print) center/100% 100% no-repeat;
+  box-shadow:inset 0 -1px 1px #040e1d66;
+}
+.chip-shell::after {
+  content:"";
+  background:
+    radial-gradient(ellipse 19% 11% at 50% 87%,#ffffff94,transparent),
+    radial-gradient(ellipse 23% 12% at 48% 8%,#ffffff70,transparent),
+    radial-gradient(ellipse closest-side,#fff0 59%,#fff5 61%,#fff0 64%,#05152e32 69%,#07112242 72%,#fff2 75%,transparent 81%,#fff0 91%,#fff2 96%,#080e1a38),
+    linear-gradient(168deg,#fff1 0%,#02091e1c 31%,transparent 52%,#ffffff14 92%);
+  box-shadow:inset 0 .8px .6px #ffffff80,inset 0 -.7px .6px #fff5;
+}
+.table-chip-drop .chip-shell {transform-origin:50% 50%}
 .phone[data-layout].phase-seek .cine-lens,body.reduced .phone[data-layout] .cine-lens,
 .phone[data-layout].phase-seek .cine-lens video,body.reduced .phone[data-layout] .cine-lens video {transition:none!important}
 @media(prefers-reduced-motion:reduce){
@@ -3444,7 +3470,8 @@ function showLastResult(r) {
   $('#last-result').innerHTML = '<span>已结算</span><b>' + outcome + '</b>' + (r.trialTarget ? '<strong>试玩 · 0</strong>' : r.invested ? '<strong class="' + (r.net < 0 ? 'negative' : 'positive') + '">净' + (r.net < 0 ? '亏 ' : '赢 ') + signed(r.net) + '</strong>' : '');
 }
 function showRoundResult(r, animate = true, elapsed = 0) {
-  resetRoundPresentation();
+  const keepTake = animate && elapsed >= RoundPresentation.shot - ArenaFilm.shotLead(r.winner) && elapsed < RoundPresentation.shrinkAt;
+  resetRoundPresentation(keepTake ? r.winner : null);
   if (elapsed > 0) render();
   const timing = RoundPresentation;
   const presentedAt = PreviewTools.performanceNow() ?? PreviewTools.now();
@@ -3642,7 +3669,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
   phases.sort(([a], [b]) => a - b);
   for (const [time, run] of phases) after(run, time);
 }
-function resetRoundPresentation() {
+function resetRoundPresentation(keepSide = null) {
   SuitCurrent.clear();
   $('#round-shield').classList.remove('suit-matched');
   LightningOdds.reset();
@@ -3656,7 +3683,7 @@ function resetRoundPresentation() {
     card.querySelector('.reveal-front')?.style.removeProperty('--card-dust-mask');
   }
   ResultHud.reset(); HudElectric.stop(); CardFX.reset(); PayoutMotion.reset(); WalletMotion.reset();
-  ArenaFilm.reset();
+  ArenaFilm.reset(keepSide);
   $('.phone').style.removeProperty('--settled-result-scale');
   $('.phone').style.removeProperty('--winner-blink-elapsed');
   $('.phone').style.removeProperty('--badge-electric-elapsed');
@@ -3897,6 +3924,44 @@ const ArenaFilm = (() => {
   phone.classList.toggle('apple-mobile', appleMobile);
   const films = { idle, ct:document.querySelector('#film-ct'), t:document.querySelector('#film-t') };
   let active = 'idle', held = false, generation = 0;
+  const lens = idle.parentElement;
+  const screen = document.createElement('canvas');
+  screen.className = 'film-surface';
+  screen.width = 1080; screen.height = 1978;
+  lens.append(screen);
+  const ctx = screen.getContext('2d', {alpha:false});
+  let sampleShot = null;
+  function paint(film, time) {
+    if (films[active] !== film || film.seeking || film.readyState < 2 || !film.videoWidth) return;
+    if (ctx) {
+      // Never clear or resize the canvas between takes. A slow decode holds
+      // the last good frame rather than showing the video's poster.
+      try { ctx.drawImage(film, 0, 0, screen.width, screen.height); }
+      catch { return; }
+      if (!lens.classList.contains('has-frame')) lens.classList.add('has-frame');
+    }
+    if (film !== idle) sampleShot?.(time);
+  }
+  for (const film of Object.values(films)) {
+    film.defaultMuted = film.muted = true;
+    film.playsInline = true;
+    for (const type of ['loadeddata','seeked','ended']) film.addEventListener(type, () => paint(film,film.currentTime));
+    if (film.requestVideoFrameCallback) {
+      const present = (_,frame) => {
+        paint(film,frame.mediaTime);
+        film.requestVideoFrameCallback(present);
+      };
+      film.requestVideoFrameCallback(present);
+    } else {
+      let last = -1;
+      function present() {
+        if (film.paused) return;
+        if (film.currentTime !== last) paint(film, last = film.currentTime);
+        requestAnimationFrame(present);
+      }
+      film.addEventListener('playing', present);
+    }
+  }
   function activate(side) {
     active = side;
     for (const [name, film] of Object.entries(films)) {
@@ -3905,8 +3970,25 @@ const ArenaFilm = (() => {
       if (name !== side) film.pause();
     }
     phone.setAttribute('data-film', side);
+    if (side==='idle') paint(idle,idle.currentTime);
   }
   const playbackErrors = new Map();
+  // A non-range cache may accept currentTime but never resolve the seek.
+  // Fall back to a seekable, same-origin memory copy only in that case.
+  const buffering = new WeakSet();
+  async function bufferLocally(film) {
+    if (buffering.has(film) || film.src.startsWith('blob:')) return;
+    buffering.add(film);
+    try {
+      const response = await fetch(film.src, {cache:'force-cache'});
+      if (!response.ok || response.status === 206) return;
+      const data = await response.blob();
+      if (!film.paused || !data.size) return;
+      film.src = URL.createObjectURL(data);
+      film.load();
+    } catch { /* Keep the original media URL available for a gesture. */ }
+    finally { buffering.delete(film); }
+  }
   const shotFrameTime = {"ct": 2.9095833333333334, "t": 3.2829166666666665};
   const shotLead = winner => (shotFrameTime[winner] ?? .6) * 1000;
   let shotStatus = 'waiting';
@@ -3972,11 +4054,12 @@ const ArenaFilm = (() => {
     else if (idle.paused && !PreviewTools.paused && !document.hidden) playFilm(idle);
   }
   idle.addEventListener('timeupdate', tension);
-  function reset() {
+  function reset(keepSide) {
     generation++;
     joinAt = 0;
     cancelPendingShot?.();
     held = false;
+    if (keepSide && keepSide === active) return;
     activate('idle');
     playCurrent(); tension();
   }
@@ -3989,7 +4072,7 @@ const ArenaFilm = (() => {
   phone.classList.add('film-ready','pose-film');
   reset();
   document.addEventListener('click', () => {
-    if (!held && !PreviewTools.paused && films[active].paused) playCurrent();
+    if (!held && !PreviewTools.paused && films[active].paused && !motionReduced()) playCurrent();
   }, { capture: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { Object.values(films).forEach(f => f.pause()); }
@@ -4010,57 +4093,74 @@ const ArenaFilm = (() => {
       if (winner === 'tie' || motionReduced()) return;
       const film = films[winner];
       film.pause();
+      if (film.error || film.networkState === 0) film.load();
       film.playbackRate = 1;
       const lastFrame = Number.isFinite(film.duration) ? Math.max(0, film.duration - 1/30) : Infinity;
       const position = Math.min(lastFrame, Math.max(0, shotFrameTime[winner] + shotOffset / 1000));
-      if (film.currentTime !== position) film.currentTime = position;
+      if (Math.abs(film.currentTime - position) > .002) film.currentTime = position;
     },
     hold() { cancelPendingShot?.(); held = true; films[active].pause(); if (active !== 'idle' && idle.readyState >= 2) idle.currentTime = 0; },
     returnToIdle() { reset(); },
     resumeShot(winner, onShot) {
       const film = films[winner];
       const token = ++generation;
-      let shown = false, fired = false, frameId = 0;
-      const readyEvents = ['seeked', 'loadeddata', 'canplay', 'playing'];
-      function sample(time) {
-        if (!shown || held || token !== generation) return;
-        const sinceShot = time - shotFrameTime[winner];
-        if (sinceShot < -.017) return;
-        if (!fired) {
-          fired = true;
-          onShot?.();
-        }
-      }
-      function nextFrame(_, frame) {
-        if (token !== generation || held) return;
-        sample(frame.mediaTime);
-        if (!film.ended && !fired) frameId = film.requestVideoFrameCallback(nextFrame);
-      }
-      function onTime() {
-        if ((!frameId || film.ended) && !film.seeking && film.readyState >= 2) sample(film.currentTime);
-      }
+      let fired = false, shown = false, seekMode = false, tickId = 0;
+      let last = performance.now(), progress = last, cursor = film.currentTime;
+      const readyEvents = ['seeked','loadeddata','canplay','playing'];
+      const valid = () => token === generation && !held;
+      sampleShot = time => {
+        if (!shown || fired || !valid() || time < shotFrameTime[winner] - .017) return;
+        fired = true;
+        onShot?.();
+      };
       function show() {
-        if (shown || token !== generation || film.error || film.seeking || film.readyState < 2) return;
+        if (shown || !valid() || film.error || film.seeking || film.readyState < 2) return;
         shown = true;
         shotStatus = winner + ':ready';
-        held = false;
-        if (active !== winner) activate(winner);
-        playCurrent();
-        if (film.requestVideoFrameCallback) frameId = film.requestVideoFrameCallback(nextFrame);
-        film.addEventListener('timeupdate', onTime);
-        onTime();
+        activate(winner);
+        paint(film,film.currentTime);
+        last = progress = performance.now();
+        cursor = film.currentTime;
+        tickId = requestAnimationFrame(watch);
+      }
+      // Some mobile browsers block even muted autoplay in low-power mode.
+      // Only advance a paused decoder after its previous seek has landed.
+      function watch(now) {
+        if (!valid() || film.ended) return;
+        const dt = Math.max(0, (now-last)/1000);
+        last = now;
+        if (document.hidden || PreviewTools.paused || motionReduced()) {
+          progress = now;
+        } else if (!seekMode) {
+          if (film.currentTime > cursor + .01) {
+            cursor = film.currentTime; progress = now;
+          } else if (film.paused && (playbackErrors.has(film) || now-progress > 300)) {
+            seekMode = true;
+            if (!film.seekable.length || film.seekable.end(0) < .05) bufferLocally(film);
+            shotStatus = winner + ':manual';
+          }
+        } else if (!film.paused) {
+          seekMode = false; progress = now; cursor = film.currentTime;
+        } else if (Number.isFinite(film.duration)) {
+          cursor = Math.min(film.duration-.002,cursor + Math.min(.12,dt));
+          if (!film.seeking && cursor-film.currentTime >= .039) {
+            progress = now;
+            const cue = shotFrameTime[winner];
+            film.currentTime = !fired && cursor >= cue && film.currentTime < cue ? cue+.003 : cursor;
+          }
+          if (film.seeking && now-progress > 320) bufferLocally(film);
+          if (cursor >= film.duration-.002 && !film.seeking) return;
+        }
+        tickId = requestAnimationFrame(watch);
       }
       cancelPendingShot = () => {
         for (const event of readyEvents) film.removeEventListener(event, show);
-        film.removeEventListener('timeupdate', onTime);
-        if (frameId) film.cancelVideoFrameCallback?.(frameId);
-        cancelPendingShot = null;
+        cancelAnimationFrame(tickId);
+        sampleShot = cancelPendingShot = null;
         film.pause();
       };
       shotStatus = winner + ':requested';
       for (const event of readyEvents) film.addEventListener(event, show);
-      // Safari needs a visible, muted element to finish some pending seeks.
-      if (appleMobile && active !== winner && film.readyState >= 2 && !film.seeking) activate(winner);
       if (!document.hidden && !PreviewTools.paused && !motionReduced()) playFilm(film);
       show();
     }, reset, tension
@@ -4124,7 +4224,8 @@ const PlaySession = (() => {
 })();
 function chipGraphic(value) {
   if ([0, 1, 10, 50, 100, 500, 1000].includes(Number(value))) {
-    return '<span class="chip-graphic art-chip" aria-hidden="true"><img src="chip-' + Number(value) + '.png?v=196" alt="" draggable="false"></span>';
+    const print = 'chip-' + Number(value) + '.png?v=196';
+    return '<span class="chip-graphic art-chip" aria-hidden="true"><span class="chip-shell" style="--print:url('+print+')"><img src="'+print+'" alt="" draggable="false"></span></span>';
   }
   return '<span class="chip-graphic" aria-hidden="true"><i class="chip-edge"></i><i class="chip-bevel"></i><i class="chip-face"></i><span class="chip-value">' + value + '</span><i class="chip-shine"></i></span>';
 }
@@ -4767,7 +4868,7 @@ function flyBetChip(target, deposit, event) {
   const landed = () => document.querySelector('#pile-' + target + ' [data-deposit="' + deposit.id + '"]');
   const node = landed();
   node?.classList.remove('is-new');
-  const art = node?.querySelector('.chip-graphic img');
+  const art = node?.querySelector('.chip-shell');
   if (!art || motionReduced() || !art.animate) { GameSound.play('chip'); return; }
   const end = art.getBoundingClientRect();
   if (!end.width) { GameSound.play('chip'); return; }
@@ -4781,7 +4882,7 @@ function flyBetChip(target, deposit, event) {
   flyer.className = 'table-chip-drop';
   flyer.setAttribute('aria-hidden', 'true');
   Object.assign(flyer.style, {left:end.left+'px', top:end.top+'px', width:end.width+'px', height:end.height+'px'});
-  const image = art.cloneNode(false);
+  const image = art.cloneNode(true);
   flyer.append(image);
   document.body.append(flyer);
   const pose = (left, top, scaleX, scaleY, tilt, twist) =>
@@ -5053,31 +5154,50 @@ function runRoundClock() {
   clockJob = PreviewTools.setTimeout(runRoundClock, Math.max(1, nextSecond - now));
 }
 if(watchingDemo){
-document.body.insertAdjacentHTML("beforeend","<style>\n#cinematic-switch{position:fixed;right:20px;bottom:22px;z-index:99999;display:flex;gap:6px;align-items:center;background:#061b29f5;padding:5px;border:1px solid #a8cff633;border-radius:12px;box-shadow:0 6px 24px #0004;font:500 13px 'Microsoft YaHei',sans-serif;}\n#cinematic-switch a{display:block;font:inherit;padding:10px 13px;border-radius:8px;color:#c9def1;text-decoration:none}\n#cinematic-switch a:last-child{color:#ffe3aa;background:#cf9e4333}\n#cinematic-switch a:hover{background:#ffffff20;color:white}\n@media(max-width:790px){#cinematic-switch{right:50%;transform:translateX(50%);white-space:nowrap;bottom:calc(8px + env(safe-area-inset-bottom))}#cinematic-switch a{padding:7px 10px}}\n</style><nav id=\"cinematic-switch\" aria-label=\"镜头演示\"><a href=\"?view=phone&v=steady3&motion=cinema&replay=ct\">警胜</a><a href=\"?view=phone&v=steady3&motion=cinema&replay=t\">匪胜</a><a href=\"?view=phone&v=steady3&motion=cinema&play=1\">进入试玩 ›</a></nav>");
-const firstSideDemo=new URLSearchParams(location.search).get('replay')==='t'?'t':'ct';
+document.body.insertAdjacentHTML("beforeend","<style>\n#cinematic-switch{position:fixed;right:20px;bottom:22px;z-index:99999;display:flex;gap:6px;align-items:center;background:#061b29f5;padding:5px;border:1px solid #a8cff633;border-radius:12px;box-shadow:0 6px 24px #0004;font:500 13px 'Microsoft YaHei',sans-serif;}\n#cinematic-switch a{display:block;font:inherit;padding:10px 13px;border-radius:8px;color:#c9def1;text-decoration:none}\n#cinematic-switch a:last-child{color:#ffe3aa;background:#cf9e4333}\n#cinematic-switch a:hover{background:#ffffff20;color:white}\n@media(max-width:790px){#cinematic-switch{right:50%;transform:translateX(50%);white-space:nowrap;bottom:calc(8px + env(safe-area-inset-bottom))}#cinematic-switch a{padding:7px 10px}}\n</style><nav id=\"cinematic-switch\" aria-label=\"镜头演示\"><a href=\"?view=phone&v=lens82&motion=cinema&replay=ct\">警胜</a><a href=\"?view=phone&v=lens82&motion=cinema&replay=t\">匪胜</a><a href=\"?view=phone&v=lens82&motion=cinema&play=1\">进入试玩 ›</a></nav>");
+const firstSideDemo=new URLSearchParams(location.search).get('replay')==='ct'?'ct':'t';
 let currentDemo=firstSideDemo;
+let demoTimers=[];
+function demoAfter(fn,ms){ demoTimers.push(PreviewTools.setTimeout(fn,ms)); }
 function replayDuel(){
+  demoTimers.forEach(PreviewTools.clearTimeout);demoTimers=[];
+  document.querySelectorAll('#cinematic-switch a[href*="replay="]').forEach(a=>{
+    const here=a.href.endsWith('replay='+currentDemo);
+    a.style.background=here?(currentDemo==='ct'?'#2f6598':'#8c6326'):'';
+    if(here)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  });
   nextRound();remaining=2;render();
-  PreviewTools.setTimeout(()=>{remaining=1;render()},1000);
-  PreviewTools.setTimeout(()=>{
+  demoAfter(()=>{remaining=1;render()},1000);
+  demoAfter(()=>{
     locked=true;remaining=0;render();
     const r={round,cards:currentDemo==='ct'?[24,17]:[3,23],bets:{ct:0,t:0,tie:0,suited:0},winner:currentDemo,flash:false,net:0,lightning:false,flashSuit:3,invested:0,flashMultiplier:2};
     reveal($('#ct-card'),r.cards[0]);reveal($('#t-card'),r.cards[1]);
     showRoundResult(r,true,0);currentDemo=currentDemo==='ct'?'t':'ct';
-    PreviewTools.setTimeout(replayDuel,RoundPresentation.duration+40);
+    demoAfter(replayDuel,RoundPresentation.duration+40);
   },2000);
 }
 document.querySelector('.phone').inert=true;
 document.title="交锋 · 双结局演示";
 const demoStart=()=>{if(document.hidden){document.addEventListener("visibilitychange", demoStart,{once:true});return}replayDuel()};
 const mainFilm=document.querySelector('#film-'+firstSideDemo);
-if(mainFilm.readyState>=2)demoStart();
+let demoLoaded=false;
+function beginOnce(){if(demoLoaded)return;demoLoaded=true;demoStart()}
+if(mainFilm.readyState>=2)beginOnce();
 else {
- let started=false;
- const beginOnce=()=>{if(started)return;started=true;demoStart()};
  mainFilm.addEventListener("loadeddata",beginOnce,{once:true});
- setTimeout(beginOnce,3500);
+ setTimeout(beginOnce,6000);
 }
+document.querySelector('#cinematic-switch').addEventListener('click',event=>{
+  const link=event.target.closest('a[href*="replay="]');
+  if(!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  demoLoaded=true;
+  currentDemo=new URL(link.href).searchParams.get('replay');
+  const here=new URL(location.href);
+  here.searchParams.set('replay',currentDemo);
+  history.replaceState(history.state,'',here.href);
+  replayDuel();
+});
 }else{
 runRoundClock();
 function resumeTable() {
