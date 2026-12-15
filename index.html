@@ -3401,7 +3401,8 @@ window.addEventListener('resize', fitGameViewport, { passive: true });
 window.visualViewport?.addEventListener('resize', fitGameViewport, { passive: true });
 window.visualViewport?.addEventListener('scroll', fitGameViewport, { passive: true });
 
-const motionPreference = gamePreferences.get('tactical-replica-motion') || 'system';
+const cinemaPreview=watchingDemo || new URLSearchParams(location.search).get('motion')==='cinema';
+const motionPreference = cinemaPreview ? 'full' : (gamePreferences.get('tactical-replica-motion') || 'system');
 if (motionPreference === 'full') document.body.classList.add('full-motion');
 if (motionPreference === 'reduced') document.body.classList.add('reduced');
 function motionReduced() { return document.body.classList.contains('reduced') || !document.body.classList.contains('full-motion') && !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches; }
@@ -5031,7 +5032,7 @@ function runRoundClock() {
   clockJob = PreviewTools.setTimeout(runRoundClock, Math.max(1, nextSecond - now));
 }
 if(watchingDemo){
-document.body.insertAdjacentHTML("beforeend","<style>\n#cinematic-switch{position:fixed;right:20px;bottom:22px;z-index:99999;display:flex;gap:6px;align-items:center;background:#061b29f5;padding:5px;border:1px solid #a8cff633;border-radius:12px;box-shadow:0 6px 24px #0004;font:500 13px 'Microsoft YaHei',sans-serif;}\n#cinematic-switch a{display:block;font:inherit;padding:10px 13px;border-radius:8px;color:#c9def1;text-decoration:none}\n#cinematic-switch a:last-child{color:#ffe3aa;background:#cf9e4333}\n#cinematic-switch a:hover{background:#ffffff20;color:white}\n@media(max-width:790px){#cinematic-switch{right:50%;transform:translateX(50%);white-space:nowrap;bottom:calc(8px + env(safe-area-inset-bottom))}#cinematic-switch a{padding:7px 10px}}\n</style><nav id=\"cinematic-switch\" aria-label=\"镜头演示\"><a href=\"?view=phone&v=duel4k1&replay=ct\">警胜</a><a href=\"?view=phone&v=duel4k1&replay=t\">匪胜</a><a href=\"?view=phone&v=duel4k1&play=1\">进入试玩 ›</a></nav>");
+document.body.insertAdjacentHTML("beforeend","<style>\n#cinematic-switch{position:fixed;right:20px;bottom:22px;z-index:99999;display:flex;gap:6px;align-items:center;background:#061b29f5;padding:5px;border:1px solid #a8cff633;border-radius:12px;box-shadow:0 6px 24px #0004;font:500 13px 'Microsoft YaHei',sans-serif;}\n#cinematic-switch a{display:block;font:inherit;padding:10px 13px;border-radius:8px;color:#c9def1;text-decoration:none}\n#cinematic-switch a:last-child{color:#ffe3aa;background:#cf9e4333}\n#cinematic-switch a:hover{background:#ffffff20;color:white}\n@media(max-width:790px){#cinematic-switch{right:50%;transform:translateX(50%);white-space:nowrap;bottom:calc(8px + env(safe-area-inset-bottom))}#cinematic-switch a{padding:7px 10px}}\n</style><nav id=\"cinematic-switch\" aria-label=\"镜头演示\"><a href=\"?view=phone&v=duel4k2&motion=cinema&replay=ct\">警胜</a><a href=\"?view=phone&v=duel4k2&motion=cinema&replay=t\">匪胜</a><a href=\"?view=phone&v=duel4k2&motion=cinema&play=1\">进入试玩 ›</a></nav>");
 const firstSideDemo=new URLSearchParams(location.search).get('replay')==='t'?'t':'ct';
 let currentDemo=firstSideDemo;
 function replayDuel(){
