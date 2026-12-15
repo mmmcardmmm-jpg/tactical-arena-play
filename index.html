@@ -1929,8 +1929,8 @@ main.phone::before { display:none; }
 .phone[data-layout] .card.gold {--back-art:url('9a0b9b43cf5c.png');}
 .phone[data-layout] .card .reveal-back,.phone[data-layout] .card .fresh-cover {background:transparent var(--back-art) center/100% 100% no-repeat; border:0;}
 .phone[data-layout] .card:not(.revealed):not(:has(.reveal-front)) {background:transparent var(--back-art) center/100% 100% no-repeat;}
-.phone[data-layout] .console {--bet-panel-art:url('arena-normal.svg?v=rim15');}
-.phone[data-layout] .console.with-lightning {--bet-panel-art:url('arena-lightning.svg?v=rim15');}
+
+
 .phone[data-layout] .console .bet-options::before,.phone[data-layout].bet-result-dim .bet-options::after {background-image:var(--bet-panel-art);background-size:contain;background-repeat:no-repeat;background-position:center;background-blend-mode:normal;}
 .phone[data-layout]:not(.resolving) .bet-options::before {opacity:1;filter:none;}
 .phone[data-layout] .bet-options .panel-metal-frame { visibility:hidden; }
@@ -2245,8 +2245,8 @@ body:has(main.phone) #modal[data-view=settings] #preview-toolbar {
 #flash-suit[data-suit=diamond]{--suit-art:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0NiA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwLjU0MTUgMjMuOTU4M0wxMS45MTA4IDIyLjU4OUMxNS40NTY4IDE5LjA0MyAxOC41NTQ1IDE1LjA3NTYgMjEuMTM0NSAxMC43NzU1TDIyLjk5OTggNy42NjY2M0wyNC44NjUxIDEwLjc3NTVDMjcuNDQ1MiAxNS4wNzU2IDMwLjU0MjkgMTkuMDQzIDM0LjA4ODggMjIuNTg5TDM1LjQ1ODIgMjMuOTU4M0wzNC4wODg4IDI1LjMyNzZDMzAuNTQyOSAyOC44NzM2IDI3LjQ0NTIgMzIuODQxIDI0Ljg2NTEgMzcuMTQxMUwyMi45OTk4IDQwLjI1TDIxLjEzNDUgMzcuMTQxMUMxOC41NTQ1IDMyLjg0MSAxNS40NTY4IDI4Ljg3MzYgMTEuOTEwOCAyNS4zMjc2TDEwLjU0MTUgMjMuOTU4M1oiIGZpbGw9IiNFNTAzMjkiLz4KPC9zdmc+Cg==')}
 .phone #round-shield.suit-matched #flash-suit i {background:#201619;}
 .phone #round-shield.suit-matched #flash-suit.red i {background:#e50329;}
-.phone[data-layout] .ct-bet .faction-emblem {--team-art:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjQgMjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTE2IDEzNEwxMTggMTM1TDEyMCAxNDBMMTIwIDE0NUwxMTkgMTQ2TDExNyAxNDRMMTE1IDEzNlogTTEwNyAxMzRMMTA4IDEzNkwxMDYgMTQ0TDEwMyAxNDVMMTAyIDE0NEwxMDQgMTM3WiBNMTIwIDEzM0wxMjIgMTM0TDEyMyAxMzlMMTI1IDE0MkwxMjQgMTQ0TDEyMSAxNDJMMTE5IDEzN1ogTTEwMyAxMzNMMTA0IDEzN0wxMDIgMTQyTDk5IDE0NEw5OCAxNDJMMTAwIDEzOUwxMDEgMTM0WiBNMTA2IDExNEwxMTIgMTIwTDExOCAxMTRMMTU4IDE2NUwxNjMgMTgwTDE2NiAxOTRMMTY3IDIwNkwxNjUgMjA4TDE2MiAyMDhMMTU5IDIwNUwxNTUgMTgyTDE1MiAxNzNMMTQ3IDE2NEwxMTMgMTIzTDExMiAxMjVMMTEwIDEyM0w3OSAxNjBMNjkgMTc5TDY0IDIwNUw2MSAyMDhMNTcgMjA3TDU2IDIwM0w1NyAyMDJMNTggMTkwTDYyIDE3NEw2NiAxNjRaIE03MCAzNEw3MCA0Mkw2OSA0M0w2NiAzOUw2NCA0NEw2NSA1M0w2NCA1NEw1OSA0OEw1NyA1Nkw1NyA2NUw1OCA2N0w1NyA2OEw1MSA2MUw1MCA2Mkw0OSA3Mkw1MSA4MUw1MCA4Mkw0NSA3N0w0NCA3OEw0NyA5M0w0NiA5NEwzNyA4M0wzNiA4NEw0MSAxMDNMMzkgMTA0TDMwIDk5TDMyIDEwNkw0MCAxMTZMMzcgMTE3TDI5IDExNEwyOSAxMTZMNDAgMTI4TDM5IDEyOUwyOSAxMjlMMzIgMTMzTDQzIDEzOUw0MSAxNDFMMzUgMTQzTDQ3IDE0NEw1NCAxNDZMMzcgMTUxTDM3IDE1Mkw0NCAxNTRMNjAgMTU0TDYxIDE1NUw2MSAxNTdMNTYgMTY0TDUxIDE4M0w1MSAxODhMNTAgMTg5TDUwIDIwNkw1NSAyMTJMNjMgMjEyTDY2IDIwOUw2OCAyMDRMNzAgMTg4TDczIDE3OUw3NiAxNzdMNzkgMTc3TDgxIDE4M0w4MyAxODNMOTUgMTcyTDEwMCAxNjRMMTA2IDE0NkwxMDggMTM2TDEwOSAxMzVMMTExIDEzNkwxMTAgMTQ3TDExMiAxNDhMMTEzIDE0N0wxMTMgMTM2TDExNCAxMzVMMTIxIDE1OEwxMjcgMTcwTDE0MCAxODNMMTQyIDE4M0wxNDQgMTc3TDE0OSAxNzhMMTUxIDE4MEwxNTEgMTgzTDE1MyAxODdMMTU3IDIwOUwxNjAgMjEyTDE2NCAyMTNMMTcwIDIxMUwxNzMgMjA3TDE3NCAyMDJMMTczIDE4NkwxNjkgMTY5TDE2MiAxNTVMMTYzIDE1NEwxNzkgMTU0TDE4NiAxNTJMMTg2IDE1MUwxNjkgMTQ2TDE3MCAxNDVMMTg4IDE0M0wxODIgMTQxTDE4MCAxMzlMMTkwIDEzNEwxOTUgMTI5TDE4NCAxMjlMMTgzIDEyOEwxOTAgMTIyTDE5NSAxMTVMMTkxIDExNUwxODYgMTE3TDE4NCAxMTZMMTkwIDEwOEwxOTQgOTlMMTgzIDEwNUwxODIgMTA0TDE4NyA4OEwxODcgODNMMTc3IDk1TDE3NiA5MkwxNzkgODRMMTc5IDc4TDE3OCA3N0wxNzMgODFMMTcyIDgwTDE3NCA3MkwxNzMgNjJMMTcyIDYxTDE2NiA2OEwxNjUgNjdMMTY0IDQ5TDE2MyA0OEwxNTkgNTRMMTU4IDUzTDE1NyA0MUwxNTYgMzlMMTUzIDQzTDE1MiA0MkwxNTIgMzVMMTUxIDM0TDE0OSAzOEwxNTQgNDhMMTY1IDc4TDE3MSAxMDVMMTcxIDEyOEwxNjggMTM1TDE2MiAxNDBMMTU2IDE0MEwxNTIgMTM1TDE1MiAxMTdMMTUwIDExNkwxNDUgMTE3TDEzOCAxMjJMMTI1IDEwNkwxMjUgMTAzTDEzMSA5M0wxMzEgNTJMMTI5IDQ4TDEyNSA0NkwxMTQgODBMMTE4IDg0TDExOCA4OEwxMTUgOTJMMTA5IDkyTDEwNSA4N0wxMDcgODJMMTA5IDgxTDEwOSA3OUw5OCA0Nkw5MyA1MUw5MiA5MUw5OSAxMDVMODYgMTIyTDc4IDExN0w3MSAxMTdMNzEgMTM2TDY4IDE0MEw2MiAxNDBMNTUgMTM0TDUyIDEyNkw1MiAxMDhMNTMgMTA3TDU1IDkwTDU4IDgyTDU5IDc1TDY3IDUxTDczIDM4WiBNMTUwIDE1TDE1MCAyNkwxNDkgMjdMMTQyIDE5TDEzOSAxOEwxNDYgMzJMMTQ4IDMzTDE1MSAyOEwxNTMgMzBMMTU1IDM2TDE1NyAzNEwxNjEgNDJMMTYxIDQ2TDE2NCA0M0wxNjggNTBMMTY5IDYwTDE3MyA1NUwxNzUgNTdMMTc4IDY1TDE3NyA3NEwxODEgNzFMMTgyIDcyTDE4MyA4MkwxODkgNzZMMTkxIDgwTDE5MSA5M0wxODkgOTdMMTk1IDk0TDE5OCA5NUwxOTggMTAyTDE5MyAxMTFMMTk4IDExMUwxOTkgMTEwTDIwMCAxMTNMMTk4IDExOEwxOTMgMTI0TDIwMSAxMjZMMTk5IDEzMEwxODkgMTM5TDE5NCAxNDFMMTk1IDE0M0wxODYgMTQ4TDE5MiAxNTBMMTkzIDE1MkwxODMgMTU4TDE2OSAxNjBMMTcyIDE2NUwxNzQgMTc0TDE3NiAxNzRMMTk2IDE2MUwyMDAgMTU3TDE5NSAxNTdMMTk0IDE1NkwyMDMgMTUxTDIwNyAxNDVMMjAwIDE0NEwxOTkgMTQyTDIwNSAxMzlMMjEyIDEzMUwyMTIgMTI4TDIwNSAxMjhMMjA0IDEyN0wyMTIgMTE5TDIxMyAxMTJMMjA0IDExNUwyMDIgMTE0TDIwOSAxMDVMMjEyIDk0TDIxMSA5MkwyMDIgOTdMMjAxIDk2TDIwNSA4OEwyMDYgNzhMMjA0IDc2TDE5NyA4MkwxOTUgODFMMTk3IDc1TDE5NyA2NEwxOTUgNThMMTkzIDU3TDE4NiA2NkwxODUgNjVMMTg2IDYzTDE4NiA1MUwxODMgNDNMMTgxIDQzTDE3NiA1MkwxNzUgNTFMMTc1IDQyTDE3MiAzNEwxNzAgMzVMMTY4IDM5TDE2NyAzOEwxNjcgMzFMMTY1IDI2TDE2MiAyNEwxNjIgMzBMMTYxIDMxTDE1OSAyOUwxNTkgMjZMMTU2IDE5TDE1MiAxNVogTTcxIDE1TDY2IDE4TDYzIDI0TDYxIDMyTDU5IDI0TDU2IDI4TDU2IDM4TDU1IDM5TDUyIDM0TDUwIDM2TDQ3IDUwTDQyIDQzTDQwIDQ0TDM3IDU0TDM5IDY1TDM4IDY2TDMwIDU2TDI2IDY2TDI2IDczTDI5IDgyTDI4IDgzTDIwIDc2TDE4IDc3TDE4IDg2TDIyIDk1TDIwIDk2TDE1IDkzTDEyIDkzTDEzIDEwMUwxOCAxMTBMMjIgMTE0TDIwIDExNUwxMSAxMTJMMTEgMTE3TDEzIDEyMUwyMSAxMjhMMjAgMTI5TDExIDEyOEwxMyAxMzNMMTkgMTM5TDI0IDE0MkwyMyAxNDRMMTcgMTQ1TDE3IDE0N0wyMiAxNTJMMjkgMTU2TDI0IDE1N0wyNSAxNTlMNDcgMTc0TDQ5IDE3NEw1MCAxNjhMNTQgMTYwTDQwIDE1OEwzMCAxNTJMMzEgMTUwTDM3IDE0OEwyOCAxNDNMMzUgMTM5TDMwIDEzNkwyNSAxMzFMMjMgMTI3TDI0IDEyNUwzMCAxMjVMMzEgMTI0TDI3IDEyMEwyNCAxMTRMMjUgMTEwTDMwIDExMUwyNiAxMDNMMjYgOTRMMjcgOTNMMzQgOTdMMzIgOTFMMzMgNzhMMzQgNzdMMzcgNzhMNDAgODJMNDEgNzNMNDMgNzJMNDYgNzRMNDUgNjVMNDggNTdMNTAgNTVMNTQgNTlMNTUgNDlMNTkgNDNMNjEgNDZMNjEgNDFMNjMgMzZMNjUgMzRMNjcgMzZMNjggMzBMNzAgMjhMNzQgMzNMNzcgMjlMODIgMThMNzggMjBMNzIgMjdMNzEgMjZaIi8+PC9zdmc+');}
-.phone[data-layout] .t-bet .faction-emblem {--team-art:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjQgMjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTQgMTc0TDcyIDE5Mkw2NyAxOTFMNjYgMTkyTDY2IDE5N0w3NyAyMDhMODAgMjA4TDgwIDIwM0w4NSAxOThMMTA1IDE4M1ogTTIwMSA4MkwxOTUgOTFMMTg0IDEwM0wxMzggMTM5TDEzMyAxNDFMMTI4IDEzN0wxMjkgMTMyTDEyNiAxMzNMMTI1IDE0MEwxMjggMTQzTDEyOSAxNDZMMTE3IDE1NUwxMTQgMTU5TDEyMyAxNjdMMTI1IDE2N0wxMzggMTU3TDE0MyAxNjRMMTQ5IDE2NUwxNTEgMTYyTDE0NyAxNjJMMTQzIDE1N0wxNDMgMTU0TDE0NSAxNTBMMTQ4IDE0N0wxNTEgMTQ2TDE1NiAxNDlMMTcyIDEzN0wxODcgMTIyTDE5NSAxMTBMMTk4IDEwM0wyMDEgOTJaIE0xOCA4MkwxOSA5N0wyMiAxMDZMMzEgMTIxTDQwIDEzMUw2MCAxNDdMNjQgMTQ5TDY1IDE0N0w2OCAxNDZMNzEgMTQ3TDc0IDE1MEw3NiAxNTVMNzQgMTYwTDcxIDE2Mkw2NyAxNjJMNzAgMTY1TDc2IDE2NEw4MSAxNTdMMTIwIDE4OUwxMzQgMTk5TDEzOCAyMDNMMTM5IDIwOEwxNDIgMjA4TDE1MiAxOThMMTUzIDE5MkwxNDQgMTkxTDEyNSAxNzRMOTAgMTQ2TDkxIDE0M0w5NCAxNDBMOTQgMTM1TDkxIDEzMkw4OSAxMzNMOTEgMTM3TDg2IDE0MUw4MiAxNDBMMzYgMTA0TDI3IDk1WiBNMTEwIDE2TDk4IDUzTDk2IDU1TDU2IDU1TDg5IDc4TDc2IDExN0wxMDkgOTNMMTEyIDk0TDE0MyAxMTdMMTMwIDc4TDE2MiA1NUwxMjMgNTVaIi8+PC9zdmc+');}
+
+
 .phone[data-layout] .bet-options .bet .faction-emblem {
   mask:var(--team-art) center/contain no-repeat;background:rgba(255,255,255,.42);
 }
@@ -2562,7 +2562,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
   letter-spacing: 0;
   transform-origin: center;
 }
-</style><link rel="preload" as="image" href="arena-lightning.svg?v=rim15"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="stylesheet" href="table-finish.css?v=arc-080"><link rel="stylesheet" href="interiors.css?v=home161"><style>
+</style><link rel="preload" as="image" href="fm-ct.png"><link rel="preload" as="image" href="fm-t.png"><link rel="preload" as="image" href="fm-tie.png"><link rel="preload" as="image" href="fm-suited.png"><link rel="stylesheet" href="bet-controls.css?v=round-clock-161"><link rel="stylesheet" href="table-finish.css?v=arc-080"><link rel="stylesheet" href="interiors.css?v=home161"><style>
 /* All three clips are registered to a common 393 x 720 camera gate.
    The first 100 design units are headroom. Only the parent moves. */
 .phone[data-layout].film-ready.pose-film .scene .scene-film {
@@ -2648,6 +2648,65 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 @media(prefers-reduced-motion:reduce){
  body:not(.full-motion) .phone[data-layout] .cine-lens {transition:none!important}
 }
+</style>
+<style id="figma-251-1742">
+/* CSGO2 251:1742, 259:2508 — separate transparent artwork for each outcome. */
+.phone[data-layout] .console .bet-options::before,
+.phone[data-layout] .console .bet-options::after {content:none!important; display:none!important; background:none!important}
+.phone[data-layout] .console .bet-options {isolation:isolate;height:calc(177 * var(--u));background:none}
+.table-layers {position:absolute;inset:0 calc(-1 * var(--u));pointer-events:none;z-index:0}
+.table-layers img {display:block;position:absolute;top:0;left:29.38%;width:41.24%;height:auto;aspect-ratio:845/944;pointer-events:none}
+.table-layers [data-zone=ct] {left:0}
+.table-layers [data-zone=t] {left:58.76%}
+.phone[data-layout] .topbar .tools {gap:calc(8.5 * var(--u));right:calc(14 * var(--u))}
+.phone[data-layout] .topbar .tools button {background:none;border:0;box-shadow:none}
+.phone[data-layout] .bet-options .ct-bet {--team-art:url('fm-badge-ct.svg');--team-ink:#a7d7ffcc;--price:#91cdff80}
+.phone[data-layout] .bet-options .t-bet {--team-art:url('fm-badge-t.svg');--team-ink:#ffe5a6cc;--price:#ffe4a280}
+.phone[data-layout] .bet-options .side-bets {--price:#72dcec80;top:calc(9 * var(--u));height:calc(159 * var(--u));padding:0}
+.phone[data-layout] .bet-options .bet .faction-emblem {
+  -webkit-mask:none;mask:none;background:var(--team-art) center/contain no-repeat;
+  width:calc(56 * var(--u));height:calc(56 * var(--u));top:calc(24 * var(--u));filter:none
+}
+.phone[data-layout] .bet-options .ct-bet :is(.faction-emblem,.faction-word,.faction-odds) {left:calc(24 * var(--u));right:auto}
+.phone[data-layout] .bet-options .t-bet :is(.faction-emblem,.faction-word) {right:calc(24 * var(--u));left:auto}
+.phone[data-layout] .bet-options .t-bet .faction-odds {left:calc(100% - 56 * var(--u));right:auto}
+.phone[data-layout] .bet-options .bet .faction-word {
+  font:400 calc(40 * var(--u))/calc(48 * var(--u)) Bayon,sans-serif;
+  width:auto;top:calc(82 * var(--u));bottom:auto;color:var(--team-ink)!important
+}
+.phone[data-layout] .bet-options .bet .faction-odds {width:auto;top:calc(129 * var(--u));bottom:auto}
+.phone[data-layout] .bet-options .side-bets .bet > b {
+  color:#92dbe6cc!important;font:500 calc(16 * var(--u))/calc(24 * var(--u)) var(--font);
+  letter-spacing:0;white-space:nowrap
+}
+.phone[data-layout] .bet-options .bet > strong {
+  color:var(--price)!important;font:400 calc(18 * var(--u))/calc(24 * var(--u)) 'Bebas Neue',sans-serif;
+  letter-spacing:0
+}
+.phone[data-layout] .bet-options .side-bets .tie-bet > b {top:calc(22 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .tie-bet > strong {top:calc(44 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .suited-bet > strong {top:calc(9.5 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .suited-bet > b {top:calc(31.5 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .tie-bet.has-bet .side-amount {top:calc(3 * var(--u))}
+.phone[data-layout] .bet-options .side-bets .suited-bet.has-bet .side-amount {top:calc(55 * var(--u))}
+.phone[data-layout] .bet-options .bet > :is(.faction-emblem,.faction-word,strong,b) {
+  opacity:1!important;text-shadow:none!important;filter:none
+}
+.phone[data-layout].bet-result-dim .bet-options .bet {opacity:1!important;filter:none}
+.phone[data-layout].bet-result-dim:not(.return-shrinking) .bet-options .bet:not(.odds-winning) > :is(.faction-emblem,.faction-word,strong,b),
+.phone[data-layout].bet-result-dim:not(.return-shrinking) .table-layers img:not(.odds-winning) {opacity:.4!important}
+body.full-motion:not(.reduced) .phone[data-layout]:not(.phase-seek) .bet-options :is(.table-layers img,.bet > .faction-word,.bet > .faction-emblem,.bet > b,.bet > strong) {transition:opacity .2s ease-out}
+#modal.tactical-page[data-view=roadmap] .road-summary {grid-template-columns:repeat(4,minmax(0,1fr))}
+#modal.tactical-page[data-view=roadmap] .road-summary>span {padding:0 0 0 8px;font-size:12px}
+#modal.tactical-page[data-view=roadmap] .road-summary b {font-size:clamp(18px,5vw,24px)}
+#modal.tactical-page[data-view=roadmap] .full-road .road-tie.suited-line {box-shadow:0 4px 0 #00bfc6}
+.phone[data-layout] > .road .section-head .legends {display:flex;position:absolute;inset:0 calc(43 * var(--u)) 0 calc(67 * var(--u));width:auto;gap:0;justify-content:space-evenly}
+.phone[data-layout] > .road .section-head .legend {font-size:calc(11 * var(--u));display:inline-flex;gap:calc(2 * var(--u))}
+.phone[data-layout] > .road .section-head .legend::before {width:calc(9 * var(--u));height:calc(9 * var(--u));margin-right:0}
+.phone[data-layout] > .road .section-head .legend.suited-dot::before,
+.phone[data-layout] > .road #road-grid .circle.suited, #modal .full-road .circle.suited {background:#14838b}
+.phone[data-layout] > .road .section-head .legend.flash-dot::before {display:none}
+.phone[data-layout] > .road .section-head .flash-dot .road-bolt {margin-right:0;width:calc(11 * var(--u))}
 </style></head>
 <body>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -2826,15 +2885,18 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </defs></svg>
 <main class="phone hud-flip-trial"><aside id="result-hud" class="settlement-banner" role="status" aria-live="polite" aria-atomic="true"></aside>
-<header class="topbar"><div class="wallet" role="group" aria-label="可用积分"><span class="balance-icon coin-v17" aria-hidden="true"><i></i></span><strong id="balance">20,000</strong><button class="wallet-add" data-modal="rule-details" aria-label="积分说明" title="积分说明"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiB2aWV3Qm94PSIwIDAgMTQgMTQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTggNkgxNFY4SDhWMTRINlY4SDBWNkg2VjBIOFY2WiIgZmlsbD0iI0U0QzQ3QyIvPgo8L3N2Zz4K" alt="" width="14" height="14"></button></div><div class="tools"><button data-modal="rules" aria-label="游戏教程" title="游戏教程"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iJiMyMjk7JiMxNTU7JiMxOTA7JiMyMzA7JiMxNjA7JiMxMzU7IC8gc3ZnIj4KPGNpcmNsZSBpZD0iUmVjdGFuZ2xlIDQ1NiIgY3g9IjE2IiBjeT0iMTYiIHI9IjExLjUiIGZpbGw9ImJsYWNrIiBmaWxsLW9wYWNpdHk9IjAuNSIgc3Ryb2tlPSIjRTRDNDdDIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPHJlY3QgaWQ9IlJlY3RhbmdsZSA0NjMiIHg9IjE0IiB5PSI4IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI0U0QzQ3QyIvPgo8cGF0aCBpZD0iVW5pb24iIGQ9Ik0xNy41IDIxQzE3LjUgMjEuNTUyMyAxNy45NDc3IDIyIDE4LjUgMjJIMTlWMjNIMTNWMjJIMTMuNUMxNC4wNTIzIDIyIDE0LjUgMjEuNTUyMyAxNC41IDIxVjE0SDEzVjEzLjVMMTcuNSAxMi41VjIxWiIgZmlsbD0iI0U0QzQ3QyIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32"></button><button data-modal="records" aria-label="投注记录" title="投注记录"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iJiMyMjk7JiMxNTU7JiMxOTA7JiMyMzA7JiMxNjA7JiMxMzU7IC8gc3ZnIj4KPGNpcmNsZSBpZD0iUmVjdGFuZ2xlIDQ2NSIgY3g9IjE2IiBjeT0iMTYiIHI9IjExLjUiIGZpbGw9ImJsYWNrIiBmaWxsLW9wYWNpdHk9IjAuNSIgc3Ryb2tlPSIjRTRDNDdDIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPHBhdGggaWQ9IlN1YnRyYWN0IiBkPSJNMTYgOEMyMC40MTgzIDggMjQgMTEuNTgxNyAyNCAxNkMyNCAyMC40MTgzIDIwLjQxODMgMjQgMTYgMjRDMTEuNTgxNyAyNCA4IDIwLjQxODMgOCAxNkM4IDExLjU4MTcgMTEuNTgxNyA4IDE2IDhaTTE2IDEwLjVDMTIuOTYyNCAxMC41IDEwLjUgMTIuOTYyNCAxMC41IDE2QzEwLjUgMTkuMDM3NiAxMi45NjI0IDIxLjUgMTYgMjEuNUMxOS4wMzc2IDIxLjUgMjEuNSAxOS4wMzc2IDIxLjUgMTZDMjEuNSAxMi45NjI0IDE5LjAzNzYgMTAuNSAxNiAxMC41WiIgZmlsbD0iI0U0QzQ3QyIvPgo8cmVjdCBpZD0iUmVjdGFuZ2xlIDQ5MiIgeD0iMTUiIHk9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSI1IiByeD0iMSIgZmlsbD0iI0U0QzQ3QyIvPgo8cmVjdCBpZD0iUmVjdGFuZ2xlIDQ5MyIgeD0iMjAuMzMwMSIgeT0iMTcuNSIgd2lkdGg9IjIiIGhlaWdodD0iNSIgcng9IjEiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAyMC4zMzAxIDE3LjUpIiBmaWxsPSIjRTRDNDdDIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="32" height="32"></button><button data-modal="settings" aria-label="设置" title="设置"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iJiMyMjk7JiMxNTU7JiMxOTA7JiMyMzA7JiMxNjA7JiMxMzU7IC8gc3ZnIj4KPGNpcmNsZSBpZD0iUmVjdGFuZ2xlIDQ2OCIgY3g9IjE2IiBjeT0iMTYiIHI9IjExLjUiIGZpbGw9ImJsYWNrIiBmaWxsLW9wYWNpdHk9IjAuNSIgc3Ryb2tlPSIjRTRDNDdDIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPHBhdGggaWQ9IlN1YnRyYWN0IiBkPSJNMTcuODMwMSA5LjQzODQ4QzE3Ljk3MTYgMTAuMDA0OCAxOC4zNTQgMTAuNDgxIDE4Ljg3NiAxMC43NDIyTDE5LjI4MTIgMTAuOTQ1M0MxOS43MDgzIDExLjE1ODggMjAuMTk4IDExLjIxMjUgMjAuNjYxMSAxMS4wOTY3TDIxLjgzMyAxMC44MDM3TDIzLjI1IDEzLjI1OThMMjIuNDY0OCAxNC4xMDA2QzIyLjExOTIgMTQuNDcwOSAyMS45Mjc3IDE0Ljk1OTMgMjEuOTI3NyAxNS40NjU4VjE2LjUzNDJDMjEuOTI3NyAxNy4wNDA2IDIyLjExOTQgMTcuNTI4MSAyMi40NjQ4IDE3Ljg5ODRMMjMuMjUgMTguNzQwMkwyMS44MzMgMjEuMTk2M0wyMC42NjExIDIwLjkwMzNDMjAuMTk4IDIwLjc4NzUgMTkuNzA4MyAyMC44NDEyIDE5LjI4MTIgMjEuMDU0N0wxOC44NzYgMjEuMjU2OEMxOC4zNTM4IDIxLjUxOCAxNy45NzE3IDIxLjk5NTEgMTcuODMwMSAyMi41NjE1TDE3LjU4MTEgMjMuNTU4NkgxNC43NDcxTDE0LjQ5NzEgMjIuNTYxNUMxNC4zNTU1IDIxLjk5NTEgMTMuOTczNCAyMS41MTc5IDEzLjQ1MTIgMjEuMjU2OEwxMy4wNDY5IDIxLjA1NDdDMTIuNjE5OSAyMC44NDEyIDEyLjEzMDIgMjAuNzg3NSAxMS42NjcgMjAuOTAzM0wxMC40OTUxIDIxLjE5NjNMOS4wNzgxMiAxOC43NDAyTDkuODYyMyAxNy44OTg0QzEwLjIwNzkgMTcuNTI4MSAxMC40MDA0IDE3LjA0MDggMTAuNDAwNCAxNi41MzQyVjE1LjYxNDNDMTAuNDAwNCAxNS4wMjA3IDEwLjEzNjYgMTQuNDU3MSA5LjY4MDY2IDE0LjA3NzFMOC43MDAyIDEzLjI1OThMMTAuMTE3MiAxMC44MDM3TDExLjM2NDMgMTEuMTE1MkMxMS43ODE0IDExLjIxOTUgMTIuMjIxMiAxMS4xODY4IDEyLjYxODIgMTEuMDIxNUwxMy4zNDY3IDEwLjcxNzhDMTMuOTMwMSAxMC40NzQ3IDE0LjM2NDIgOS45Njk2MiAxNC41MTc2IDkuMzU2NDVMMTQuNzQ3MSA4LjQ0MTQxSDE3LjU4MTFMMTcuODMwMSA5LjQzODQ4Wk0xNS45NTEyIDEzLjM2MDRDMTQuNDkzNCAxMy4zNjA0IDEzLjMxMTUgMTQuNTQyMiAxMy4zMTE1IDE2QzEzLjMxMTUgMTcuNDU3OCAxNC40OTM0IDE4LjYzOTYgMTUuOTUxMiAxOC42Mzk2QzE3LjQwODkgMTguNjM5NiAxOC41OTA4IDE3LjQ1NzcgMTguNTkwOCAxNkMxOC41OTA4IDE0LjU0MjIgMTcuNDA4OSAxMy4zNjA0IDE1Ljk1MTIgMTMuMzYwNFoiIGZpbGw9IiNFNEM0N0MiLz4KPC9nPgo8L3N2Zz4K" alt="" width="32" height="32"></button></div></header>
+<header class="topbar"><div class="wallet" role="group" aria-label="可用积分"><span class="balance-icon coin-v17" aria-hidden="true"><i></i></span><strong id="balance">20,000</strong><button class="wallet-add" data-modal="rule-details" aria-label="积分说明" title="积分说明"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiB2aWV3Qm94PSIwIDAgMTQgMTQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJVbmlvbiIgZD0iTTggNkgxNFY4SDhWMTRINlY4SDBWNkg2VjBIOFY2WiIgZmlsbD0iI0U0QzQ3QyIvPgo8L3N2Zz4K" alt="" width="14" height="14"></button></div><div class="tools"><button data-modal="rules" aria-label="游戏教程" title="游戏教程"><img src="fm-help.svg" alt="" width="32" height="32"></button><button data-modal="records" aria-label="投注记录" title="投注记录"><img src="fm-history.svg" alt="" width="32" height="32"></button><button data-modal="settings" aria-label="设置" title="设置"><img src="fm-settings.svg" alt="" width="32" height="32"></button></div></header>
 <section class="scene" aria-label="警匪牌局" data-tension="low"><div class="scene-film" aria-hidden="true"><div class="cine-lens"><video id="film-idle" muted playsinline loop preload="auto" poster="take-idle.jpg" src="take-idle.mp4"></video><video id="film-ct" muted playsinline preload="auto" poster="take-idle.jpg" src="take-ct.mp4"></video><video id="film-t" muted playsinline preload="auto" poster="take-idle.jpg" src="take-t.mp4"></video></div></div><audio id="shot-ct" preload="auto" src="a21d014e4294.wav"></audio><audio id="shot-t" preload="auto" src="51cb7e1baaa1.wav"></audio><img class="scene-backdrop" src="take-idle.jpg" alt="" aria-hidden="true" width="1122" height="1402" fetchpriority="high"><div class="battlefield" aria-hidden="true"><div class="fighter fighter-ct"><div class="fighter-art"></div></div><div class="fighter fighter-t"><div class="fighter-art"></div></div><i class="muzzle muzzle-ct"></i><i class="muzzle muzzle-t"></i><i class="bullet-trace"></i><i class="hit-smoke"></i><div class="cinema-fx"><span class="impact-particles"><i style="--dx:22;--dy:-34;--lag:0ms"></i><i style="--dx:38;--dy:-16;--lag:13ms"></i><i style="--dx:14;--dy:-53;--lag:26ms"></i><i style="--dx:-24;--dy:-19;--lag:39ms"></i><i style="--dx:47;--dy:12;--lag:52ms"></i><i style="--dx:-16;--dy:-44;--lag:65ms"></i><i style="--dx:26;--dy:32;--lag:78ms"></i><i style="--dx:-32;--dy:18;--lag:91ms"></i><i style="--dx:51;--dy:-38;--lag:104ms"></i><i style="--dx:-12;--dy:39;--lag:117ms"></i><i style="--dx:16;--dy:-23;--lag:130ms"></i><i style="--dx:-40;--dy:-31;--lag:143ms"></i></span><i class="impact-wave"></i></div></div><div class="cinema-frame" aria-hidden="true"></div><div class="scene-shade"></div>
 <div class="timer round-focus"><span class="betting-ended" role="status"><span class="notice-option notice-tactical"><span class="notice-band"><i></i><span class="notice-title">投注结束</span><i></i></span></span></span><div class="timer-ring" role="timer" aria-label="投注倒计时" data-seconds="12"><span class="countdown-dial" aria-hidden="true"></span><strong id="seconds">12</strong></div></div><div id="round-shield" role="img"><span id="flash-multiplier"></span><span id="flash-suit" aria-hidden="true"><i></i></span></div><div class="duel"><span id="card-comparison" role="img" aria-label="双方牌面大小关系"></span><div class="card-holder ct"><div class="card blue" id="ct-card"></div></div><div class="card-holder terrorist"><div class="card gold" id="t-card"></div></div></div><div id="status" class="visually-hidden" aria-live="polite"></div><div id="last-result" class="last-result" aria-live="polite"></div><audio id="voice-ct-victory" src="ad0a00b2bcea.mp3" preload="auto" hidden></audio><audio id="voice-t-victory" src="afe1f4f5d64e.mp3" preload="auto" hidden></audio><audio id="voice-round-draw" src="6c7526ff7e4f.mp3" preload="auto" hidden></audio><audio id="voice-enemy-spotted" src="331a63b35d10.mp3" preload="auto" hidden></audio><audio id="voice-ready" src="1c9784ac805a.mp3" preload="auto" hidden></audio><audio id="voice-win" src="1b5ecb0b3813.wav" preload="auto" hidden></audio><audio id="voice-lose" src="9ccd53e9d891.wav" preload="auto" hidden></audio><video id="bonus-film" src="28769b9ba1d0.mp4" muted playsinline preload="auto" aria-hidden="true" hidden></video><audio id="sfx-chip-gather" src="f79eb53d6ef5.wav" preload="auto" hidden></audio><audio id="sfx-chip-pay-single" src="fea42a65c348.wav" preload="auto" hidden></audio><audio id="sfx-chip-pay-multi" src="4f14cbafc531.wav" preload="auto" hidden></audio><audio id="sfx-chip" src="b9030f583931.wav" preload="auto" hidden></audio><audio id="sfx-credit" src="eaf7755d94cd.wav" preload="auto" hidden></audio><audio id="sfx-clock-calm" src="162c313aa87c.wav" preload="auto" hidden></audio><audio id="sfx-clock-urgent" src="b3caf760b31f.wav" preload="auto" hidden></audio><audio id="sfx-clock-seal" src="c69598800698.wav" preload="auto" hidden></audio><audio id="sfx-reveal" src="4d41488c2d94.wav" preload="auto" hidden></audio><audio id="sfx-card-cover" src="972a2933d22d.wav" preload="auto" hidden></audio><audio id="sfx-lightning-hit-current" src="ba237aafb62f.wav" preload="auto" hidden></audio><audio id="sfx-electric-current" src="bf72a72ee994.wav" preload="auto" hidden></audio><audio id="sfx-thunder" src="5e88eb9bd396.wav" preload="auto" hidden></audio><div class="round-result" role="status" aria-live="polite"><h2 id="result-title"></h2><span id="result-personal" class="visually-hidden"></span><p id="result-side"></p><div class="result-amount"><strong id="result-net"></strong></div><p id="result-detail"></p></div><button class="result-next" id="result-next"><span>返回牌桌</span><small>下轮 <b id="result-count">6</b>s</small><i></i></button></section>
 <section class="console" aria-label="投注操作">
 <div class="wager-surface">
-<div class="wager-bar"><div class="total"><span class="stake-coin coin-v17" aria-hidden="true"><i></i></span><span>本局投注</span><strong id="total">0<small> 积分</small></strong></div><button id="lightning" class="lightning" aria-pressed="false" aria-label="开启闪电，额外消耗20%，匹配花色时普通净赢随机1至5倍"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjIwNTEgNy4xODc1SDE0LjY4NzVMNS4zMTI1IDE4LjEyNUw4LjMxMjUgMTAuNjI1SDVMOS4zNzUgMS44NzVIMTVMMTEuMjA1MSA3LjE4NzVaIiBmaWxsPSIjRTRDNDdDIi8+Cjwvc3ZnPgo=" alt="" width="20" height="20"><span>闪电</span><i class="toggle"></i></button></div><div class="lightning-note visually-hidden" id="lightning-note"><span id="fee-label">开启后每局加收投注额的 20%</span><span id="fee-amount"></span></div>
-<div class="bet-options"><svg class="panel-metal-frame" viewBox="0 0 1839 855" preserveAspectRatio="none" aria-hidden="true">
-  <defs><linearGradient id="panel-rail-metal" href="#lightning-rail-metal"/></defs>
-</svg><button class="bet ct-bet" data-bet="ct"><span class="faction-emblem emblem-ct" aria-hidden="true"></span><div class="faction-word">CT</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-ct" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-ct">0</b></span></footer></button><button class="bet t-bet" data-bet="t"><span class="faction-emblem emblem-t" aria-hidden="true"></span><div class="faction-word">T</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-t" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-t">0</b></span></footer></button><div class="side-bets"><button class="bet tie-bet" data-bet="tie"><b>和局</b><strong>11 : 1</strong><div class="bet-pile" id="pile-tie" aria-hidden="true"></div><span class="side-amount" id="bet-tie">0</span></button><button class="bet suited-bet" data-bet="suited"><b>同花和局</b><strong>50 : 1</strong><div class="bet-pile" id="pile-suited" aria-hidden="true"></div><span class="side-amount" id="bet-suited">0</span></button></div></div>
+<div class="wager-bar"><div class="total"><span class="stake-coin coin-v17" aria-hidden="true"><i></i></span><span>本局投注</span><strong id="total">0<small> 积分</small></strong></div><button id="lightning" class="lightning" aria-pressed="false" aria-label="开启闪电，额外消耗20%，匹配花色且押中时获得加成"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjIwNTEgNy4xODc1SDE0LjY4NzVMNS4zMTI1IDE4LjEyNUw4LjMxMjUgMTAuNjI1SDVMOS4zNzUgMS44NzVIMTVMMTEuMjA1MSA3LjE4NzVaIiBmaWxsPSIjRTRDNDdDIi8+Cjwvc3ZnPgo=" alt="" width="20" height="20"><span>闪电</span><i class="toggle"></i></button></div><div class="lightning-note visually-hidden" id="lightning-note"><span id="fee-label">开启后每局加收投注额的 20%</span><span id="fee-amount"></span></div>
+<div class="bet-options"><div class="table-layers" aria-hidden="true">
+  <img data-zone="ct" src="fm-ct.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="suited" src="fm-suited.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="tie" src="fm-tie.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="t" src="fm-t.png" width="845" height="944" alt="" draggable="false">
+</div><button class="bet ct-bet" data-bet="ct"><span class="faction-emblem emblem-ct" aria-hidden="true"></span><div class="faction-word">CT</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-ct" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-ct">0</b></span></footer></button><button class="bet t-bet" data-bet="t"><span class="faction-emblem emblem-t" aria-hidden="true"></span><div class="faction-word">T</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-t" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-t">0</b></span></footer></button><div class="side-bets"><button class="bet tie-bet" data-bet="tie"><b>和局</b><strong>11 : 1</strong><div class="bet-pile" id="pile-tie" aria-hidden="true"></div><span class="side-amount" id="bet-tie">0</span></button><button class="bet suited-bet" data-bet="suited"><b>同花和局</b><strong>50 : 1</strong><div class="bet-pile" id="pile-suited" aria-hidden="true"></div><span class="side-amount" id="bet-suited">0</span></button></div></div>
 </div>
 <div class="lower-table">
 <div class="chip-toolbar" aria-label="筹码与投注调整"><button class="rail-control" id="clear" title="清空全部投注" aria-label="清空全部投注"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M31 14H29V32H11V14H9V11H31V14ZM14 14V29H26V14H14ZM19 27H16V16H19V27ZM24 27H21V16H24V27ZM26 10H14V7H26V10Z"/></svg></button><div class="chip-picker"><div class="chips" id="chips"></div></div><button class="rail-control" id="undo" title="撤销上次投注" aria-label="撤销上次投注"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 8L15 11H22C27.5228 11 32 15.4772 32 21C32 26.5228 27.5228 31 22 31H13V27H22C25.3137 27 28 24.3137 28 21C28 17.6863 25.3137 15 22 15H15L18 18L15.5 20.5L8 13L15.5 5.5L18 8Z"/></svg></button></div>
@@ -2842,7 +2904,7 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 
 </div>
 </section>
-<section class="road" aria-label="最近牌局"><div class="section-head"><div class="road-heading"><h2>最近牌局</h2><span class="road-total" aria-label="今日已结束总局数">#<b id="round-total">0</b></span></div><div class="legends"><span class="legend blue-dot">CT <b id="ct-count">0</b></span><span class="legend gold-dot">T <b id="t-count">0</b></span><span class="legend green-dot">和 <b id="tie-count">0</b></span><span class="legend flash-dot"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电 <b id="flash-count">0</b></span></div><button data-modal="roadmap" class="detail" aria-label="查看完整牌局走势"><span>详情</span><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1L6 6L1 11"/></svg></button></div><div id="road-grid" class="road-grid baccarat-road" aria-label="最近牌局，蓝圈为警，金圈为匪，青圈为和，闪电标记为加成局"></div></section>
+<section class="road" aria-label="最近牌局"><div class="section-head"><div class="road-heading"><h2>最近牌局</h2><span class="road-total" aria-label="今日已结束总局数">#<b id="round-total">0</b></span></div><div class="legends"><span class="legend blue-dot">CT <b id="ct-count">0</b></span><span class="legend gold-dot">T <b id="t-count">0</b></span><span class="legend green-dot">和 <b id="tie-count">0</b></span><span class="legend green-dot suited-dot" aria-label="同花和局">同花和 <b id="suited-count">0</b></span><span class="legend flash-dot"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电 <b id="flash-count">0</b></span></div><button data-modal="roadmap" class="detail" aria-label="查看完整牌局走势"><span>详情</span><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1L6 6L1 11"/></svg></button></div><div id="road-grid" class="road-grid baccarat-road" aria-label="最近牌局，蓝圈为警，金圈为匪，青色空心圆为和局，实心圆为同花和局，闪电为花色匹配"></div></section>
 </main><section class="records-page" id="records-page" hidden aria-labelledby="records-title"><header class="records-header"><button id="records-back" aria-label="返回牌桌" title="返回牌桌"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><div><h1 id="records-title" tabindex="-1">投注记录</h1></div></header><div id="records-content"></div></section><dialog id="modal"><button id="close" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button><div id="modal-content"></div></dialog><div id="toast" role="status"></div><script>
 // A direct page, so element annotations can reach the game without an iframe.
 if (new URLSearchParams(location.search).get('preview') === 'phone') {
@@ -3182,29 +3244,23 @@ const DeckFace = (() => {
 })();
 
 </script><script>
-// Paths follow the painted rims in the 1844 × 853 betting artwork.
-const BET_SHAPES = {
-  ct: 'M95 44H647L708 109C494 265 491 574 708 730L645 798H95L44 747V95Z',
-  t: 'M1191 44H1748L1799 95V747L1748 798H1191L1123 730C1336 571 1337 266 1128 109Z',
-  tie: 'M570 405C574 219 725 67 914 67C1104 67 1251 220 1255 405Z',
-  suited: 'M570 424H1256C1252 618 1102 772 914 772C725 772 574 618 570 424Z'
-};
+// Keep the shared neutral camera for both draws, but settle a single betting area.
+function resolveDuel(c, t) {
+  const sameRank = c % 13 === t % 13;
+  const sameSuit = Math.floor(c / 13) === Math.floor(t / 13);
+  if (sameRank) return sameSuit ? 'suited' : 'tie';
+  return cardValue(c) > cardValue(t) ? 'ct' : 't';
+}
+function winningArea(record) {
+  return record.outcome || (record.suited ? 'suited' : record.winner);
+}
+function wonWager(record) {
+  // Older saved receipts retain the payout actually credited at the time.
+  return record.bets?.[winningArea(record)] > 0 ||
+    (record.rulesVersion < 7 && record.suited && record.bets?.tie > 0);
+}
 const LightningOdds = (() => {
   const panel = () => document.querySelector('.bet-options');
-  const frame = document.querySelector('.panel-metal-frame');
-  if (frame) {
-    const clip = document.querySelector('#lightning-panel-clip');
-    for (const outline of Object.values(BET_SHAPES)) {
-      const rail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      rail.setAttribute('d', outline);
-      const region = rail.cloneNode();
-      region.setAttribute('transform', 'scale(' + (1 / 1844) + ' ' + (1 / 853) + ')');
-      clip.append(region);
-      const base = rail.cloneNode();
-      base.classList.add('rail-base');
-      frame.append(base, rail);
-    }
-  }
   function clearFactors() {
     panel().querySelectorAll('[data-hit-factor]').forEach(label => label.removeAttribute('data-hit-factor'));
     panel().querySelectorAll('.faction-factor').forEach(label => { label.textContent = ''; });
@@ -3212,31 +3268,18 @@ const LightningOdds = (() => {
   function reset() {
     const element = panel();
     clearFactors();
-    element.style.removeProperty('--bet-winner-mask');
-    element.querySelectorAll('.bet-win-edge').forEach(edge => edge.remove());
-    element.querySelectorAll('.odds-winning').forEach(bet => bet.classList.remove('odds-winning'));
+    element.querySelectorAll('.odds-winning').forEach(node => node.classList.remove('odds-winning'));
     document.querySelector('.phone').classList.remove('bet-result-dim');
   }
   function mark(record) {
-    const sides = record.suited ? ['tie', 'suited'] : [record.winner];
-    const element = panel();
-    const paths = sides.map(side => '<path d="' + BET_SHAPES[side] + '" fill="white"/>').join('');
-    const mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1844 853">' + paths + '</svg>';
-    element.style.setProperty('--bet-winner-mask', 'url("data:image/svg+xml,' + encodeURIComponent(mask) + '")');
-    for (const side of sides) {
-      const bet = element.querySelector('[data-bet="' + side + '"]');
-      bet.classList.add('odds-winning');
-      if (record.winner === 'tie' && record.lightning && record.flash && record.flashMultiplier && record.bets?.[side] > 0) {
-        bet.querySelector('strong').dataset.hitFactor = record.flashMultiplier + 'x';
-      }
-      const edge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      edge.setAttribute('viewBox', '0 0 1844 853');
-      edge.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      edge.dataset.side = side;
-      edge.setAttribute('aria-hidden', 'true');
-      edge.classList.add('bet-win-edge');
-      edge.innerHTML = '<path d="' + BET_SHAPES[side] + '"/><path class="edge-core" d="' + BET_SHAPES[side] + '"/>';
-      element.append(edge);
+    panel().querySelectorAll('.odds-winning').forEach(node => node.classList.remove('odds-winning'));
+    const side = winningArea(record);
+    const bet = panel().querySelector('[data-bet="' + side + '"]');
+    const layer = panel().querySelector('[data-zone="' + side + '"]');
+    bet.classList.add('odds-winning');
+    layer.classList.add('odds-winning');
+    if (record.winner === 'tie' && record.lightning && record.flash && record.flashMultiplier && record.bets?.[side] > 0) {
+      bet.querySelector('strong').dataset.hitFactor = record.flashMultiplier + 'x';
     }
     document.querySelector('.phone').classList.add('bet-result-dim');
   }
@@ -3510,7 +3553,7 @@ function showRoundResult(r, animate = true, elapsed = 0) {
   $('#card-comparison').textContent = relation;
   $('#card-comparison').dataset.relation = relation === '＝' ? 'equal' : relation === '＞' ? 'greater' : 'less';
   $('#card-comparison').setAttribute('aria-label', relation === '＝' ? '警方与匪方牌点数相等' : relation === '＞' ? '警方牌大于匪方牌' : '警方牌小于匪方牌');
-  const trialWin = r.trialTarget && (r.trialTarget === r.winner || r.trialTarget === 'suited' && r.suited);
+  const trialWin = r.trialTarget && (r.trialTarget === winningArea(r));
   const personal = net => r.trialTarget ? trialWin ? '试玩命中' : r.winner === 'tie' && ['ct','t'].includes(r.trialTarget) ? '试玩和局' : '试玩未中' : !r.invested ? '本局观战' : net > 0 ? '你赢了' : net < 0 ? '你输了' : '本局持平';
   const setPersonal = net => {
     const label = personal(net);
@@ -4247,7 +4290,7 @@ function prettyTime(n) { return new Date(n).toLocaleTimeString('zh-CN', { hour: 
 function signed(n) { return (n > 0 ? '+' : '') + format(n); }
 function roundTile(r) {
   const result = r.suited ? '同花和局' : r.winner === 'tie' ? '和局' : names[r.winner] + '获胜';
-  const trialResult = r.trialTarget ? r.trialTarget === r.winner || r.trialTarget === 'suited' && r.suited ? '试玩命中' : '试玩未中' : '';
+  const trialResult = r.trialTarget ? r.trialTarget === winningArea(r) ? '试玩命中' : '试玩未中' : '';
   const flashDetail = r.lightning ? Number.isInteger(r.flashSuit) ? `<div class="record-flash ${r.flash ? 'hit' : ''}">${icon('bolt')}<b class="${[1,3].includes(r.flashSuit)?'red':''}">${['♠','♥','♣','♦'][r.flashSuit]}</b>${r.flash ? '命中' : '未命中'}<small>费用 ${format(r.fee)}</small></div>` : '<div class="subline">旧版闪电规则</div>' : '';
   return `<article class="round-tile"><header><span>#${r.round}</span><span>${r.at ? prettyTime(r.at) : '旧版记录'}</span></header><div class="mini-duel">${miniCard(r.cards?.[0])}<span class="mini-vs">CT<br>VS<br>T</span>${miniCard(r.cards?.[1])}</div><div class="round-outcome"><span>${result}</span><strong class="${r.net > 0 ? 'positive' : r.net < 0 ? 'negative' : ''}">${r.trialTarget ? trialResult : r.invested ? signed(r.net) : '未投注'}</strong></div><div class="subline">${r.trialTarget ? '试玩 · ' + names[r.trialTarget] + ' · 不扣积分' : r.cards ? r.invested ? Object.entries(r.bets || {}).filter(([, v]) => v).map(([k, v]) => names[k] + ' ' + format(v)).join(' · ') : '观战局' : '旧版未保存牌面，不补造数据'}</div>${flashDetail}</article>`;
 }
@@ -4255,8 +4298,9 @@ function buildRoad(data, separateTies = false) {
   const cells = new Map();
   let col = 0, row = 0, start = 0, last = null, current = null;
   for (const r of data) {
+    const area = winningArea(r);
     if (separateTies || r.winner !== 'tie') {
-      if (last === r.winner) {
+      if (last === area) {
         if (row < 5 && !cells.has(col + ':' + (row + 1))) row++;
         else { col++; while (cells.has(col + ':' + row)) col++; }
       } else {
@@ -4265,11 +4309,12 @@ function buildRoad(data, separateTies = false) {
         start = col;
       }
       const initialTies = !last ? current?.ties || 0 : 0;
-      current = { winner: r.winner, ties: initialTies, flash: !!r.flash || !!(initialTies && current?.flash), round: r.round };
-      cells.set(col + ':' + row, current); last = r.winner;
+      current = { winner: area, ties: initialTies, suitedTies: initialTies ? current.suitedTies || 0 : 0, flash: !!r.flash || !!(initialTies && current?.flash), round: r.round };
+      cells.set(col + ':' + row, current); last = area;
     } else {
       if (!current) { current = { ties: 0 }; cells.set('0:0', current); }
-      current.ties++; current.round = r.round; current.flash=!!current.flash || !!r.flash;
+      current.ties++; if (area === 'suited') current.suitedTies = (current.suitedTies || 0) + 1;
+      current.round = r.round; current.flash=!!current.flash || !!r.flash;
     }
   }
   if (current) current.latest = true;
@@ -4279,7 +4324,7 @@ function roadCells(data, columns = 26, separateTies = false) {
   const road = buildRoad(data, separateTies), start = Math.max(0, road.columns - columns);
   return Array.from({ length: columns * 6 }, (_, i) => {
     const c = road.cells.get((start + i % columns) + ':' + Math.floor(i / columns));
-    return `<div class="cell${c?.latest ? ' latest' : ''}"${c ? ` aria-label="#${c.round} ${c.winner && c.winner !== 'tie' ? names[c.winner] + '获胜' : '和局'}${c.ties ? '，附和局' : ''}${c.flash ? '，闪电' : ''}"` : ''}>${c ? `<i class="circle ${c.winner || 'tie'}"></i>${c.ties ? '<b class="road-tie" aria-hidden="true"></b>' : ''}${c.flash ? '<svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>' : ''}` : ''}</div>`;
+    return `<div class="cell${c?.latest ? ' latest' : ''}"${c ? ` aria-label="#${c.round} ${c.winner ? names[c.winner] + (['ct','t'].includes(c.winner) ? '获胜' : '') : ''}${c.ties > (c.suitedTies||0) ? '，和局' + (c.ties-(c.suitedTies||0)) + '次' : ''}${c.suitedTies ? '，同花和局' + c.suitedTies + '次' : ''}${c.flash ? '，闪电' : ''}"` : ''}>${c ? `<i class="circle ${c.winner === 'suited' || (!c.winner && c.suitedTies) ? 'tie suited' : c.winner || 'tie'}"></i>${c.ties && c.winner ? '<b class="road-tie' + (c.suitedTies ? ' suited-line' : '') + '" aria-hidden="true"></b>' : ''}${c.flash ? '<svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>' : ''}` : ''}</div>`;
   }).join('');
 }
 function pager(page, count, action) {
@@ -4292,10 +4337,10 @@ function revealedRoadRecords() {
   return pending && !$('.phone').classList.contains('settled-in-place') ? records.slice(1) : records;
 }
 function roadmapHtml() {
-  const data = [...revealedRoadRecords()].reverse(), counts = { ct: 0, t: 0, tie: 0 };
-  data.forEach(r => counts[r.winner]++);
+  const data = [...revealedRoadRecords()].reverse(), counts = { ct: 0, t: 0, tie: 0, suited: 0 };
+  data.forEach(r => counts[winningArea(r)]++);
   const columns = Math.max(14, buildRoad(data).columns);
-  return `<h2 class="road-title">全部牌局 <small>共 ${data.length} 局</small></h2><div class="road-summary"><span class="ct">警 <b>${counts.ct}</b></span><span class="t">匪 <b>${counts.t}</b></span><span class="tie">和 <b>${counts.tie}</b></span></div>${data.length ? `<div class="road-scroll" tabindex="0" aria-label="左右滑动查看全部大路"><div class="road-grid full-road" style="grid-template-columns:repeat(${columns},24px);width:${columns * 24}px">${roadCells(data, columns)}</div></div><div class="road-key"><span><i class="circle ct"></i><i class="circle ct"></i>同方连赢向下</span><span><i class="circle ct"></i><i class="circle t"></i>换方另起一列</span><span><i class="circle ct tie-example"></i>青色斜线为和局</span><span class="road-flash-key"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电</span></div><p class="modal-note">左右滑动查看更早牌局 · 右侧为最新</p>` : '<div class="empty-state"><p>第一局结束后，路纸会自动出现。</p></div>'}`;
+  return `<h2 class="road-title">全部牌局 <small>共 ${data.length} 局</small></h2><div class="road-summary"><span class="ct">警 <b>${counts.ct}</b></span><span class="t">匪 <b>${counts.t}</b></span><span class="tie">和局 <b>${counts.tie}</b></span><span class="tie">同花和局 <b>${counts.suited}</b></span></div>${data.length ? `<div class="road-scroll" tabindex="0" aria-label="左右滑动查看全部大路"><div class="road-grid full-road" style="grid-template-columns:repeat(${columns},24px);width:${columns * 24}px">${roadCells(data, columns)}</div></div><div class="road-key"><span><i class="circle ct"></i><i class="circle ct"></i>同方连赢向下</span><span><i class="circle ct"></i><i class="circle t"></i>换方另起一列</span><span><i class="circle ct tie-example"></i>单线和局，双线含同花和局</span><span class="road-flash-key"><svg class="road-bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.2051 7.1875H14.6875L5.3125 18.125L8.3125 10.625H5L9.375 1.875H15L11.2051 7.1875Z"/></svg>闪电</span></div><p class="modal-note">最近牌局中，青色空心圆为和局，实心圆为同花和局。左右滑动查看更早牌局。</p>` : '<div class="empty-state"><p>第一局结束后，路纸会自动出现。</p></div>'}`;
 }
 let recordDay = 'today', recordPage = 0;
 function dayKey(at) {
@@ -4320,7 +4365,7 @@ function recordKey(r) { return String(r.orderId || `${r.round}-${r.at || 0}`); }
 function recordOutcome(r) { return r.suited?'同花和局':r.winner==='tie'?'和局':r.winner==='ct'?'CT 获胜':'T 获胜'; }
 function recordFlash(r) {
   if (!r.lightning) return {state:'off',title:'闪电未开启',note:'本局未参与闪电加成'};
-  const won = r.winner==='tie' ? (r.bets?.tie>0 || r.suited && r.bets?.suited>0) : r.bets?.[r.winner]>0;
+  const won = wonWager(r);
   if (r.flash && won) return {state:'hit',title:'闪电已命中',note:`抽取 ×${r.flashMultiplier || '—'}${r.suited && r.rulesVersion>=6?' · 同花和局净赢按倍率平方加成':''}`};
   return {state:'miss',title:'闪电已开启 · 未获加成',note:r.flash?'花色匹配，但未投注中奖项目':'花色未匹配'};
 }
@@ -4383,10 +4428,10 @@ function closeRecordsPage() {
   else {window.history.replaceState(null,'',window.location.pathname+window.location.search);syncRecordRoute();}
 }
 function tutorialHtml() {
-  return `<h2 class="quick-title">游戏教程 <small>3 步上手</small></h2><div class="quick-guide"><section><div class="quick-art quick-bet"><i class="pile-chip d100">${chipGraphic(100)}</i><span>→</span><b>CT</b></div><div><span class="quick-number">01</span><h3>选筹码，点阵营</h3><p>倒计时到 0 前，可以加注或撤销。</p></div></section><section><div class="quick-art quick-compare">${recordHand(11)}<b>＞</b>${recordHand(20)}</div><div><span class="quick-number">02</span><h3>比点数，大者赢</h3><p>A 最小，K 最大；同点数为和局。</p></div></section><section><div class="quick-art quick-win"><small>你赢了</small><strong>+100</strong></div><div><span class="quick-number">03</span><h3>查看本局净盈亏</h3><p>自动结算，投注记录按天查看。</p></div></section></div><div class="quick-flash">${icon('bolt')}<div><b>闪电 ×2／×3／×5／×8 <small>可选</small></b><p>每局加收 20%；先抽花色与倍数，再开牌。匹配且押中时，普通净赢乘该倍数。</p></div></div><div class="quick-trial">0 筹码可免费试玩 3 次。</div><button class="quick-primary" data-action="tutorial-done">知道了，开始游戏</button><button class="lesson-more" data-action="tutorial-details">查看赔率与闪电规则</button>`;
+  return `<h2 class="quick-title">游戏教程 <small>3 步上手</small></h2><div class="quick-guide"><section><div class="quick-art quick-bet"><i class="pile-chip d100">${chipGraphic(100)}</i><span>→</span><b>CT</b></div><div><span class="quick-number">01</span><h3>选筹码，点阵营</h3><p>倒计时到 0 前，可以加注或撤销。</p></div></section><section><div class="quick-art quick-compare">${recordHand(11)}<b>＞</b>${recordHand(20)}</div><div><span class="quick-number">02</span><h3>比点数，大者赢</h3><p>同点不同花为和局，同点同花为同花和局。</p></div></section><section><div class="quick-art quick-win"><small>你赢了</small><strong>+100</strong></div><div><span class="quick-number">03</span><h3>查看本局净盈亏</h3><p>自动结算，投注记录按天查看。</p></div></section></div><div class="quick-flash">${icon('bolt')}<div><b>闪电 ×2／×3／×5／×8 <small>可选</small></b><p>每局加收 20%；先抽花色与倍数，再开牌。匹配且押中时，普通净赢乘该倍数。</p></div></div><div class="quick-trial">0 筹码可免费试玩 3 次。</div><button class="quick-primary" data-action="tutorial-done">知道了，开始游戏</button><button class="lesson-more" data-action="tutorial-details">查看赔率与闪电规则</button>`;
 }
 function completeRulesHtml() {
-  return `<button class="lesson-back" data-action="tutorial-back">← 返回游戏教程</button><h2>赔率与闪电</h2><p class="modal-note">表内为净赢赔率，中奖另退本金。闪电关闭时：和局11:1、同花和局50:1；开启后：和局6.5:1、同花和局20:1，无论闪电花色是否命中。</p><div class="lesson-rule-table"><span>投注项</span><span>闪电关闭</span><span>闪电命中</span><b>警／匪</b><strong>1:1</strong><strong>1～8:1</strong><b>和局</b><strong>11:1</strong><strong>6.5～416:1</strong><b>同花和局</b><strong>50:1</strong><strong>20～1280:1</strong></div><div class="quick-rule"><b>和局怎么判？</b><p>同点数为和局；同点数、同花色为同花和局。两项可同时中奖，警／匪投注仅退回一半本金，不算获胜。</p></div><div class="quick-rule"><b>闪电怎么中？</b><p>每局额外支付基础投注的 20%，费用不退。倒数结束后，四种花色与2、3、5、8倍随机揭晓，再开双方牌。花色匹配胜方且押中时，中奖项目普通净赢乘随机倍数；和局匹配任一方；同花和局命中共同花色时，净赢乘倍率的平方。未命中按闪电开启后的基础赔率，费用均不退。</p></div><div class="quick-rule-example">例：投警 100 ＋ 费用 20，抽中5倍、警胜且花色匹配<br><strong>返还 600 · 净赢 +480</strong></div>`;
+  return `<button class="lesson-back" data-action="tutorial-back">← 返回游戏教程</button><h2>赔率与闪电</h2><p class="modal-note">A 最小，K 最大。表内为净赢赔率，中奖另退本金。闪电关闭时：和局11:1、同花和局50:1；开启后：和局6.5:1、同花和局20:1，无论闪电花色是否命中。</p><div class="lesson-rule-table"><span>投注项</span><span>闪电关闭</span><span>闪电命中</span><b>警／匪</b><strong>1:1</strong><strong>1～8:1</strong><b>和局</b><strong>11:1</strong><strong>6.5～52:1</strong><b>同花和局</b><strong>50:1</strong><strong>20～1280:1</strong></div><div class="quick-rule"><b>和局怎么判？</b><p>点数相同、花色不同，只算和局。点数和花色都相同，只算同花和局。两项不会同时中奖。两种和局下，警／匪投注均退回一半本金。</p></div><div class="quick-rule"><b>闪电怎么中？</b><p>每局额外支付基础投注的 20%，费用不退。倒数结束后，四种花色与2、3、5、8倍随机揭晓，再开双方牌。花色匹配胜方且押中时，中奖项目普通净赢乘随机倍数；和局匹配任一方；同花和局命中共同花色时，净赢乘倍率的平方。未命中按闪电开启后的基础赔率，费用均不退。</p></div><div class="quick-rule-example">例：投警 100 ＋ 费用 20，抽中5倍、警胜且花色匹配<br><strong>返还 600 · 净赢 +480</strong></div>`;
 }
 function renderModal() {
   $('#modal').classList.toggle('lesson-panel', modalView === 'rules');
@@ -4579,7 +4624,7 @@ function resultHudState(record) {
   const returned = Math.round((record.invested + record.net) * 100) / 100;
   if (!(returned > 0)) return state;
 
-  const wonTieBet = record.bets?.tie > 0 || (record.suited && record.bets?.suited > 0);
+  const wonTieBet = wonWager(record);
   const refundOnly = side === 'tie' && !wonTieBet && record.net <= 0;
   state.label = refundOnly ? '本局返还' : '本局总获胜金额';
   state.amount = (refundOnly ? '' : '+') + returned;
@@ -4738,7 +4783,7 @@ function render() {
     const exclusiveBlocked = k === 'ct' ? bets.t > 0 : k === 't' ? bets.ct > 0 : false;
     button.classList.toggle('faction-unavailable', exclusiveBlocked);
     button.setAttribute('aria-disabled', locked || exclusiveBlocked);
-    button.setAttribute('aria-label', names[k] + (trialTarget === k ? '，已放置试玩筹码' : '，已投' + bets[k] + '积分') + (trialTarget ? '' : '，点击增加' + chip + '积分') + (panelLightning ? '；花色命中后普通净赢乘随机2、3、5或8倍，未命中按普通赔率' : ''));
+    button.setAttribute('aria-label', names[k] + (trialTarget === k ? '，已放置试玩筹码' : '，已投' + bets[k] + '积分') + (trialTarget ? '' : '，点击增加' + chip + '积分') + (panelLightning ? '；投注项和花色均命中后按规则加成' : ''));
     if (exclusiveBlocked) button.setAttribute('aria-label', names[k] + '，已投注另一阵营，警匪仅能选择一方');
     const pile = $('#pile-' + k), placed = trialTarget === k ? [trialPosition] : deposits[k];
     if (pile.dataset.payoutActive === 'true') continue;
@@ -4997,8 +5042,8 @@ function drawMultiplier() {
 function roundPayout(stake, winner, suited, multiplier = 1, lightningEnabled = false) {
   let payout = 0;
   for (const side of ['ct', 't']) payout += winner === 'tie' ? (stake[side] || 0) / 2 : winner === side ? (stake[side] || 0) * (1 + multiplier) : 0;
-  if (winner === 'tie') payout += (stake.tie || 0) * (1 + (lightningEnabled ? 6.5 : 11) * multiplier);
-  if (suited) payout += (stake.suited || 0) * (1 + (lightningEnabled ? 20 : 50) * multiplier);
+  if (winner === 'tie' && !suited) payout += (stake.tie || 0) * (1 + (lightningEnabled ? 6.5 : 11) * multiplier);
+  if (winner === 'tie' && suited) payout += (stake.suited || 0) * (1 + (lightningEnabled ? 20 : 50) * multiplier);
   return Math.round(payout * 100) / 100;
 }
 function holdPendingPayout(record, elapsed) {
@@ -5013,15 +5058,16 @@ function settle(deadline = PreviewTools.now() + RESULT_MS, animate = true) {
   locked = true;
   const hand=drawHand();
   const {c, t, flashSuit} = PreviewTools.controlCards(hand[0], hand[1], Math.floor(draw() / 13));
-  const tie = c % 13 === t % 13, suited = c === t;
-  const winner = tie ? 'tie' : cardValue(c) > cardValue(t) ? 'ct' : 't', flashMultiplier = drawMultiplier();
+  const outcome = resolveDuel(c, t), suited = outcome === 'suited';
+  const tie = outcome === 'tie' || suited;
+  const winner = tie ? 'tie' : outcome, flashMultiplier = drawMultiplier();
   const flash = tie ? [c, t].some(n => Math.floor(n / 13) === flashSuit) : Math.floor((winner === 'ct' ? c : t) / 13) === flashSuit;
   const payout = roundPayout(bets, winner, suited, lightning && flash ? flashMultiplier ** (suited ? 2 : 1) : 1, lightning);
   balance = Math.round((balance + payout) * 100) / 100;
   const invested = cost(bets, lightning), net = Math.round((payout - invested) * 100) / 100;
   const presentationExtraMs=0,originalDeadline=deadline;
   if(presentationExtraMs){extendRoundClock(round,deadline,presentationExtraMs);deadline+=presentationExtraMs;}
-  const record = { presentationExtraMs, orderId: "DEMO-" + PlaySession.createId(), round, winner, suited, flash, flashSuit, flashMultiplier, rulesVersion: 6, completedAt: deadline, invested, net, cards: [c, t], bets: { ...bets }, fee, lightning, trialTarget, auto: false, at: Math.min(PreviewTools.now(), deadline), sessionId: playSession.id };
+  const record = { presentationExtraMs, orderId: "DEMO-" + PlaySession.createId(), round, winner, outcome, suited, flash, flashSuit, flashMultiplier, rulesVersion: 7, completedAt: deadline, invested, net, cards: [c, t], bets: { ...bets }, fee, lightning, trialTarget, auto: false, at: Math.min(PreviewTools.now(), deadline), sessionId: playSession.id };
   records.unshift(record);
   records = records.slice(0, 2000); persist();
   PlaySession.record(record, balance);
@@ -5090,17 +5136,22 @@ function syncRoundClock(now = PreviewTools.now()) {
 function updateDailyRoundCounts(now = PreviewTools.now()) {
   const active=roundClock(now);let changed=false;
   for(const record of records) {
-    if((record.dailyCounted&&record.dailyFlashCounted)||!['ct','t','tie'].includes(record.winner))continue;
+    if((record.dailyCounted&&record.dailyFlashCounted&&(!record.suited || record.suitedCounted))||!['ct','t','tie'].includes(record.winner))continue;
     const finished=record.completedAt ?? (record.round===active.id?active.endsAt:record.at);
     if(!Number.isFinite(finished)||finished>now)continue;
     const key=dayKey(finished);
     const counts=dailyRoundCounts[key] ?? (dailyRoundCounts[key]={ct:0,t:0,tie:0,flash:0});
-    if(!record.dailyCounted){counts[record.winner]++;record.dailyCounted=true;changed=true;}
+    if(record.suited && !record.suitedCounted) {
+      // Move previously counted suited draws once, without changing total rounds.
+      if(record.dailyCounted) counts.tie=Math.max(0,counts.tie-1);
+      counts.suited=(counts.suited||0)+1;
+      record.suitedCounted=record.dailyCounted=true; changed=true;
+    } else if(!record.dailyCounted){counts[record.winner]++;record.dailyCounted=true;changed=true;}
     if(!record.dailyFlashCounted){counts.flash=(counts.flash||0)+(record.flash?1:0);record.dailyFlashCounted=true;changed=true;}
   }
   if(changed)persist();
   const counts=dailyRoundCounts[dayKey(now)] ?? {ct:0,t:0,tie:0,flash:0};
-  return {...counts,flash:counts.flash||0};
+  return {...counts,suited:counts.suited||0,flash:counts.flash||0};
 }
 
 function road() {
@@ -5108,8 +5159,8 @@ function road() {
   $('#road-grid').innerHTML = roadCells(data, 22, true);
   $('#road-grid').classList.toggle('empty', !data.length);
   const counts=updateDailyRoundCounts();
-  for (const k of ['ct', 't', 'tie']) $('#' + k + '-count').textContent = counts[k];
-  $('#round-total').textContent=counts.ct+counts.t+counts.tie;
+  for (const k of ['ct', 't', 'tie', 'suited']) $('#' + k + '-count').textContent = counts[k];
+  $('#round-total').textContent=counts.ct+counts.t+counts.tie+counts.suited;
   $('#flash-count').textContent=counts.flash;
 }
 document.querySelectorAll('[data-modal]').forEach(b => b.onclick = () => openGameModal(b.dataset.modal, b.dataset.filter));
