@@ -67,28 +67,13 @@
   visibility:hidden; opacity:0;
 }
 
-/* Transparent footage registered to the badge and revealed card faces. */
+/* Live arcs follow the badge and the matching card faces. */
 .phone.resolving:not(.returning) #round-shield.gathering {
   visibility:visible; opacity:1; scale:1; background:none; transition:none;
 }
 #round-shield.gathering > :is(#flash-multiplier, #flash-suit), #round-shield.gathering::before { visibility:hidden; }
-.suit-current {
-  display:block; position:absolute; z-index:4; pointer-events:none;
-  background-repeat:no-repeat; background-size:1600% 800%;
-}
-.suit-current.shield-film {
-  inset:-17.045455% -22.727273%;
-  background-image:url('shield-current.webp?v=outline216');
-}
-.suit-current.card-film {
-  /* The sprite has uneven transparent margins. Align its bright arc to the card. */
-  inset:-12.085% -16.798% -13.350% -18.538%;
-  background-image:url('card-current.webp?v=outline216');
-}
-.suit-current.charge-film {
-  inset:-64.772727% -163.636364%;
-  background-image:url('badge-charge.webp?v=outline216'); background-size:800% 400%;
-}
+canvas.suit-current, canvas.token-gather { display:block; max-width:none; max-height:none; }
+.phone .duel .card:has(.suit-current) { overflow:visible; }
 .phone .card .reveal-front:has(> .suit-current) { overflow:visible; }
 .phone .card .reveal-front:has(> .suit-current) > .deck-face { border-radius:inherit; overflow:hidden; }
 
