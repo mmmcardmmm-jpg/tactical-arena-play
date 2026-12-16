@@ -2658,6 +2658,11 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .table-layers img {display:block;position:absolute;top:0;left:29.38%;width:41.24%;height:auto;aspect-ratio:845/944;pointer-events:none}
 .table-layers [data-zone=ct] {left:0}
 .table-layers [data-zone=t] {left:58.76%}
+/* CSGO2 264:1953. Switch the whole surface together after all four images load. */
+.table-layers.foil {visibility:hidden;opacity:.9}
+.console.with-lightning .bet-options.foil-ready .table-layers:not(.foil) {visibility:hidden}
+.console.with-lightning .bet-options.foil-ready .table-layers.foil {visibility:visible}
+.phone[data-layout] .console.with-lightning .bet-options .t-bet .faction-odds {left:calc(100% - 48 * var(--u));right:auto}
 .phone[data-layout] .topbar .tools {gap:calc(8.5 * var(--u));right:calc(14 * var(--u))}
 .phone[data-layout] .topbar .tools button {background:none;border:0;box-shadow:none}
 .phone[data-layout] .bet-options .ct-bet {--team-art:url('fm-badge-ct.svg');--team-ink:#a7d7ffcc;--price:#91cdff80}
@@ -2896,6 +2901,12 @@ body.full-motion:not(.reduced) .phone[data-layout]:not(.phase-seek) .bet-options
   <img data-zone="suited" src="fm-suited.png" width="845" height="944" alt="" draggable="false">
   <img data-zone="tie" src="fm-tie.png" width="845" height="944" alt="" draggable="false">
   <img data-zone="t" src="fm-t.png" width="845" height="944" alt="" draggable="false">
+</div>
+<div class="table-layers foil" aria-hidden="true">
+  <img data-zone="ct" decoding="async" fetchpriority="low" src="light-ct.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="suited" decoding="async" fetchpriority="low" src="light-suited.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="tie" decoding="async" fetchpriority="low" src="light-tie.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="t" decoding="async" fetchpriority="low" src="light-t.png" width="845" height="944" alt="" draggable="false">
 </div><button class="bet ct-bet" data-bet="ct"><span class="faction-emblem emblem-ct" aria-hidden="true"></span><div class="faction-word">CT</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-ct" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-ct">0</b></span></footer></button><button class="bet t-bet" data-bet="t"><span class="faction-emblem emblem-t" aria-hidden="true"></span><div class="faction-word">T</div><span class="faction-factor"></span><strong class="faction-odds">1 : 1</strong><div class="bet-pile" id="pile-t" aria-hidden="true"></div><footer><span class="no-bet">未投注</span><span class="my-bet"><b id="bet-t">0</b></span></footer></button><div class="side-bets"><button class="bet tie-bet" data-bet="tie"><b>和局</b><strong>11 : 1</strong><div class="bet-pile" id="pile-tie" aria-hidden="true"></div><span class="side-amount" id="bet-tie">0</span></button><button class="bet suited-bet" data-bet="suited"><b>同花和局</b><strong>50 : 1</strong><div class="bet-pile" id="pile-suited" aria-hidden="true"></div><span class="side-amount" id="bet-suited">0</span></button></div></div>
 </div>
 <div class="lower-table">
@@ -3261,6 +3272,17 @@ function wonWager(record) {
 }
 const LightningOdds = (() => {
   const panel = () => document.querySelector('.bet-options');
+  const foil = Array.from(panel().querySelectorAll('.table-layers.foil img'));
+  const ready = img => {
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    return new Promise(resolve => img.addEventListener('load', resolve, {once:true}));
+  };
+  Promise.all(foil.map(async img => {
+    await ready(img);
+    if (img.decode) await img.decode().catch(() => {});
+  })).then(() => {
+    if (foil.length === 4 && foil.every(img => img.naturalWidth)) panel().classList.add('foil-ready');
+  });
   function clearFactors() {
     panel().querySelectorAll('[data-hit-factor]').forEach(label => label.removeAttribute('data-hit-factor'));
     panel().querySelectorAll('.faction-factor').forEach(label => { label.textContent = ''; });
@@ -3275,9 +3297,8 @@ const LightningOdds = (() => {
     panel().querySelectorAll('.odds-winning').forEach(node => node.classList.remove('odds-winning'));
     const side = winningArea(record);
     const bet = panel().querySelector('[data-bet="' + side + '"]');
-    const layer = panel().querySelector('[data-zone="' + side + '"]');
     bet.classList.add('odds-winning');
-    layer.classList.add('odds-winning');
+    panel().querySelectorAll('[data-zone="' + side + '"]').forEach(layer => layer.classList.add('odds-winning'));
     if (record.winner === 'tie' && record.lightning && record.flash && record.flashMultiplier && record.bets?.[side] > 0) {
       bet.querySelector('strong').dataset.hitFactor = record.flashMultiplier + 'x';
     }
