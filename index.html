@@ -2658,13 +2658,15 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .table-layers img {display:block;position:absolute;top:0;left:29.38%;width:41.24%;height:auto;aspect-ratio:845/944;pointer-events:none}
 .table-layers [data-zone=ct] {left:0}
 .table-layers [data-zone=t] {left:58.76%}
-/* Base table only. The lightning palette stays independent. */
+/* Balance the regular table against CT. Keep result opacity and the foil palette separate. */
+.table-layers:not(.foil) [data-zone=t] {filter:brightness(.46) contrast(1.1) hue-rotate(12deg)}
+.table-layers:not(.foil) :is([data-zone=tie],[data-zone=suited]) {filter:brightness(.425) saturate(.74)}
 .phone[data-layout] .console:not(.with-lightning) .bet-options .ct-bet {--team-ink:#e4f4ff;--price:#a0d3ff}
-.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet {--team-ink:#452006;--price:#713505}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet {--team-ink:#fff1d6;--price:#ffcf91}
 .phone[data-layout] .console:not(.with-lightning) .bet-options .ct-bet .faction-emblem {filter:brightness(1.55) saturate(.85)}
-.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet .faction-emblem {filter:brightness(.49) hue-rotate(-12deg)}
-.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets {--price:#a1f2e9}
-.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets .bet > b {color:#efffff!important}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet .faction-emblem {filter:brightness(1.1) saturate(.94) hue-rotate(-5deg)}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets {--price:#81b8b5}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets .bet > b {color:#aed7d4!important}
 /* CSGO2 264:1953. Switch the whole surface together after all four images load. */
 .table-layers.foil {visibility:hidden;opacity:.9}
 .console.with-lightning .bet-options.foil-ready .table-layers:not(.foil) {visibility:hidden}
