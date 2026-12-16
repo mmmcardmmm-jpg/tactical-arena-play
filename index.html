@@ -2658,6 +2658,13 @@ body.reduced .phone.returning .settlement-banner { visibility: hidden; }
 .table-layers img {display:block;position:absolute;top:0;left:29.38%;width:41.24%;height:auto;aspect-ratio:845/944;pointer-events:none}
 .table-layers [data-zone=ct] {left:0}
 .table-layers [data-zone=t] {left:58.76%}
+/* Base table only. The lightning palette stays independent. */
+.phone[data-layout] .console:not(.with-lightning) .bet-options .ct-bet {--team-ink:#e4f4ff;--price:#a0d3ff}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet {--team-ink:#452006;--price:#713505}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .ct-bet .faction-emblem {filter:brightness(1.55) saturate(.85)}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .t-bet .faction-emblem {filter:brightness(.49) hue-rotate(-12deg)}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets {--price:#a1f2e9}
+.phone[data-layout] .console:not(.with-lightning) .bet-options .side-bets .bet > b {color:#efffff!important}
 /* CSGO2 264:1953. Switch the whole surface together after all four images load. */
 .table-layers.foil {visibility:hidden;opacity:.9}
 .console.with-lightning .bet-options.foil-ready .table-layers:not(.foil) {visibility:hidden}
@@ -2897,10 +2904,10 @@ body.full-motion:not(.reduced) .phone[data-layout]:not(.phase-seek) .bet-options
 <div class="wager-surface">
 <div class="wager-bar"><div class="total"><span class="stake-coin coin-v17" aria-hidden="true"><i></i></span><span>本局投注</span><strong id="total">0<small> 积分</small></strong></div><button id="lightning" class="lightning" aria-pressed="false" aria-label="开启闪电，额外消耗20%，匹配花色且押中时获得加成"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjIwNTEgNy4xODc1SDE0LjY4NzVMNS4zMTI1IDE4LjEyNUw4LjMxMjUgMTAuNjI1SDVMOS4zNzUgMS44NzVIMTVMMTEuMjA1MSA3LjE4NzVaIiBmaWxsPSIjRTRDNDdDIi8+Cjwvc3ZnPgo=" alt="" width="20" height="20"><span>闪电</span><i class="toggle"></i></button></div><div class="lightning-note visually-hidden" id="lightning-note"><span id="fee-label">开启后每局加收投注额的 20%</span><span id="fee-amount"></span></div>
 <div class="bet-options"><div class="table-layers" aria-hidden="true">
-  <img data-zone="ct" src="fm-ct.png" width="845" height="944" alt="" draggable="false">
-  <img data-zone="suited" src="fm-suited.png" width="845" height="944" alt="" draggable="false">
-  <img data-zone="tie" src="fm-tie.png" width="845" height="944" alt="" draggable="false">
-  <img data-zone="t" src="fm-t.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="ct" src="arena-ct.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="suited" src="arena-suited.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="tie" src="arena-tie.png" width="845" height="944" alt="" draggable="false">
+  <img data-zone="t" src="arena-t.png" width="845" height="944" alt="" draggable="false">
 </div>
 <div class="table-layers foil" aria-hidden="true">
   <img data-zone="ct" decoding="async" fetchpriority="low" src="light-ct.png" width="845" height="944" alt="" draggable="false">
